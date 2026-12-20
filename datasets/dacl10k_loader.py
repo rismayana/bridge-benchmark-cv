@@ -96,7 +96,6 @@ SUPERVISELY_ID_TO_IDX = {
 }
 
 NUM_CLASSES  = len(ALL_CLASSES)   # 19
-IGNORE_INDEX = 255
 
 # ImageNet normalisasi
 IMAGENET_MEAN = [0.485, 0.456, 0.406]
@@ -165,21 +164,44 @@ class Dacl10kDataset(Dataset):
     """
     PyTorch Dataset untuk dacl10k (Supervisely format dari Dataset Ninja).
 
+    Target MULTI-LABEL: "mask" berukuran (19, H, W) bernilai 0/1. Satu piksel
+    boleh punya beberapa kelas; piksel tanpa label bernilai 0 di semua kelas
+    (contoh negatif, tidak diabaikan).
+
+    Sejak TAHAP 2 (resplit 80:10:10 stratified multi-label), split
+    train/val/test dibaca dari manifest (`manifest_{split}.csv` di
+    root_dir) yang dihasilkan `datasets/build_split.py` — BUKAN dari
+    folder train/val/test asli DACL10k secara langsung. Manifest hanya
+    berisi daftar image_id + folder asal (`source_split`); file gambar/
+    JSON tetap di lokasi fisik aslinya (folder `train/` atau `val/`
+    lama), tidak direorganisasi. Ini menghindari sync storm Google
+    Drive Desktop kalau ribuan file dipindah/disalin.
+
+    Kalau manifest tidak ditemukan (mis. belum dijalankan
+    `build_split.py`), otomatis fallback ke folder `root_dir/split/`
+    langsung (perilaku lama) — berguna juga untuk mengakses folder
+    `test/` ASLI DACL10k (official, tanpa label) lewat
+    `use_manifest=False`.
+
     Args:
-        root_dir  : path ke folder dacl10k/ (yang berisi meta.json)
-        split     : "train" | "val" | "test"
-        transform : albumentations Compose object
-        img_size  : ukuran input model
-        debug     : jika True, hanya load 50 sampel pertama
+        root_dir     : path ke folder dacl10k/ (yang berisi meta.json)
+        split        : "train" | "val" | "test"
+        transform    : albumentations Compose object
+        img_size     : ukuran input model
+        debug        : jika True, hanya load 50 sampel pertama
+        use_manifest : True (default) = baca manifest_{split}.csv kalau
+                       ada. False = paksa baca folder root_dir/split/
+                       langsung (dipakai untuk official unlabeled test).
     """
 
     def __init__(
         self,
-        root_dir  : str,
-        split     : str = "train",
-        transform : Optional[Callable] = None,
-        img_size  : int = 512,
-        debug     : bool = False,
+        root_dir     : str,
+        split        : str = "train",
+        transform    : Optional[Callable] = None,
+        img_size     : int = 512,
+        debug        : bool = False,
+        use_manifest : bool = True,
     ):
         assert split in ("train", "val", "test"), \
             "split harus: 'train', 'val', atau 'test'"
@@ -194,12 +216,16 @@ class Dacl10kDataset(Dataset):
             else get_val_transforms(img_size)
         )
 
-        # Supervisely: gambar di img/, annotation di ann/
-        self.img_dir = self.root_dir / split / "img"
-        self.ann_dir = self.root_dir / split / "ann"
-
-        self._validate_dirs()
-        self.samples = self._load_samples()
+        manifest_path = self.root_dir / f"manifest_{split}.csv"
+        if use_manifest and manifest_path.exists():
+            self.samples = self._load_samples_from_manifest(manifest_path)
+        else:
+            # Fallback (atau dipaksa via use_manifest=False): baca
+            # folder root_dir/split/img + ann langsung.
+            self.img_dir = self.root_dir / split / "img"
+            self.ann_dir = self.root_dir / split / "ann"
+            self._validate_dirs()
+            self.samples = self._load_samples_from_folder()
 
         if self.debug:
             self.samples = self.samples[:50]
@@ -222,7 +248,38 @@ class Dacl10kDataset(Dataset):
                 f"Struktur yang diharapkan: {self.root_dir}/{self.split}/ann/"
             )
 
-    def _load_samples(self) -> List[dict]:
+    def _load_samples_from_manifest(self, manifest_path: Path) -> List[dict]:
+        """
+        Baca manifest_{split}.csv (kolom: image_id, source_split, ...kelas).
+        File gambar/JSON diambil dari root_dir/source_split/{img,ann}/ —
+        source_split adalah folder train/ atau val/ ASLI (pre-resplit),
+        bukan folder split baru (karena file tidak dipindah secara fisik).
+        """
+        import csv as _csv
+
+        samples = []
+        with open(manifest_path, "r", encoding="utf-8", newline="") as f:
+            for row in _csv.DictReader(f):
+                image_id     = row["image_id"]
+                source_split = row["source_split"]
+                img_path = self.root_dir / source_split / "img" / image_id
+                ann_path = self.root_dir / source_split / "ann" / (image_id + ".json")
+                if not img_path.exists() or not ann_path.exists():
+                    continue
+                samples.append({
+                    "img_path" : str(img_path),
+                    "ann_path" : str(ann_path),
+                    "image_id" : Path(image_id).stem,
+                })
+
+        if len(samples) == 0:
+            raise FileNotFoundError(
+                f"Manifest {manifest_path} tidak menghasilkan sample valid.\n"
+                f"Cek apakah folder train/val lama masih ada di {self.root_dir}."
+            )
+        return samples
+
+    def _load_samples_from_folder(self) -> List[dict]:
         """
         Scan folder img/ dan pasangkan dengan annotation di ann/.
         Supervisely: annotation bernama <namagambar>.json
@@ -263,44 +320,37 @@ class Dacl10kDataset(Dataset):
 
     def _build_mask(self, ann_data: dict) -> np.ndarray:
         """
-        Bangun mask segmentasi dari Supervisely annotation.
+        Bangun mask multi-label dari Supervisely annotation.
 
-        Format Supervisely:
-          ann_data["size"]    = {"height": H, "width": W}
-          ann_data["objects"] = [{"classTitle": ..., "labelsMap": ...,
-                                  "points": {"exterior": [[x,y],...],
-                                             "interior": []}}]
+        Polygon diskalakan lalu digambar langsung pada resolusi target,
+        satu channel per kelas, sehingga kelas yang tumpang tindih tidak
+        saling menimpa dan objek tipis tidak hilang karena resize.
 
         Returns:
-            mask: np.ndarray (H, W) uint8, nilai = class index, 255 = ignore
+            mask: np.ndarray (img_size, img_size, 19) uint8, nilai 0/1
         """
-        h = ann_data["size"]["height"]
-        w = ann_data["size"]["width"]
-        mask = np.full((h, w), IGNORE_INDEX, dtype=np.uint8)
+        size  = self.img_size
+        scale = np.array([size / ann_data["size"]["width"],
+                          size / ann_data["size"]["height"]])
+        mask  = np.zeros((NUM_CLASSES, size, size), dtype=np.uint8)
+
+        def to_pts(points):
+            pts = np.floor(np.asarray(points, dtype=np.float64) * scale)
+            return pts.clip(0, size - 1).astype(np.int32).reshape(-1, 1, 2)
 
         for obj in ann_data.get("objects", []):
-            class_title = obj.get("classTitle", "")
-
-            # Cari index kelas
-            if class_title not in CLASS_TO_IDX:
-                continue  # skip kelas tidak dikenal
-            class_idx = CLASS_TO_IDX[class_title]
-
-            # Gambar polygon exterior
-            exterior = obj.get("points", {}).get("exterior", [])
-            if len(exterior) < 3:
-                continue  # polygon tidak valid
-
-            pts = np.array(exterior, dtype=np.int32).reshape(-1, 1, 2)
-            cv2.fillPoly(mask, [pts], color=int(class_idx))
-
-            # Handle interior (lubang dalam polygon)
-            for interior in obj.get("points", {}).get("interior", []):
+            class_idx = CLASS_TO_IDX.get(obj.get("classTitle", ""))
+            exterior  = obj.get("points", {}).get("exterior", [])
+            if class_idx is None or len(exterior) < 3:
+                continue
+            obj_mask = np.zeros((size, size), dtype=np.uint8)
+            cv2.fillPoly(obj_mask, [to_pts(exterior)], color=1)
+            for interior in obj["points"].get("interior", []):
                 if len(interior) >= 3:
-                    pts_in = np.array(interior, dtype=np.int32).reshape(-1, 1, 2)
-                    cv2.fillPoly(mask, [pts_in], color=IGNORE_INDEX)
+                    cv2.fillPoly(obj_mask, [to_pts(interior)], color=0)
+            mask[class_idx] |= obj_mask
 
-        return mask
+        return mask.transpose(1, 2, 0)
 
     def __len__(self) -> int:
         return len(self.samples)
@@ -321,27 +371,16 @@ class Dacl10kDataset(Dataset):
         # Build mask
         mask = self._build_mask(ann_data)
 
-        # Simpan ignore pixels sebelum augmentasi
-        ignore_pixels = (mask == IGNORE_INDEX)
-        mask_aug = mask.copy()
-        mask_aug[ignore_pixels] = 0  # sementara isi 0
+        image = cv2.resize(image, (self.img_size, self.img_size),
+                           interpolation=cv2.INTER_LINEAR)
 
         # Apply transforms
-        augmented = self.transform(image=image, mask=mask_aug)
-        image_t   = augmented["image"]   # Tensor (3, H, W)
-        mask_t    = augmented["mask"]    # Tensor (H, W)
-
-        # Restore ignore pixels setelah resize
-        ignore_resized = cv2.resize(
-            ignore_pixels.astype(np.uint8),
-            (self.img_size, self.img_size),
-            interpolation=cv2.INTER_NEAREST
-        ).astype(bool)
-        mask_t[torch.from_numpy(ignore_resized)] = IGNORE_INDEX
+        augmented = self.transform(image=image, mask=mask)
+        mask_t = torch.as_tensor(augmented["mask"]).permute(2, 0, 1).contiguous()
 
         return {
-            "image"    : image_t,           # FloatTensor (3, H, W)
-            "mask"     : mask_t.long(),     # LongTensor  (H, W)
+            "image"    : augmented["image"],  # FloatTensor (3, H, W)
+            "mask"     : mask_t,              # uint8 (19, H, W), nilai 0/1
             "image_id" : sample["image_id"],
             "img_path" : sample["img_path"],
         }
@@ -361,6 +400,11 @@ def build_dataloaders(
 ) -> Tuple[DataLoader, DataLoader, DataLoader]:
     """
     Buat train / val / test DataLoader sekaligus.
+
+    Split diambil dari manifest_{split}.csv (hasil TAHAP 2 resplit
+    80:10:10) kalau tersedia di root_dir — BUKAN folder test/ ASLI
+    DACL10k (yang tanpa label). Untuk akses ke official unlabeled test
+    set (visualisasi kualitatif saja), pakai `build_official_test_loader()`.
 
     Returns:
         train_loader, val_loader, test_loader
@@ -398,7 +442,12 @@ def build_robust_loader(
     batch_size  : int = 8,
     num_workers : int = 4,
 ) -> DataLoader:
-    """DataLoader khusus robustness evaluation pada test split."""
+    """
+    DataLoader khusus robustness evaluation pada test split (manifest,
+    berlabel). Sebelum TAHAP 2, ini diam-diam mengevaluasi terhadap
+    folder test/ ASLI DACL10k yang tanpa label (objects=[]), sehingga
+    mIoU robustness selalu 0 — sama seperti bug evaluasi test set biasa.
+    """
     ds = Dacl10kDataset(
         root_dir  = root_dir,
         split     = "test",
@@ -414,33 +463,54 @@ def build_robust_loader(
     )
 
 
+def build_official_test_loader(
+    root_dir    : str,
+    img_size    : int = 512,
+    batch_size  : int = 8,
+    num_workers : int = 4,
+) -> DataLoader:
+    """
+    DataLoader untuk official DACL10k test set ASLI (`root_dir/test/`,
+    tanpa label — semua "objects": []). HANYA untuk visualisasi
+    kualitatif prediksi di paper, BUKAN untuk evaluasi kuantitatif
+    (mIoU/F1 dari sini tidak bermakna karena tidak ada ground truth).
+    """
+    ds = Dacl10kDataset(
+        root_dir     = root_dir,
+        split        = "test",
+        transform    = get_val_transforms(img_size),
+        img_size     = img_size,
+        use_manifest = False,   # paksa baca folder test/ asli, skip manifest
+    )
+    return DataLoader(
+        ds,
+        batch_size  = batch_size,
+        shuffle     = False,
+        num_workers = num_workers,
+        pin_memory  = True,
+    )
+
+
 # ─────────────────────────────────────────────
-#  CLASS WEIGHTS
+#  POS WEIGHT (opsional)
 # ─────────────────────────────────────────────
 
-def compute_class_weights(
+def compute_pos_weight(
     train_loader : DataLoader,
     device       : str = "cpu",
+    max_weight   : float = 20.0,
 ) -> torch.Tensor:
-    """Hitung inverse-frequency class weights untuk loss function."""
-    print("Menghitung class weights...")
-    counts = torch.zeros(NUM_CLASSES)
-
+    """pos_weight BCE per kelas = sqrt(negatif / positif), dibatasi max_weight.
+    Opsional; default benchmark tidak memakai bobot kelas."""
+    pos, total = torch.zeros(NUM_CLASSES, dtype=torch.double), 0
     for batch in train_loader:
-        masks = batch["mask"]
-        for c in range(NUM_CLASSES):
-            counts[c] += (masks == c).sum().item()
-
-    total   = counts.sum()
-    weights = total / (NUM_CLASSES * counts.clamp(min=1))
-    weights = weights / weights.sum() * NUM_CLASSES
-
-    print(f"\n{'Idx':<4} {'Class':<32} {'Count':>10} {'Weight':>8}")
-    print("-" * 58)
-    for i, (cls, w) in enumerate(zip(ALL_CLASSES, weights)):
-        print(f"[{i:2d}] {cls:<32} {counts[i]:>10.0f} {w:>8.4f}")
-
-    return weights.to(device)
+        m = batch["mask"]
+        pos   += m.sum(dim=(0, 2, 3), dtype=torch.double)
+        total += m.shape[0] * m.shape[2] * m.shape[3]
+    weights = ((total - pos) / pos.clamp(min=1)).sqrt().clamp(1.0, max_weight)
+    for cls, n, w in zip(ALL_CLASSES, pos, weights):
+        print(f"{cls:<32} {int(n):>12} {w:>8.3f}")
+    return weights.float().to(device)
 
 
 # ─────────────────────────────────────────────
@@ -479,7 +549,8 @@ if __name__ == "__main__":
     print(f"\nSample [0]:")
     print(f"  image  : {sample['image'].shape}  {sample['image'].dtype}")
     print(f"  mask   : {sample['mask'].shape}   {sample['mask'].dtype}")
-    print(f"  labels : {sample['mask'].unique().tolist()}")
+    present = sample['mask'].flatten(1).any(1)
+    print(f"  labels : {[c for c, p in zip(ALL_CLASSES, present) if p]}")
     print(f"  id     : {sample['image_id']}")
 
     # Test DataLoader

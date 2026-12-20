@@ -9,6 +9,7 @@ WandB integration: aktifkan dengan use_wandb=True di config.
 
 import csv
 import time
+import uuid
 from pathlib import Path
 from typing import List, Optional
 
@@ -17,12 +18,13 @@ import torch
 import torch.nn as nn
 from torch.amp import GradScaler, autocast
 from torch.utils.data import DataLoader
-from torchmetrics import JaccardIndex
 from tqdm import tqdm
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from train.losses import SegmentationLoss
+from eval.metrics import MultilabelMetric, THRESHOLD
+from eval.visualize import multilabel_to_rgb
 
 try:
     import wandb
@@ -72,7 +74,7 @@ DEFAULT_CONFIG = {
     "patience"        : 10,
     "use_amp"         : True,
     "num_classes"     : 19,
-    "ignore_index"    : 255,
+    "task"            : "multilabel",   # penanda format checkpoint
     "img_size"        : 512,
     "output_dir"      : "outputs",
     "model_name"      : "model",
@@ -98,7 +100,7 @@ class Trainer:
         val_loader    : DataLoader,
         config        : dict = None,
         device        : str  = "cuda",
-        class_weights : Optional[torch.Tensor] = None,
+        pos_weight    : Optional[torch.Tensor] = None,
     ):
         self.config       = {**DEFAULT_CONFIG, **(config or {})}
         self.device       = torch.device(
@@ -111,14 +113,11 @@ class Trainer:
         self.out_dir = Path(self.config["output_dir"]) / self.config["model_name"]
         self.out_dir.mkdir(parents=True, exist_ok=True)
 
-        weights = class_weights.to(self.device) if class_weights is not None else None
         self.criterion = SegmentationLoss(
-            num_classes  = self.config["num_classes"],
-            ignore_index = self.config["ignore_index"],
-            alpha        = self.config["loss_alpha"],
-            class_weights= weights,
-            use_focal    = self.config["use_focal"],
-        )
+            alpha      = self.config["loss_alpha"],
+            pos_weight = pos_weight,
+            use_focal  = self.config["use_focal"],
+        ).to(self.device)
 
         self.optimizer = torch.optim.AdamW(
             self.model.parameters(),
@@ -129,29 +128,25 @@ class Trainer:
         self.scheduler = self._build_scheduler()
         self.scaler    = GradScaler("cuda", enabled=self.config["use_amp"])
 
-        self.metric = JaccardIndex(
-            task         = "multiclass",
-            num_classes  = self.config["num_classes"],
-            average      = "none",
-            ignore_index = self.config["ignore_index"],
-        ).to(self.device)
+        self.metric = MultilabelMetric(self.config["num_classes"])
 
         self.best_miou    = 0.0
         self.patience_ctr = 0
         self.history      = []
 
         self.csv_path = self.out_dir / "training_log.csv"
-        self._init_csv()
 
         # ── WandB init ──────────────────────────
         self._wandb_on = self.config["use_wandb"] and _WANDB_OK
         if self.config["use_wandb"] and not _WANDB_OK:
             print("[WandB] wandb tidak terinstall — jalankan: pip install wandb")
         if self._wandb_on:
+            run_id = self._get_or_create_wandb_run_id()
             wandb.init(
                 project = self.config["wandb_project"],
                 entity  = self.config.get("wandb_entity"),
                 name    = self.config["model_name"],
+                id      = run_id,
                 config  = self.config,
                 resume  = "allow",
                 dir     = str(self.out_dir),
@@ -167,6 +162,18 @@ class Trainer:
         print(f"  WandB   : {self._wandb_on}")
         print(f"  Output  : {self.out_dir}")
         print(f"{'='*55}\n")
+
+    # ─────────────────────────────────────────────
+    #  HELPER: WANDB RUN ID
+    # ─────────────────────────────────────────────
+
+    def _get_or_create_wandb_run_id(self) -> str:
+        run_id_path = self.out_dir / "wandb_run_id.txt"
+        if run_id_path.exists():
+            return run_id_path.read_text().strip()
+        run_id = uuid.uuid4().hex[:8]
+        run_id_path.write_text(run_id)
+        return run_id
 
     # ─────────────────────────────────────────────
     #  HELPER: BUILD SCHEDULER
@@ -191,13 +198,22 @@ class Trainer:
     #  HELPER: CSV LOGGING
     # ─────────────────────────────────────────────
 
-    def _init_csv(self):
+    def _init_csv(self, start_epoch: int = 1):
+        """Siapkan CSV. Saat resume, baris epoch < start_epoch dipertahankan;
+        epoch yang akan diulang dibuang supaya tidak tercatat ganda."""
+        kept = []
+        if start_epoch > 1 and self.csv_path.exists():
+            with open(self.csv_path, "r", newline="") as f:
+                kept = [r for r in csv.reader(f)
+                        if r and r[0].isdigit() and int(r[0]) < start_epoch]
         with open(self.csv_path, "w", newline="") as f:
             writer = csv.writer(f)
             writer.writerow([
-                "epoch", "train_loss", "train_ce", "train_dice",
-                "val_loss", "val_miou", "lr", "time_s"
+                "epoch", "train_loss", "train_bce", "train_dice",
+                "val_loss", "val_miou", "lr", "time_s",
+                "val_false_alarm"
             ])
+            writer.writerows(kept)
 
     def _log_csv(self, row: dict):
         with open(self.csv_path, "a", newline="") as f:
@@ -205,12 +221,13 @@ class Trainer:
             writer.writerow([
                 row["epoch"],
                 f"{row['train_loss']:.4f}",
-                f"{row['train_ce']:.4f}",
+                f"{row['train_bce']:.4f}",
                 f"{row['train_dice']:.4f}",
                 f"{row['val_loss']:.4f}",
                 f"{row['val_miou']:.4f}",
                 f"{row['lr']:.2e}",
                 f"{row['time_s']:.1f}",
+                f"{row['val_false_alarm']:.4f}",
             ])
 
     # ─────────────────────────────────────────────
@@ -225,10 +242,11 @@ class Trainer:
 
         log_dict = {
             "train/loss"      : row["train_loss"],
-            "train/loss_ce"   : row["train_ce"],
+            "train/loss_bce"   : row["train_bce"],
             "train/loss_dice" : row["train_dice"],
             "val/loss"        : row["val_loss"],
             "val/mIoU"        : row["val_miou"],
+            "val/false_alarm" : row["val_false_alarm"],
             "lr"              : row["lr"],
             "epoch_time_s"    : row["time_s"],
         }
@@ -238,13 +256,6 @@ class Trainer:
             log_dict[f"val/iou/{cls_name}"] = float(iou)
 
         wandb.log(log_dict, step=epoch)
-
-    def _mask_to_rgb(self, mask: np.ndarray) -> np.ndarray:
-        """Mask (H,W) → RGB (H,W,3) menggunakan color palette."""
-        rgb = np.zeros((*mask.shape, 3), dtype=np.uint8)
-        for cls_idx, color in enumerate(_PALETTE):
-            rgb[mask == cls_idx] = color
-        return rgb
 
     def _denormalize(self, tensor: torch.Tensor) -> np.ndarray:
         """Tensor (3,H,W) → numpy uint8 (H,W,3), denormalisasi ImageNet."""
@@ -277,15 +288,13 @@ class Trainer:
                     logits, size=images.shape[-2:],
                     mode="bilinear", align_corners=False)
 
-        preds = logits.argmax(dim=1).cpu().numpy()
+        preds = (logits.sigmoid() > THRESHOLD).cpu().numpy()
 
         panels = []
         for i in range(min(n, len(images))):
             img_rgb  = self._denormalize(images[i])
-            gt_rgb   = self._mask_to_rgb(
-                np.where(targets[i] == self.config["ignore_index"], 0, targets[i])
-            )
-            pred_rgb = self._mask_to_rgb(preds[i])
+            gt_rgb   = multilabel_to_rgb(targets[i], _PALETTE)
+            pred_rgb = multilabel_to_rgb(preds[i], _PALETTE)
 
             # Tiga panel side-by-side
             panel = np.concatenate([img_rgb, gt_rgb, pred_rgb], axis=1)
@@ -318,7 +327,7 @@ class Trainer:
 
     def _train_epoch(self, epoch: int) -> dict:
         self.model.train()
-        total_loss = total_ce = total_dice = 0.0
+        total_loss = total_bce = total_dice = 0.0
         n_batches  = len(self.train_loader)
 
         pbar = tqdm(self.train_loader,
@@ -347,7 +356,7 @@ class Trainer:
             self.scaler.update()
 
             total_loss += losses["loss"].item()
-            total_ce   += losses["loss_ce"].item()
+            total_bce  += losses["loss_bce"].item()
             total_dice += losses["loss_dice"].item()
 
             pbar.set_postfix({
@@ -357,7 +366,7 @@ class Trainer:
 
         return {
             "train_loss" : total_loss / n_batches,
-            "train_ce"   : total_ce   / n_batches,
+            "train_bce"   : total_bce  / n_batches,
             "train_dice" : total_dice / n_batches,
         }
 
@@ -386,17 +395,15 @@ class Trainer:
                 losses = self.criterion(logits, targets)
 
             total_loss += losses["loss"].item()
-            preds = logits.argmax(dim=1)
-            self.metric.update(preds, targets)
+            self.metric.update(logits.sigmoid() > THRESHOLD, targets)
 
-        miou_per_class = self.metric.compute()
-        miou_mean      = miou_per_class.mean().item()
-        self.metric.reset()
+        res = self.metric.compute()
 
         return {
             "val_loss"          : total_loss / n_batches,
-            "val_miou"          : miou_mean,
-            "val_miou_per_class": miou_per_class.cpu().tolist(),
+            "val_miou"          : res["miou"],
+            "val_miou_per_class": res["iou"].tolist(),
+            "val_false_alarm"   : res["false_alarm"],
         }
 
     # ─────────────────────────────────────────────
@@ -405,12 +412,16 @@ class Trainer:
 
     def _save_checkpoint(self, epoch: int, miou: float, is_best: bool):
         state = {
-            "epoch"      : epoch,
-            "model_name" : self.config["model_name"],
-            "model_state": self.model.state_dict(),
-            "optim_state": self.optimizer.state_dict(),
-            "best_miou"  : miou,
-            "config"     : self.config,
+            "epoch"          : epoch,
+            "model_name"     : self.config["model_name"],
+            "model_state"    : self.model.state_dict(),
+            "optim_state"    : self.optimizer.state_dict(),
+            "scheduler_state": self.scheduler.state_dict(),
+            "scaler_state"   : self.scaler.state_dict(),
+            "val_miou"       : miou,             # mIoU epoch ini
+            "best_miou"      : self.best_miou,   # terbaik sejauh ini
+            "patience_ctr"   : self.patience_ctr,
+            "config"         : self.config,
         }
         torch.save(state, self.out_dir / "last_checkpoint.pth")
         if is_best:
@@ -419,11 +430,31 @@ class Trainer:
 
     def load_checkpoint(self, path: str):
         ckpt = torch.load(path, map_location=self.device)
+        if ckpt.get("config", {}).get("task") != self.config["task"]:
+            raise ValueError(
+                f"{path} berasal dari training lama (bukan "
+                f"{self.config['task']}). Pindahkan ke outputs_archive/ "
+                f"lalu mulai dari awal.")
         self.model.load_state_dict(ckpt["model_state"])
         self.optimizer.load_state_dict(ckpt["optim_state"])
-        self.best_miou = ckpt.get("best_miou", 0.0)
+
+        if "scheduler_state" in ckpt:
+            self.scheduler.load_state_dict(ckpt["scheduler_state"])
+        else:
+            print("  [WARNING] Checkpoint tanpa scheduler_state — "
+                  "scheduler mulai dari posisi awal.")
+
+        if "scaler_state" in ckpt:
+            self.scaler.load_state_dict(ckpt["scaler_state"])
+        else:
+            print("  [WARNING] Checkpoint tanpa scaler_state — "
+                  "AMP scale factor direset ke default.")
+
+        self.best_miou    = ckpt.get("best_miou", 0.0)
+        self.patience_ctr = ckpt.get("patience_ctr", 0)
         start_epoch    = ckpt.get("epoch", 0) + 1
-        print(f"Checkpoint loaded: epoch={ckpt['epoch']}, mIoU={self.best_miou:.4f}")
+        print(f"Checkpoint loaded: epoch={ckpt['epoch']}, best mIoU={self.best_miou:.4f}, "
+              f"patience={self.patience_ctr}/{self.config['patience']}")
         return start_epoch
 
     # ─────────────────────────────────────────────
@@ -434,6 +465,13 @@ class Trainer:
         print(f"Mulai training: {self.config['model_name']}")
         print(f"Train batches : {len(self.train_loader)}")
         print(f"Val batches   : {len(self.val_loader)}\n")
+
+        self._init_csv(start_epoch)
+
+        if self.patience_ctr >= self.config["patience"]:
+            print("Early stopping sudah tercapai di sesi sebelumnya — "
+                  "training tidak dilanjutkan.")
+            return self.best_miou
 
         for epoch in range(start_epoch, self.config["epochs"] + 1):
             t0 = time.time()

@@ -42,3 +42,6 @@ Thumbs.db
 *.cfg
 *.key
 *.secret
+
+# Laporan inspeksi pihak ketiga (belum ada izin publikasi)
+*.pdf

@@ -1,223 +1,93 @@
- 
 """
 losses.py
 =========
-Loss functions untuk segmentasi multi-kelas dacl10k.
+Loss multi-label untuk dacl10k: BCE + Dice (sigmoid per kelas).
 
-Kombinasi BCE + Dice terbukti efektif untuk dataset
-dengan class imbalance tinggi seperti bridge damage.
+Satu piksel boleh punya beberapa kelas sekaligus (mis. rust + spalling +
+exposed rebars), dan piksel tanpa label adalah contoh negatif untuk semua
+kelas, bukan diabaikan. Dipakai semua model PyTorch untuk fair benchmark.
 """
+
+from typing import Optional
 
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
-from typing import Optional
 
-
-# ─────────────────────────────────────────────
-#  DICE LOSS
-# ─────────────────────────────────────────────
 
 class DiceLoss(nn.Module):
-    """
-    Dice Loss untuk segmentasi — robust terhadap class imbalance.
+    """Dice per kelas atas seluruh batch. Hanya kelas yang muncul di batch
+    yang dirata-rata; kelas yang tidak muncul sudah ditangani BCE."""
 
-    Args:
-        num_classes  : jumlah kelas (19 untuk dacl10k)
-        ignore_index : index yang diabaikan (255)
-        smooth       : faktor smoothing untuk hindari div/0
-    """
-    def __init__(
-        self,
-        num_classes  : int = 19,
-        ignore_index : int = 255,
-        smooth       : float = 1e-6,
-    ):
+    def __init__(self, smooth: float = 1.0):
         super().__init__()
-        self.num_classes  = num_classes
-        self.ignore_index = ignore_index
-        self.smooth       = smooth
+        self.smooth = smooth
 
-    def forward(
-        self,
-        logits : torch.Tensor,   # (B, C, H, W)
-        targets: torch.Tensor,   # (B, H, W) long
-    ) -> torch.Tensor:
+    def forward(self, logits: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
+        probs = logits.sigmoid()
+        dims  = (0, 2, 3)
+        inter = (probs * targets).sum(dims)
+        card  = probs.sum(dims) + targets.sum(dims)
+        dice  = 1.0 - (2.0 * inter + self.smooth) / (card + self.smooth)
+        present = (targets.sum(dims) > 0).float()
+        return (dice * present).sum() / present.sum().clamp(min=1)
 
-        probs = F.softmax(logits, dim=1)  # (B, C, H, W)
-
-        # Buat valid mask (abaikan ignore_index)
-        valid = (targets != self.ignore_index)  # (B, H, W)
-
-        # One-hot encode targets
-        targets_clamped = targets.clone()
-        targets_clamped[~valid] = 0
-        targets_oh = F.one_hot(
-            targets_clamped, self.num_classes
-        ).permute(0, 3, 1, 2).float()  # (B, C, H, W)
-
-        # Apply valid mask
-        valid_4d   = valid.unsqueeze(1).expand_as(probs)
-        probs      = probs * valid_4d
-        targets_oh = targets_oh * valid_4d
-
-        # Hitung Dice per kelas
-        intersection = (probs * targets_oh).sum(dim=(0, 2, 3))
-        cardinality  = (probs + targets_oh).sum(dim=(0, 2, 3))
-
-        dice_per_class = 1.0 - (
-            (2.0 * intersection + self.smooth) /
-            (cardinality + self.smooth)
-        )
-
-        return dice_per_class.mean()
-
-
-# ─────────────────────────────────────────────
-#  FOCAL LOSS
-# ─────────────────────────────────────────────
 
 class FocalLoss(nn.Module):
-    """
-    Focal Loss — fokus training pada hard examples.
-    Berguna untuk kelas langka seperti ExposedRebars, JointTape.
+    """Focal loss biner per kelas (opsional, pengganti BCE)."""
 
-    Args:
-        gamma        : focusing parameter (default 2.0)
-        ignore_index : index yang diabaikan
-        weight       : class weights tensor (C,)
-    """
-    def __init__(
-        self,
-        gamma        : float = 2.0,
-        ignore_index : int = 255,
-        weight       : Optional[torch.Tensor] = None,
-    ):
+    def __init__(self, gamma: float = 2.0,
+                 pos_weight: Optional[torch.Tensor] = None):
         super().__init__()
-        self.gamma        = gamma
-        self.ignore_index = ignore_index
-        self.weight       = weight
+        self.gamma = gamma
+        self.register_buffer("pos_weight", pos_weight)
 
-    def forward(
-        self,
-        logits : torch.Tensor,   # (B, C, H, W)
-        targets: torch.Tensor,   # (B, H, W) long
-    ) -> torch.Tensor:
+    def forward(self, logits: torch.Tensor, targets: torch.Tensor) -> torch.Tensor:
+        bce = F.binary_cross_entropy_with_logits(
+            logits, targets, pos_weight=self.pos_weight, reduction="none")
+        p  = logits.sigmoid()
+        pt = p * targets + (1 - p) * (1 - targets)
+        return ((1 - pt) ** self.gamma * bce).mean()
 
-        ce_loss = F.cross_entropy(
-            logits, targets,
-            weight       = self.weight,
-            ignore_index = self.ignore_index,
-            reduction    = "none",
-        )  # (B, H, W)
-
-        # Hitung probabilitas kelas yang benar
-        probs       = F.softmax(logits, dim=1)
-        targets_clamped = targets.clone()
-        targets_clamped[targets == self.ignore_index] = 0
-        pt = probs.gather(1, targets_clamped.unsqueeze(1)).squeeze(1)
-
-        focal_weight = (1 - pt) ** self.gamma
-        focal_loss   = focal_weight * ce_loss
-
-        # Mask ignore pixels
-        valid = (targets != self.ignore_index)
-        return focal_loss[valid].mean()
-
-
-# ─────────────────────────────────────────────
-#  COMBINED LOSS (DEFAULT)
-# ─────────────────────────────────────────────
 
 class SegmentationLoss(nn.Module):
     """
-    Loss utama: CrossEntropy + Dice.
-
-    Formula: loss = alpha * CE + (1 - alpha) * Dice
-
-    Ini yang dipakai di semua model untuk fair benchmark.
+    loss = alpha * BCE + (1 - alpha) * Dice
 
     Args:
-        num_classes  : 19 untuk dacl10k
-        ignore_index : 255
-        alpha        : bobot CE (default 0.5, Dice juga 0.5)
-        class_weights: tensor (C,) untuk class imbalance
-        use_focal    : ganti CE dengan Focal Loss
-        focal_gamma  : gamma untuk Focal Loss
+        alpha       : bobot BCE (default 0.5)
+        pos_weight  : tensor (C,), bobot piksel positif per kelas
+        use_focal   : ganti BCE dengan focal loss
+        focal_gamma : gamma focal loss
     """
+
     def __init__(
         self,
-        num_classes   : int = 19,
-        ignore_index  : int = 255,
-        alpha         : float = 0.5,
-        class_weights : Optional[torch.Tensor] = None,
-        use_focal     : bool = False,
-        focal_gamma   : float = 2.0,
+        alpha       : float = 0.5,
+        pos_weight  : Optional[torch.Tensor] = None,
+        use_focal   : bool = False,
+        focal_gamma : float = 2.0,
     ):
         super().__init__()
-        self.alpha        = alpha
-        self.ignore_index = ignore_index
-
-        # Pilih CE atau Focal
-        if use_focal:
-            self.ce_loss = FocalLoss(
-                gamma        = focal_gamma,
-                ignore_index = ignore_index,
-                weight       = class_weights,
-            )
-        else:
-            self.ce_loss = nn.CrossEntropyLoss(
-                weight       = class_weights,
-                ignore_index = ignore_index,
-            )
-
-        self.dice_loss = DiceLoss(
-            num_classes  = num_classes,
-            ignore_index = ignore_index,
-        )
+        self.alpha = alpha
+        pw = pos_weight.view(-1, 1, 1) if pos_weight is not None else None
+        self.bce_loss  = (FocalLoss(focal_gamma, pw) if use_focal
+                          else nn.BCEWithLogitsLoss(pos_weight=pw))
+        self.dice_loss = DiceLoss()
 
     def forward(
         self,
         logits : torch.Tensor,   # (B, C, H, W)
-        targets: torch.Tensor,   # (B, H, W) long
+        targets: torch.Tensor,   # (B, C, H, W) bernilai 0/1
     ) -> dict:
-        """
-        Returns dict dengan breakdown loss untuk logging.
-        """
-        ce   = self.ce_loss(logits, targets)
-        dice = self.dice_loss(logits, targets)
-        total = self.alpha * ce + (1 - self.alpha) * dice
-
+        # float32 penuh: jumlah piksel per kelas melampaui batas float16 (AMP)
+        with torch.autocast(device_type=logits.device.type, enabled=False):
+            logits, targets = logits.float(), targets.float()
+            bce   = self.bce_loss(logits, targets)
+            dice  = self.dice_loss(logits, targets)
+            total = self.alpha * bce + (1 - self.alpha) * dice
         return {
             "loss"      : total,
-            "loss_ce"   : ce.detach(),
+            "loss_bce"  : bce.detach(),
             "loss_dice" : dice.detach(),
         }
-
-
-# ─────────────────────────────────────────────
-#  QUICK TEST
-# ─────────────────────────────────────────────
-
-if __name__ == "__main__":
-    print("Test SegmentationLoss...")
-    B, C, H, W = 2, 19, 512, 512
-
-    logits  = torch.randn(B, C, H, W)
-    targets = torch.randint(0, C, (B, H, W))
-    targets[0, :10, :10] = 255  # simulasi ignore pixels
-
-    # Test default (CE + Dice)
-    criterion = SegmentationLoss(num_classes=C)
-    out = criterion(logits, targets)
-    print(f"  loss      : {out['loss'].item():.4f}")
-    print(f"  loss_ce   : {out['loss_ce'].item():.4f}")
-    print(f"  loss_dice : {out['loss_dice'].item():.4f}")
-
-    # Test dengan Focal Loss
-    criterion_focal = SegmentationLoss(num_classes=C, use_focal=True)
-    out_focal = criterion_focal(logits, targets)
-    print(f"\nTest Focal + Dice:")
-    print(f"  loss      : {out_focal['loss'].item():.4f}")
-
-    print("\n✅ losses.py OK!")
