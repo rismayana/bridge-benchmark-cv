@@ -97,6 +97,18 @@ SUPERVISELY_ID_TO_IDX = {
 
 NUM_CLASSES  = len(ALL_CLASSES)   # 19
 
+
+def _cache_module():
+    """Muat build_yolo_dataset.py lewat path: nama paket `datasets` bisa
+    tertutup oleh paket `datasets` milik HuggingFace di Colab."""
+    import importlib.util
+    path = Path(__file__).resolve().parent / "build_yolo_dataset.py"
+    spec = importlib.util.spec_from_file_location("_dacl10k_cache", path)
+    mod  = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
 # ImageNet normalisasi
 IMAGENET_MEAN = [0.485, 0.456, 0.406]
 IMAGENET_STD  = [0.229, 0.224, 0.225]
@@ -257,11 +269,23 @@ class Dacl10kDataset(Dataset):
         """
         import csv as _csv
 
-        samples = []
+        cache_mod = _cache_module()
+        cache = cache_mod.LOCAL_CACHE if self.img_size == cache_mod.CACHE_SIZE else None
+        samples, n_cached = [], 0
         with open(manifest_path, "r", encoding="utf-8", newline="") as f:
             for row in _csv.DictReader(f):
                 image_id     = row["image_id"]
                 source_split = row["source_split"]
+                if cache:
+                    # Cache lokal 512x512 (build_yolo_dataset.py), kalau ada.
+                    stem  = Path(image_id).stem
+                    c_img = cache / "images" / self.split / f"{stem}.jpg"
+                    c_ann = cache / "ann" / self.split / f"{stem}.json"
+                    if c_img.exists() and c_ann.exists():
+                        samples.append({"img_path": str(c_img), "ann_path": str(c_ann),
+                                        "image_id": stem})
+                        n_cached += 1
+                        continue
                 img_path = self.root_dir / source_split / "img" / image_id
                 ann_path = self.root_dir / source_split / "ann" / (image_id + ".json")
                 if not img_path.exists() or not ann_path.exists():
@@ -277,6 +301,7 @@ class Dacl10kDataset(Dataset):
                 f"Manifest {manifest_path} tidak menghasilkan sample valid.\n"
                 f"Cek apakah folder train/val lama masih ada di {self.root_dir}."
             )
+        print(f"[Dacl10kDataset] {n_cached}/{len(samples)} gambar dibaca dari cache lokal")
         return samples
 
     def _load_samples_from_folder(self) -> List[dict]:
@@ -408,7 +433,12 @@ def build_dataloaders(
 
     Returns:
         train_loader, val_loader, test_loader
+
+    Di Colab, cache lokal disiapkan dulu (lama pada pemakaian pertama,
+    selanjutnya diambil dari zip di Drive).
     """
+    if img_size == _cache_module().CACHE_SIZE and not debug:
+        _cache_module().ensure_cache(root_dir, ALL_CLASSES)
     splits = {
         "train": get_train_transforms(img_size),
         "val"  : get_val_transforms(img_size),

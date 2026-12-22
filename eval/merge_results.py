@@ -1,24 +1,29 @@
 """
 merge_results.py
 =================
-TAHAP 4 — Gabungkan hasil benchmark lintas model.
+TAHAP 4 — Gabungkan hasil benchmark lintas model (dan lintas seed).
 
-**Dijalankan MANUAL, SATU KALI, oleh akun master saja** — setelah SEMUA
-model (segformer, deeplabv3, unet_effnet, unet_resnet, yolov8, yolov11)
-selesai training + evaluasi. Tidak ada notebook individual yang boleh
-memanggil script ini otomatis di akhir training-nya sendiri — supaya
-tidak ada 2 proses yang menulis file gabungan secara bersamaan.
+**Dijalankan MANUAL oleh satu orang** setelah model selesai training +
+evaluasi. Tidak ada notebook training yang memanggil skrip ini, supaya tidak
+ada 2 proses yang menulis file gabungan bersamaan. Tidak butuh GPU.
 
-Input : outputs/<model_name>/final_summary.json  (satu per model,
-        ditulis notebook masing-masing model — lihat TAHAP 4)
-Output: outputs/results/benchmark_summary.csv
+Input : outputs/<run>/final_summary.json
+        run = <model> (seed 42) atau <model>_s<seed> (seed lain)
+        outputs/results/fps_same_gpu.csv (opsional, dari eval/measure_fps.py)
+Output: outputs/results/benchmark_runs.csv        1 baris per run
+        outputs/results/benchmark_summary.csv     1 baris per model, rata-rata antar seed
+                                                  (+ simpangan baku bila > 1 seed)
+        outputs/results/benchmark_per_class_iou.csv
         outputs/figures/benchmark_miou_comparison.png
 
 Usage:
-    python eval/merge_results.py
+    python eval/merge_results.py                    # semua seed yang ada
+    python eval/merge_results.py --seeds 42         # hanya seed 42
 """
 
+import argparse
 import json
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -27,10 +32,8 @@ OUTPUTS_DIR   = Path("outputs")
 RESULTS_DIR   = OUTPUTS_DIR / "results"
 FIGURES_DIR   = OUTPUTS_DIR / "figures"
 
-EXPECTED_MODELS = [
-    "segformer", "deeplabv3", "unet_effnet", "unet_resnet",
-    "yolov8", "yolov11",
-]
+# 4 model benchmark. unet_resnet dan yolov8 ditunda; tambahkan lagi bila dipakai.
+EXPECTED_MODELS = ["segformer", "deeplabv3", "unet_effnet", "yolov11"]
 
 COLOR_MAP = {
     "segformer"   : "#8b5cf6",
@@ -41,35 +44,55 @@ COLOR_MAP = {
     "yolov11"     : "#60a5fa",
 }
 
+# Kolom yang dirata-rata antar seed; yang bertanda * juga diberi simpangan baku.
+METRICS = ["test_miou*", "test_f1*", "test_precision", "test_recall", "test_false_alarm*",
+           "val_best_miou", "robust_blur*", "robust_noise*", "robust_brightness*",
+           "best_epoch", "total_epochs_run", "total_train_time_s"]
 
-def load_summaries() -> dict:
-    """Baca outputs/<model>/final_summary.json untuk tiap model yang
-    sudah ada hasilnya. Model yang belum selesai di-skip dengan warning."""
+
+def _seed_of(run: str) -> int:
+    m = re.fullmatch(r"(.+)_s(\d+)", run)
+    return int(m.group(2)) if m else 42
+
+
+def load_summaries(seeds=None) -> dict:
+    """{run: summary} untuk semua run model di EXPECTED_MODELS yang sudah selesai."""
     summaries = {}
     for model_name in EXPECTED_MODELS:
-        path = OUTPUTS_DIR / model_name / "final_summary.json"
-        if not path.exists():
-            print(f"  [SKIP] {model_name}: {path} belum ada (belum selesai evaluasi)")
-            continue
-        with open(path, "r", encoding="utf-8") as f:
-            summaries[model_name] = json.load(f)
-        print(f"  [OK]   {model_name}: {path}")
+        runs = [model_name] + sorted(p.name for p in OUTPUTS_DIR.glob(f"{model_name}_s*")
+                                     if re.fullmatch(rf"{model_name}_s\d+", p.name))
+        found = []
+        for run in runs:
+            if seeds and _seed_of(run) not in seeds:
+                continue
+            path = OUTPUTS_DIR / run / "final_summary.json"
+            if not path.exists():
+                continue
+            with open(path, "r", encoding="utf-8") as f:
+                s = json.load(f)
+            s["_model"], s["_seed"] = model_name, _seed_of(run)
+            summaries[run] = s
+            found.append(str(_seed_of(run)))
+        print(f"  [{'OK' if found else 'SKIP'}] {model_name}: seed {', '.join(found) or '-'}")
     return summaries
 
 
-def build_summary_table(summaries: dict) -> pd.DataFrame:
-    """Tabel ringkasan 1 baris per model: mIoU, F1, FPS, params, dll."""
+def build_run_table(summaries: dict) -> pd.DataFrame:
+    """1 baris per run."""
     rows = []
-    for model_name, s in summaries.items():
+    for run, s in summaries.items():
         rows.append({
-            "model"               : model_name,
+            "model"               : s["_model"],
+            "seed"                : s["_seed"],
+            "run"                 : run,
+            "gpu_training"        : s.get("gpu"),
             "test_miou"           : s.get("test_miou"),
             "test_f1"             : s.get("test_f1"),
             "test_precision"      : s.get("test_precision"),
             "test_recall"         : s.get("test_recall"),
             "test_false_alarm"    : s.get("test_false_alarm"),
             "val_best_miou"       : s.get("val_best_miou"),
-            "fps"                 : s.get("fps"),
+            "fps_gpu_training"    : s.get("fps"),
             "params_m"            : s.get("params_m"),
             "best_epoch"          : s.get("best_epoch"),
             "total_epochs_run"    : s.get("total_epochs_run"),
@@ -78,25 +101,51 @@ def build_summary_table(summaries: dict) -> pd.DataFrame:
             "robust_noise"        : s.get("robustness", {}).get("noise"),
             "robust_brightness"   : s.get("robustness", {}).get("brightness"),
         })
+    return pd.DataFrame(rows).sort_values(["model", "seed"]).reset_index(drop=True)
+
+
+def build_summary_table(runs: pd.DataFrame) -> pd.DataFrame:
+    """1 baris per model: rata-rata antar seed, simpangan baku untuk metrik utama."""
+    rows = []
+    for model_name, g in runs.groupby("model", sort=False):
+        row = {"model": model_name, "n_seeds": len(g),
+               "seeds": " ".join(map(str, sorted(g.seed))),
+               "params_m": g.params_m.iloc[0]}
+        for col in METRICS:
+            name = col.rstrip("*")
+            vals = pd.to_numeric(g[name], errors="coerce")
+            row[name] = vals.mean()
+            if col.endswith("*"):
+                row[f"{name}_sd"] = vals.std(ddof=1) if len(g) > 1 else float("nan")
+        rows.append(row)
     df = pd.DataFrame(rows).sort_values("test_miou", ascending=False).reset_index(drop=True)
+
+    # FPS di final_summary.json diukur di GPU sesi training masing-masing (tidak
+    # setara). Kalau eval/measure_fps.py sudah dijalankan, pakai hasil satu GPU itu.
+    fps_path = RESULTS_DIR / "fps_same_gpu.csv"
+    if fps_path.exists():
+        fps = pd.read_csv(fps_path)[["model", "fps", "latency_ms", "gpu"]]
+        df = df.merge(fps, on="model", how="left")
+        print(f"  FPS dari {fps_path} (GPU: {', '.join(fps['gpu'].unique())})")
+    else:
+        print("  [PERHATIAN] fps_same_gpu.csv belum ada; FPS antar model tidak setara.")
+    if df.n_seeds.nunique() > 1:
+        print("  [PERHATIAN] jumlah seed tidak sama antar model: "
+              + ", ".join(f"{m}={n}" for m, n in zip(df.model, df.n_seeds)))
     return df
 
 
 def build_per_class_table(summaries: dict) -> pd.DataFrame:
-    """Pivot per-class IoU: baris = kelas, kolom = model."""
-    per_class = {}
-    for model_name, s in summaries.items():
-        pc = s.get("test_per_class_iou")
-        if pc:
-            per_class[model_name] = pc
-    if not per_class:
+    """Pivot per-class IoU: baris = kelas, kolom = model (rata-rata antar seed)."""
+    per_run = {run: s["test_per_class_iou"] for run, s in summaries.items()
+               if s.get("test_per_class_iou")}
+    if not per_run:
         return pd.DataFrame()
-
-    df = pd.DataFrame(per_class)
+    df = pd.DataFrame(per_run)
+    df = df.T.groupby([summaries[r]["_model"] for r in df.columns], sort=False).mean().T
     mean_row = pd.DataFrame(df.mean(axis=0)).T
     mean_row.index = ["MEAN"]
-    df = pd.concat([df.sort_index(), mean_row])
-    return df
+    return pd.concat([df.sort_index(), mean_row])
 
 
 def plot_comparison(df_summary: pd.DataFrame, out_path: Path):
@@ -104,20 +153,26 @@ def plot_comparison(df_summary: pd.DataFrame, out_path: Path):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
 
-    means  = df_summary.set_index("model")["test_miou"].sort_values(ascending=False)
+    d      = df_summary.set_index("model").sort_values("test_miou", ascending=False)
+    means  = d["test_miou"]
+    err    = d["test_miou_sd"].fillna(0) if d["n_seeds"].max() > 1 else None
     colors = [COLOR_MAP.get(m, "#94a3b8") for m in means.index]
 
     fig, ax = plt.subplots(figsize=(12, 5))
-    bars = ax.bar(means.index, means.values, color=colors, edgecolor="white")
+    bars = ax.bar(means.index, means.values, yerr=err, capsize=6 if err is not None else 0,
+                  color=colors, edgecolor="white")
     ax.axhline(y=0.42, color="red", ls="--", lw=1.5, label="Paper dacl10k (0.42, split test berbeda)")
-    ax.set_ylabel("Mean IoU", fontsize=11)
+    seeds = d["n_seeds"]
+    ylabel = "Mean IoU" if seeds.max() == 1 else f"Mean IoU (rata-rata {seeds.max()} seed ± SD)"
+    ax.set_ylabel(ylabel, fontsize=11)
     ax.set_title("Benchmark mIoU — dacl10k", fontsize=13, fontweight="bold")
     ax.set_ylim(0, max(means.values) * 1.15 if len(means) else 1)
     ax.legend()
     ax.grid(axis="y", alpha=0.3)
     for bar, val in zip(bars, means.values):
-        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() + 0.005,
-                 f"{val:.3f}", ha="center", va="bottom", fontsize=9, fontweight="bold")
+        ax.text(bar.get_x() + bar.get_width() / 2, bar.get_height() / 2,
+                 f"{val:.3f}", ha="center", va="center", fontsize=10, fontweight="bold",
+                 color="white")
     plt.tight_layout()
     out_path.parent.mkdir(parents=True, exist_ok=True)
     plt.savefig(out_path, dpi=150, bbox_inches="tight")
@@ -125,25 +180,28 @@ def plot_comparison(df_summary: pd.DataFrame, out_path: Path):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--seeds", nargs="+", type=int, default=None,
+                    help="seed yang digabung (bawaan: semua yang ada)")
+    args = ap.parse_args()
+
     print("=" * 60)
-    print("  TAHAP 4 — Merge Results (jalankan manual, sekali, master)")
+    print("  TAHAP 4 — Merge Results (jalankan manual, satu orang)")
     print("=" * 60)
 
-    print("\n[1/3] Membaca final_summary.json per model...")
-    summaries = load_summaries()
-
+    print("\n[1/3] Membaca final_summary.json per run...")
+    summaries = load_summaries(args.seeds)
     if not summaries:
         print("\nBelum ada model yang selesai evaluasi. Berhenti.")
         return
 
-    if len(summaries) < len(EXPECTED_MODELS):
-        missing = set(EXPECTED_MODELS) - set(summaries)
-        print(f"\n  [WARNING] Model belum lengkap, masih kurang: {sorted(missing)}")
-        print("  Merge tetap dilanjutkan dengan model yang tersedia.")
-
     print("\n[2/3] Membangun tabel ringkasan...")
-    df_summary = build_summary_table(summaries)
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    df_runs = build_run_table(summaries)
+    df_runs.to_csv(RESULTS_DIR / "benchmark_runs.csv", index=False)
+    print(f"  Tersimpan: {RESULTS_DIR / 'benchmark_runs.csv'}")
+
+    df_summary = build_summary_table(df_runs)
     summary_path = RESULTS_DIR / "benchmark_summary.csv"
     df_summary.to_csv(summary_path, index=False)
     print(f"  Tersimpan: {summary_path}")

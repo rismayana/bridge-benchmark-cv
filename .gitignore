@@ -45,3 +45,26 @@ Thumbs.db
 
 # Laporan inspeksi pihak ketiga (belum ada izin publikasi)
 *.pdf
+
+# Bobot pralatih yang diunduh Ultralytics ke root
+/*.pt
+
+# Arsip hasil lama (berisi checkpoint ratusan MB)
+outputs_archive/
+
+# Log mentah Colab (besar); riwayat per epoch ada di training_log.csv / results.csv
+outputs/logs/
+log-*.txt
+
+# Gambar batch YOLO dan contoh prediksi per seed tambahan (besar, bisa dibuat ulang)
+outputs/**/train_batch*.jpg
+outputs/**/val_batch*.jpg
+outputs/figures/*_s[0-9]*_predictions.png
+
+# Contoh prediksi uji eksternal memuat gambar S2DS (lisensi: tidak boleh disebarkan)
+outputs/external/contoh_prediksi.png
+outputs/external_quicktest/
+
+# Salinan notebook per kolaborator / versi lama
+notebooks/colab_2_training[A-Z].ipynb
+notebooks/colab_2_training\[*\].ipynb

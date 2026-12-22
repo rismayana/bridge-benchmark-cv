@@ -84,6 +84,7 @@ DEFAULT_CONFIG = {
     "wandb_entity"    : None,   # username/org WandB, None = default
     "wandb_log_images": True,   # log sample predictions sebagai gambar
     "wandb_image_freq": 5,      # log gambar setiap N epoch
+    "wandb_artifact"  : True,   # upload checkpoint terbaik ke WandB (ratusan MB)
     "wandb_n_samples" : 4,      # jumlah sampel yang di-log per sesi
 }
 
@@ -410,6 +411,14 @@ class Trainer:
     #  CHECKPOINT
     # ─────────────────────────────────────────────
 
+    @staticmethod
+    def _save_atomic(state: dict, path: Path):
+        """Tulis ke file sementara lalu ganti nama, supaya checkpoint lama
+        tetap utuh kalau runtime terputus saat menulis."""
+        tmp = path.with_name(path.name + ".tmp")
+        torch.save(state, tmp)
+        tmp.replace(path)
+
     def _save_checkpoint(self, epoch: int, miou: float, is_best: bool):
         state = {
             "epoch"          : epoch,
@@ -423,9 +432,9 @@ class Trainer:
             "patience_ctr"   : self.patience_ctr,
             "config"         : self.config,
         }
-        torch.save(state, self.out_dir / "last_checkpoint.pth")
+        self._save_atomic(state, self.out_dir / "last_checkpoint.pth")
         if is_best:
-            torch.save(state, self.out_dir / "best_model.pth")
+            self._save_atomic(state, self.out_dir / "best_model.pth")
             print(f"  Best model saved! mIoU={miou:.4f}")
 
     def load_checkpoint(self, path: str):
@@ -524,7 +533,8 @@ class Trainer:
                 self.patience_ctr = 0
                 self._save_checkpoint(epoch, val_metrics["val_miou"], is_best=True)
                 # ── WandB: upload artifact saat best model baru ──
-                self._wandb_log_artifact(epoch, val_metrics["val_miou"])
+                if self.config["wandb_artifact"]:
+                    self._wandb_log_artifact(epoch, val_metrics["val_miou"])
             else:
                 self.patience_ctr += 1
                 self._save_checkpoint(epoch, val_metrics["val_miou"], is_best=False)
