@@ -1,0 +1,7 @@
+model_a,model_b,lenient_a,lenient_b,diff,lo,hi,p,arah_konsisten,p_holm,signifikan,klaim_kuat
+segformer,deeplabv3,0.4428,0.4403,0.0025,-0.0193,0.0222,0.8145,False,0.8145,False,False
+segformer,unet_effnet,0.4428,0.4592,-0.0164,-0.0341,0.0009,0.0622,False,0.1244,False,False
+segformer,yolov11,0.4428,0.3936,0.0492,0.0251,0.0697,0.0002,True,0.0012,True,True
+deeplabv3,unet_effnet,0.4403,0.4592,-0.0190,-0.0346,-0.0026,0.0216,True,0.0648,False,False
+deeplabv3,yolov11,0.4403,0.3936,0.0467,0.0219,0.0685,0.0002,True,0.0012,True,True
+unet_effnet,yolov11,0.4592,0.3936,0.0656,0.0435,0.0856,0.0002,True,0.0012,True,True

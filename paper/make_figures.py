@@ -270,7 +270,7 @@ def fig_compound():
             ax.grid(alpha=0.3, lw=0.5)
         axes[1, j].set_xlabel("severity level of each component")
     axes[0, 0].set_ylabel("mIoU"); axes[0, 0].set_ylim(0, 0.48)
-    axes[1, 0].set_ylabel("Critical damage missed\n(share of image–class pairs)")
+    axes[1, 0].set_ylabel("Zero-overlap miss rate,\ncritical damage")
     axes[1, 0].set_ylim(0, 1.02)
     axes[0, 0].plot([], [], ":", color="#555555", lw=1.0, label="worst single component")
     axes[0, 0].legend(loc="lower left", frameon=False, ncol=1, fontsize=6.6)

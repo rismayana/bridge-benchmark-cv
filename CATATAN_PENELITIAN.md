@@ -442,19 +442,19 @@ Dampak ke mIoU (ambang default; ambang tuned memberi kesimpulan sama):
 
 | Model | mIoU semua | mIoU bersih (744 foto) | mIoU bertetangga (47 foto) | Turun jika hanya bersih |
 |---|---|---|---|---|
-| SegFormer | 0,445 | 0,438 | 0,596 | 0,007 |
-| UNet-EffNet | 0,415 | 0,409 | 0,549 | 0,006 |
-| DeepLabV3+ | 0,402 | 0,395 | 0,531 | 0,006 |
-| YOLO11 | 0,350 | 0,344 | 0,473 | 0,006 |
+| SegFormer | 0,444 | 0,437 | 0,592 | 0,007 |
+| UNet-EffNet | 0,419 | 0,413 | 0,554 | 0,006 |
+| DeepLabV3+ | 0,402 | 0,395 | 0,537 | 0,006 |
+| YOLO11 | 0,352 | 0,346 | 0,478 | 0,006 |
 
-**Kesimpulan:** foto bertetangga memang dinilai jauh lebih mudah (+0,13 s.d. +0,16 mIoU,
+**Kesimpulan:** foto bertetangga memang dinilai jauh lebih mudah (+0,13 s.d. +0,15 mIoU,
 CI tidak memuat 0), jadi ada kebocoran kecil. Tetapi karena hanya 6% foto, skor total
 hanya naik sekitar 0,006–0,007, **hampir sama untuk semua model**, dan urutan model tidak
 berubah. Selisih antar model (≥ 0,013) jauh lebih besar dari efek ini. Untuk paper,
 laporkan juga mIoU subset bersih sebagai pemeriksaan ketahanan.
 
-Catatan: mIoU "semua" UNet dan YOLO sedikit berbeda dari tabel utama (0,415 vs 0,419;
-0,350 vs 0,352) karena dihitung dari file hitungan pipeline uji eksternal.
+Catatan: tabel ini sudah diperbaiki (23 Des 2026). Versi lama merata-rata 20 kelas (ikut kelas
+bantu "crack (gabungan)"), sehingga berbeda dari tabel utama; kini 19 kelas dan sama dengan tabel utama.
 
 ### 7.5 Kecepatan (NVIDIA L4)
 
@@ -693,3 +693,34 @@ YOLO11 per segmen, karena kolom `time` Ultralytics mulai dari nol setiap resume.
   DACL10k dan korosi, di S2DS terus naik sampai 0.90.
 - Manuskrip: Tabel 7 (kerusakan kritis), Tabel 11 (skenario), Tabel 12 (protokol uji
   pra-penerapan); Gambar 5 (gabungan) dan 7 (ambang). `paper/manuscript_AiC_rev2.docx`.
+
+## 15. Revisi 3 manuskrip (23 Desember 2026): tanggapan review ChatGPT rev2 dan Gemini rev2
+
+Analisis baru (tanpa GPU):
+- `eval/critical_damage.py --coverage 0.1` / `0.25`: versi ketat metrik miss
+  (terlewat bila < 10% / 25% piksel label tertangkap). Hasil `critical_*_cov0.1.csv`, `_cov0.25.csv`.
+  - SegFormer tetap paling sedikit melewatkan pada gambar bersih (semua kriteria, klaim kuat);
+    keunggulan SegFormer pada gelap + noise tingkat 1–2 juga bertahan.
+  - Keunggulan UNet-EffNet pada motion blur + JPEG MELEMAH: tingkat 2 signifikan tetapi satu seed
+    berbalik (10% dan 25%); tingkat 3 klaim kuat hanya pada 10%. Artinya keunggulannya pada
+    "menemukan sama sekali", bukan pada cakupan. Naskah sudah diperlunak.
+- `eval/lenient_pairwise.py`: uji berpasangan lenient IoU S2DS. Ambang tuned: UNet-EffNet > SegFormer
+  (0,028; CI 0,011–0,046) dan > DeepLabV3+ (0,019), klaim kuat. Ambang default: tidak ada beda di
+  antara tiga model teratas.
+- Beda Tabel 4 vs Tabel 9 ternyata BUG: `eval/leakage_effect.py` merata-rata 20 kelas (ikut kelas bantu
+  "crack (gabungan)" untuk S2DS). Sudah diperbaiki ke 19 kelas dan dijalankan ulang; Tabel 9 kini sama
+  dengan Tabel 4 (SF 0,444 / UNet 0,419 / DLV 0,402 / YOLO 0,352). Kenaikan karena kebocoran tetap
+  0,006-0,007, urutan tetap; foto bertetangga 0,13-0,15 lebih tinggi.
+- Nama file S2DS hanya nomor urut, jadi cluster bootstrap per foto induk tidak bisa.
+
+Perubahan naskah -> `paper/manuscript_AiC_rev3.docx`: "Speed" dihapus dari judul; metrik diganti
+"zero-overlap miss rate" + kriteria ketat; protokol disebut "proposed"; tiga tingkat evaluasi dan
+batas klaim (bukan jembatan baru); kalimat S2DS diperlunak; "random split" -> "stratified image-level
+split"; paragraf biaya kesalahan (terlewat vs alarm palsu); pesan kualitas pengambilan gambar di
+abstrak dan kesimpulan; Tabel 10–12 dirapikan; ambang tuned keempat model; Ref Bouthillier -> MLSys 2021.
+
+Audit klaim vs angka (23 Desember 2026, masih rev3): sekitar 150 angka dicocokkan dengan outputs/.
+Diperbaiki: Tabel 9 (bug di atas); "tidak ada model menemukan sepertiga" hanya untuk gabungan tiga
+gangguan; abstrak/highlight tidak lagi menyimpulkan "kualitas gambar > model" dari kalimat sebelumnya;
+retensi Gaussian blur SegFormer vs UNet tidak konsisten antar seed (kini disebut mean mIoU); variasi FPS
+"dalam 3% dari median"; highlight 2 "SegFormer's lead vanished on S2DS".

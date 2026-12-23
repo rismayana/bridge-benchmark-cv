@@ -23,7 +23,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from external_stats import MODELS, load_counts
+from external_stats import CRACK_ALL, MODELS, load_counts
 
 
 def miou(c):
@@ -52,6 +52,8 @@ def main():
     m = m[m.query_split == "test"]
     neigh = set(m.loc[m.best_inliers >= a.min_inliers, "query"])
     cube, classes = load_counts(Path(a.folder), "dacl10k", a.setting, a.seeds)
+    # 19 kelas resmi saja: kelas bantu "crack (gabungan)" hanya untuk pencocokan S2DS
+    keep = [i for i, k in enumerate(classes) if k != CRACK_ALL]
 
     rng = np.random.default_rng(0)
     rows = []
@@ -59,6 +61,7 @@ def main():
         if model not in cube:
             continue
         seeds, c = cube[model]
+        c = c[:, :, keep]
         ids = sorted(pd.read_csv(Path(a.folder) / f"counts_{model}_dacl10k.csv.gz",
                                  usecols=["image_id", "setting"])
                      .query("setting == @a.setting").image_id.unique())

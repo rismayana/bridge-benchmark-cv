@@ -13,6 +13,8 @@ Ukuran (dihitung per run, lalu dirata-rata antar seed):
   recall_piksel   : sum TP / sum (TP + FN) atas semua gambar
   miss_gambar     : dari pasangan (gambar, kelas kritis) yang ADA di label,
                     proporsi yang sama sekali tidak tersentuh prediksi (TP = 0)
+                    --coverage c > 0: terlewat bila TP / (TP + FN) < c
+                    (versi lebih ketat; hasil disimpan dengan akhiran _cov<c>)
 Selang 95%: bootstrap gambar (sampel sama untuk semua model, seed, kondisi).
 Uji berpasangan miss_gambar antar model per kondisi, Holm per kondisi,
 klaim_kuat = signifikan DAN arah sama di ketiga seed.
@@ -59,6 +61,8 @@ def main():
     ap.add_argument("--level", type=int, default=3)
     ap.add_argument("--boot", type=int, default=10000)
     ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--coverage", type=float, default=0.0,
+                    help="0 = terlewat bila TP = 0; c > 0 = terlewat bila TP/(TP+FN) < c")
     args = ap.parse_args()
     o = Path(args.outputs)
     out = o / "critical_damage"
@@ -87,9 +91,15 @@ def main():
     rng = np.random.default_rng(args.seed)
     W = rng.multinomial(n_img, np.full(n_img, 1.0 / n_img), size=args.boot).astype(np.float32)
 
-    def miss_rate(tp, w=None):
-        """tp (R, N, K) -> (R,) atau (B, R) proporsi pasangan hadir yang TP = 0."""
-        miss = ((tp == 0) & present).sum(-1).astype(np.float32)     # (R, N)
+    def missed(tp, fn):
+        """(R, N, K) bool: pasangan hadir yang dianggap terlewat."""
+        if args.coverage > 0:
+            return (tp < args.coverage * (tp + fn)) & present
+        return (tp == 0) & present
+
+    def miss_rate(tp, fn, w=None):
+        """-> (R,) atau (B, R) proporsi pasangan hadir yang terlewat."""
+        miss = missed(tp, fn).sum(-1).astype(np.float32)            # (R, N)
         tot = present.sum(-1).astype(np.float32)                    # (N,)
         if w is None:
             return miss.sum(-1) / tot.sum()
@@ -97,7 +107,7 @@ def main():
 
     rows, pairs, per_class = [], [], []
     for cond, (name, lv, tp, fn) in data.items():
-        mr, mb = miss_rate(tp), miss_rate(tp, W)                    # (R,), (B, R)
+        mr, mb = miss_rate(tp, fn), miss_rate(tp, fn, W)                    # (R,), (B, R)
         rec = tp.sum((1, 2)) / np.maximum((tp + fn).sum((1, 2)), 1)  # (R,)
         for m in models:
             s = seeds[m]
@@ -109,7 +119,7 @@ def main():
                          "recall_piksel": rec[s].mean()})
             for j, c in enumerate(CRITICAL):
                 t, f_ = tp[s, :, j].sum(1), fn[s, :, j].sum(1)
-                pm = ((tp[s, :, j] == 0) & present[:, j]).sum(1) / present[:, j].sum()
+                pm = missed(tp, fn)[s, :, j].sum(1) / present[:, j].sum()
                 per_class.append({"kondisi": name, "level": lv, "model": LABEL[m],
                                   "kelas": c, "n_gambar": int(present[:, j].sum()),
                                   "miss_gambar": pm.mean(),
@@ -132,9 +142,10 @@ def main():
             g["klaim_kuat"] = bool(q < 0.05 and g["arah_konsisten"])
         pairs += grp
 
-    pd.DataFrame(rows).to_csv(out / "critical_summary.csv", index=False, float_format="%.4f")
-    pd.DataFrame(pairs).to_csv(out / "critical_pairwise.csv", index=False, float_format="%.4f")
-    pd.DataFrame(per_class).to_csv(out / "critical_per_class.csv", index=False,
+    sfx = f"_cov{args.coverage:g}" if args.coverage > 0 else ""
+    pd.DataFrame(rows).to_csv(out / f"critical_summary{sfx}.csv", index=False, float_format="%.4f")
+    pd.DataFrame(pairs).to_csv(out / f"critical_pairwise{sfx}.csv", index=False, float_format="%.4f")
+    pd.DataFrame(per_class).to_csv(out / f"critical_per_class{sfx}.csv", index=False,
                                    float_format="%.4f")
     print(pd.DataFrame(rows).pivot_table(index=["kondisi", "level"], columns="model",
                                          values="miss_gambar", sort=False).round(3))

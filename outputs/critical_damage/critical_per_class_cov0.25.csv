@@ -1,0 +1,257 @@
+kondisi,level,model,kelas,n_gambar,miss_gambar,recall_piksel
+bersih,0,SegFormer,crack,198,0.4949,0.4004
+bersih,0,SegFormer,alligator crack,37,0.3333,0.7210
+bersih,0,SegFormer,exposed rebars,87,0.2375,0.5840
+bersih,0,SegFormer,spalling,374,0.4822,0.5537
+bersih,0,UNet-EffNet,crack,198,0.5960,0.3362
+bersih,0,UNet-EffNet,alligator crack,37,0.4234,0.6914
+bersih,0,UNet-EffNet,exposed rebars,87,0.2452,0.5559
+bersih,0,UNet-EffNet,spalling,374,0.5321,0.5079
+bersih,0,DeepLabV3+,crack,198,0.5522,0.3528
+bersih,0,DeepLabV3+,alligator crack,37,0.3874,0.7258
+bersih,0,DeepLabV3+,exposed rebars,87,0.3257,0.5660
+bersih,0,DeepLabV3+,spalling,374,0.5588,0.4972
+bersih,0,YOLO11,crack,198,0.6145,0.3078
+bersih,0,YOLO11,alligator crack,37,0.6216,0.5386
+bersih,0,YOLO11,exposed rebars,87,0.6628,0.2439
+bersih,0,YOLO11,spalling,374,0.5588,0.4756
+gaussian_blur,3,SegFormer,crack,198,0.9024,0.1015
+gaussian_blur,3,SegFormer,alligator crack,37,0.9009,0.1805
+gaussian_blur,3,SegFormer,exposed rebars,87,0.5096,0.5035
+gaussian_blur,3,SegFormer,spalling,374,0.8164,0.3198
+gaussian_blur,3,UNet-EffNet,crack,198,0.8771,0.1130
+gaussian_blur,3,UNet-EffNet,alligator crack,37,0.7477,0.3336
+gaussian_blur,3,UNet-EffNet,exposed rebars,87,0.6322,0.3906
+gaussian_blur,3,UNet-EffNet,spalling,374,0.9118,0.1347
+gaussian_blur,3,DeepLabV3+,crack,198,0.9916,0.0138
+gaussian_blur,3,DeepLabV3+,alligator crack,37,1.0000,0.0028
+gaussian_blur,3,DeepLabV3+,exposed rebars,87,0.8812,0.0903
+gaussian_blur,3,DeepLabV3+,spalling,374,0.9822,0.0173
+gaussian_blur,3,YOLO11,crack,198,0.9714,0.0414
+gaussian_blur,3,YOLO11,alligator crack,37,0.9279,0.1649
+gaussian_blur,3,YOLO11,exposed rebars,87,0.9310,0.0391
+gaussian_blur,3,YOLO11,spalling,374,0.9750,0.0578
+motion_blur,3,SegFormer,crack,198,0.9040,0.0994
+motion_blur,3,SegFormer,alligator crack,37,0.9730,0.0525
+motion_blur,3,SegFormer,exposed rebars,87,0.6590,0.3218
+motion_blur,3,SegFormer,spalling,374,0.9064,0.1269
+motion_blur,3,UNet-EffNet,crack,198,0.8906,0.1013
+motion_blur,3,UNet-EffNet,alligator crack,37,0.8288,0.2341
+motion_blur,3,UNet-EffNet,exposed rebars,87,0.6628,0.2810
+motion_blur,3,UNet-EffNet,spalling,374,0.8717,0.1793
+motion_blur,3,DeepLabV3+,crack,198,0.9613,0.0386
+motion_blur,3,DeepLabV3+,alligator crack,37,0.9910,0.0035
+motion_blur,3,DeepLabV3+,exposed rebars,87,0.8851,0.0395
+motion_blur,3,DeepLabV3+,spalling,374,0.9848,0.0198
+motion_blur,3,YOLO11,crack,198,0.9781,0.0299
+motion_blur,3,YOLO11,alligator crack,37,0.9820,0.0654
+motion_blur,3,YOLO11,exposed rebars,87,0.9770,0.0117
+motion_blur,3,YOLO11,spalling,374,0.9964,0.0037
+gaussian_noise,3,SegFormer,crack,198,0.5909,0.3518
+gaussian_noise,3,SegFormer,alligator crack,37,0.4144,0.6336
+gaussian_noise,3,SegFormer,exposed rebars,87,0.2797,0.5781
+gaussian_noise,3,SegFormer,spalling,374,0.5455,0.5293
+gaussian_noise,3,UNet-EffNet,crack,198,0.6448,0.3163
+gaussian_noise,3,UNet-EffNet,alligator crack,37,0.5135,0.6516
+gaussian_noise,3,UNet-EffNet,exposed rebars,87,0.2912,0.5378
+gaussian_noise,3,UNet-EffNet,spalling,374,0.5945,0.4663
+gaussian_noise,3,DeepLabV3+,crack,198,0.6902,0.2710
+gaussian_noise,3,DeepLabV3+,alligator crack,37,0.5766,0.5059
+gaussian_noise,3,DeepLabV3+,exposed rebars,87,0.3602,0.4615
+gaussian_noise,3,DeepLabV3+,spalling,374,0.6301,0.4257
+gaussian_noise,3,YOLO11,crack,198,0.7441,0.2107
+gaussian_noise,3,YOLO11,alligator crack,37,0.8018,0.2957
+gaussian_noise,3,YOLO11,exposed rebars,87,0.8736,0.1021
+gaussian_noise,3,YOLO11,spalling,374,0.8476,0.1279
+low_light,3,SegFormer,crack,198,0.5101,0.3915
+low_light,3,SegFormer,alligator crack,37,0.3063,0.7644
+low_light,3,SegFormer,exposed rebars,87,0.2452,0.5589
+low_light,3,SegFormer,spalling,374,0.5027,0.5456
+low_light,3,UNet-EffNet,crack,198,0.5791,0.3404
+low_light,3,UNet-EffNet,alligator crack,37,0.3964,0.7213
+low_light,3,UNet-EffNet,exposed rebars,87,0.2912,0.5012
+low_light,3,UNet-EffNet,spalling,374,0.5472,0.4980
+low_light,3,DeepLabV3+,crack,198,0.5825,0.3361
+low_light,3,DeepLabV3+,alligator crack,37,0.4234,0.6992
+low_light,3,DeepLabV3+,exposed rebars,87,0.4023,0.4738
+low_light,3,DeepLabV3+,spalling,374,0.6301,0.4276
+low_light,3,YOLO11,crack,198,0.6330,0.2845
+low_light,3,YOLO11,alligator crack,37,0.6486,0.5012
+low_light,3,YOLO11,exposed rebars,87,0.6590,0.2365
+low_light,3,YOLO11,spalling,374,0.6025,0.4457
+jpeg,3,SegFormer,crack,198,0.7189,0.3093
+jpeg,3,SegFormer,alligator crack,37,0.6667,0.3500
+jpeg,3,SegFormer,exposed rebars,87,0.3295,0.5734
+jpeg,3,SegFormer,spalling,374,0.6578,0.4098
+jpeg,3,UNet-EffNet,crack,198,0.6936,0.2833
+jpeg,3,UNet-EffNet,alligator crack,37,0.6216,0.4715
+jpeg,3,UNet-EffNet,exposed rebars,87,0.3333,0.5138
+jpeg,3,UNet-EffNet,spalling,374,0.6203,0.4245
+jpeg,3,DeepLabV3+,crack,198,0.7710,0.2536
+jpeg,3,DeepLabV3+,alligator crack,37,0.7297,0.3424
+jpeg,3,DeepLabV3+,exposed rebars,87,0.3678,0.4833
+jpeg,3,DeepLabV3+,spalling,374,0.6711,0.3867
+jpeg,3,YOLO11,crack,198,0.8889,0.1250
+jpeg,3,YOLO11,alligator crack,37,0.9820,0.0521
+jpeg,3,YOLO11,exposed rebars,87,0.9693,0.0179
+jpeg,3,YOLO11,spalling,374,0.9652,0.0364
+haze,3,SegFormer,crack,198,0.5202,0.3861
+haze,3,SegFormer,alligator crack,37,0.3153,0.7616
+haze,3,SegFormer,exposed rebars,87,0.2720,0.5625
+haze,3,SegFormer,spalling,374,0.5027,0.5515
+haze,3,UNet-EffNet,crack,198,0.5926,0.3273
+haze,3,UNet-EffNet,alligator crack,37,0.3874,0.7035
+haze,3,UNet-EffNet,exposed rebars,87,0.2835,0.4981
+haze,3,UNet-EffNet,spalling,374,0.5499,0.5041
+haze,3,DeepLabV3+,crack,198,0.5842,0.3279
+haze,3,DeepLabV3+,alligator crack,37,0.3604,0.7260
+haze,3,DeepLabV3+,exposed rebars,87,0.4521,0.4425
+haze,3,DeepLabV3+,spalling,374,0.6462,0.4361
+haze,3,YOLO11,crack,198,0.6768,0.2688
+haze,3,YOLO11,alligator crack,37,0.5946,0.5689
+haze,3,YOLO11,exposed rebars,87,0.7318,0.1793
+haze,3,YOLO11,spalling,374,0.6373,0.4281
+motion+jpeg,1,SegFormer,crack,198,0.7374,0.2671
+motion+jpeg,1,SegFormer,alligator crack,37,0.7297,0.3767
+motion+jpeg,1,SegFormer,exposed rebars,87,0.2682,0.6746
+motion+jpeg,1,SegFormer,spalling,374,0.6542,0.4477
+motion+jpeg,1,UNet-EffNet,crack,198,0.7441,0.2432
+motion+jpeg,1,UNet-EffNet,alligator crack,37,0.6216,0.4669
+motion+jpeg,1,UNet-EffNet,exposed rebars,87,0.2989,0.5935
+motion+jpeg,1,UNet-EffNet,spalling,374,0.6506,0.4248
+motion+jpeg,1,DeepLabV3+,crack,198,0.8131,0.1941
+motion+jpeg,1,DeepLabV3+,alligator crack,37,0.7838,0.3338
+motion+jpeg,1,DeepLabV3+,exposed rebars,87,0.4253,0.4983
+motion+jpeg,1,DeepLabV3+,spalling,374,0.7291,0.3474
+motion+jpeg,1,YOLO11,crack,198,0.8519,0.1776
+motion+jpeg,1,YOLO11,alligator crack,37,0.8468,0.2951
+motion+jpeg,1,YOLO11,exposed rebars,87,0.6973,0.3707
+motion+jpeg,1,YOLO11,spalling,374,0.7870,0.3053
+motion+jpeg,2,SegFormer,crack,198,0.8535,0.1549
+motion+jpeg,2,SegFormer,alligator crack,37,0.8829,0.1773
+motion+jpeg,2,SegFormer,exposed rebars,87,0.4904,0.4774
+motion+jpeg,2,SegFormer,spalling,374,0.7923,0.2877
+motion+jpeg,2,UNet-EffNet,crack,198,0.8333,0.1589
+motion+jpeg,2,UNet-EffNet,alligator crack,37,0.7928,0.2775
+motion+jpeg,2,UNet-EffNet,exposed rebars,87,0.4559,0.4973
+motion+jpeg,2,UNet-EffNet,spalling,374,0.7754,0.2831
+motion+jpeg,2,DeepLabV3+,crack,198,0.9040,0.0911
+motion+jpeg,2,DeepLabV3+,alligator crack,37,0.9550,0.0521
+motion+jpeg,2,DeepLabV3+,exposed rebars,87,0.6552,0.2891
+motion+jpeg,2,DeepLabV3+,spalling,374,0.8770,0.1542
+motion+jpeg,2,YOLO11,crack,198,0.9562,0.0539
+motion+jpeg,2,YOLO11,alligator crack,37,0.9820,0.0414
+motion+jpeg,2,YOLO11,exposed rebars,87,0.9349,0.0431
+motion+jpeg,2,YOLO11,spalling,374,0.9617,0.0586
+motion+jpeg,3,SegFormer,crack,198,0.9242,0.0804
+motion+jpeg,3,SegFormer,alligator crack,37,0.9730,0.0920
+motion+jpeg,3,SegFormer,exposed rebars,87,0.8084,0.1778
+motion+jpeg,3,SegFormer,spalling,374,0.9724,0.0302
+motion+jpeg,3,UNet-EffNet,crack,198,0.9108,0.0894
+motion+jpeg,3,UNet-EffNet,alligator crack,37,0.9820,0.0237
+motion+jpeg,3,UNet-EffNet,exposed rebars,87,0.7395,0.2325
+motion+jpeg,3,UNet-EffNet,spalling,374,0.9046,0.1408
+motion+jpeg,3,DeepLabV3+,crack,198,0.9731,0.0310
+motion+jpeg,3,DeepLabV3+,alligator crack,37,0.9820,0.0151
+motion+jpeg,3,DeepLabV3+,exposed rebars,87,0.8812,0.0651
+motion+jpeg,3,DeepLabV3+,spalling,374,0.9733,0.0204
+motion+jpeg,3,YOLO11,crack,198,0.9865,0.0127
+motion+jpeg,3,YOLO11,alligator crack,37,0.9910,0.0158
+motion+jpeg,3,YOLO11,exposed rebars,87,0.9923,0.0032
+motion+jpeg,3,YOLO11,spalling,374,1.0000,0.0000
+dark+noise,1,SegFormer,crack,198,0.5471,0.3703
+dark+noise,1,SegFormer,alligator crack,37,0.3604,0.6977
+dark+noise,1,SegFormer,exposed rebars,87,0.2605,0.5713
+dark+noise,1,SegFormer,spalling,374,0.5125,0.5501
+dark+noise,1,UNet-EffNet,crack,198,0.6195,0.3250
+dark+noise,1,UNet-EffNet,alligator crack,37,0.4775,0.6839
+dark+noise,1,UNet-EffNet,exposed rebars,87,0.2605,0.5434
+dark+noise,1,UNet-EffNet,spalling,374,0.5535,0.5044
+dark+noise,1,DeepLabV3+,crack,198,0.6178,0.3125
+dark+noise,1,DeepLabV3+,alligator crack,37,0.5315,0.5555
+dark+noise,1,DeepLabV3+,exposed rebars,87,0.3295,0.5207
+dark+noise,1,DeepLabV3+,spalling,374,0.5865,0.4615
+dark+noise,1,YOLO11,crack,198,0.7391,0.2053
+dark+noise,1,YOLO11,alligator crack,37,0.6577,0.5222
+dark+noise,1,YOLO11,exposed rebars,87,0.7625,0.2057
+dark+noise,1,YOLO11,spalling,374,0.7442,0.2448
+dark+noise,2,SegFormer,crack,198,0.6279,0.3293
+dark+noise,2,SegFormer,alligator crack,37,0.4775,0.5875
+dark+noise,2,SegFormer,exposed rebars,87,0.3103,0.5468
+dark+noise,2,SegFormer,spalling,374,0.5660,0.5126
+dark+noise,2,UNet-EffNet,crack,198,0.6566,0.3082
+dark+noise,2,UNet-EffNet,alligator crack,37,0.5225,0.6089
+dark+noise,2,UNet-EffNet,exposed rebars,87,0.3487,0.4646
+dark+noise,2,UNet-EffNet,spalling,374,0.6310,0.4222
+dark+noise,2,DeepLabV3+,crack,198,0.7273,0.2566
+dark+noise,2,DeepLabV3+,alligator crack,37,0.7117,0.3751
+dark+noise,2,DeepLabV3+,exposed rebars,87,0.4483,0.3803
+dark+noise,2,DeepLabV3+,spalling,374,0.6943,0.3591
+dark+noise,2,YOLO11,crack,198,0.7778,0.1736
+dark+noise,2,YOLO11,alligator crack,37,0.7838,0.3167
+dark+noise,2,YOLO11,exposed rebars,87,0.9349,0.0538
+dark+noise,2,YOLO11,spalling,374,0.9073,0.0805
+dark+noise,3,SegFormer,crack,198,0.7475,0.2570
+dark+noise,3,SegFormer,alligator crack,37,0.7207,0.3138
+dark+noise,3,SegFormer,exposed rebars,87,0.4751,0.4390
+dark+noise,3,SegFormer,spalling,374,0.7513,0.3071
+dark+noise,3,UNet-EffNet,crack,198,0.7290,0.2583
+dark+noise,3,UNet-EffNet,alligator crack,37,0.7027,0.4039
+dark+noise,3,UNet-EffNet,exposed rebars,87,0.5785,0.2945
+dark+noise,3,UNet-EffNet,spalling,374,0.8173,0.2011
+dark+noise,3,DeepLabV3+,crack,198,0.8131,0.1902
+dark+noise,3,DeepLabV3+,alligator crack,37,0.8559,0.1928
+dark+noise,3,DeepLabV3+,exposed rebars,87,0.7088,0.1786
+dark+noise,3,DeepLabV3+,spalling,374,0.8761,0.1365
+dark+noise,3,YOLO11,crack,198,0.8519,0.1348
+dark+noise,3,YOLO11,alligator crack,37,0.9369,0.0646
+dark+noise,3,YOLO11,exposed rebars,87,0.9808,0.0077
+dark+noise,3,YOLO11,spalling,374,0.9848,0.0091
+motion+dark+jpeg,1,SegFormer,crack,198,0.7492,0.2581
+motion+dark+jpeg,1,SegFormer,alligator crack,37,0.7117,0.3403
+motion+dark+jpeg,1,SegFormer,exposed rebars,87,0.3065,0.6442
+motion+dark+jpeg,1,SegFormer,spalling,374,0.6595,0.4248
+motion+dark+jpeg,1,UNet-EffNet,crack,198,0.7542,0.2316
+motion+dark+jpeg,1,UNet-EffNet,alligator crack,37,0.6667,0.4287
+motion+dark+jpeg,1,UNet-EffNet,exposed rebars,87,0.3333,0.5566
+motion+dark+jpeg,1,UNet-EffNet,spalling,374,0.6747,0.3865
+motion+dark+jpeg,1,DeepLabV3+,crack,198,0.8232,0.1807
+motion+dark+jpeg,1,DeepLabV3+,alligator crack,37,0.8288,0.2967
+motion+dark+jpeg,1,DeepLabV3+,exposed rebars,87,0.4406,0.4351
+motion+dark+jpeg,1,DeepLabV3+,spalling,374,0.7585,0.3107
+motion+dark+jpeg,1,YOLO11,crack,198,0.8636,0.1646
+motion+dark+jpeg,1,YOLO11,alligator crack,37,0.9009,0.2415
+motion+dark+jpeg,1,YOLO11,exposed rebars,87,0.7471,0.2665
+motion+dark+jpeg,1,YOLO11,spalling,374,0.8173,0.2756
+motion+dark+jpeg,2,SegFormer,crack,198,0.8586,0.1539
+motion+dark+jpeg,2,SegFormer,alligator crack,37,0.9279,0.1434
+motion+dark+jpeg,2,SegFormer,exposed rebars,87,0.6437,0.3166
+motion+dark+jpeg,2,SegFormer,spalling,374,0.8850,0.1687
+motion+dark+jpeg,2,UNet-EffNet,crack,198,0.8485,0.1417
+motion+dark+jpeg,2,UNet-EffNet,alligator crack,37,0.8829,0.1990
+motion+dark+jpeg,2,UNet-EffNet,exposed rebars,87,0.6284,0.3063
+motion+dark+jpeg,2,UNet-EffNet,spalling,374,0.8743,0.1661
+motion+dark+jpeg,2,DeepLabV3+,crack,198,0.9310,0.0723
+motion+dark+jpeg,2,DeepLabV3+,alligator crack,37,0.9640,0.0723
+motion+dark+jpeg,2,DeepLabV3+,exposed rebars,87,0.7893,0.1664
+motion+dark+jpeg,2,DeepLabV3+,spalling,374,0.9314,0.0871
+motion+dark+jpeg,2,YOLO11,crack,198,0.9596,0.0479
+motion+dark+jpeg,2,YOLO11,alligator crack,37,0.9820,0.0668
+motion+dark+jpeg,2,YOLO11,exposed rebars,87,0.9732,0.0218
+motion+dark+jpeg,2,YOLO11,spalling,374,0.9795,0.0294
+motion+dark+jpeg,3,SegFormer,crack,198,0.9461,0.0627
+motion+dark+jpeg,3,SegFormer,alligator crack,37,0.9730,0.0189
+motion+dark+jpeg,3,SegFormer,exposed rebars,87,0.9617,0.0267
+motion+dark+jpeg,3,SegFormer,spalling,374,0.9947,0.0023
+motion+dark+jpeg,3,UNet-EffNet,crack,198,0.9327,0.0722
+motion+dark+jpeg,3,UNet-EffNet,alligator crack,37,1.0000,0.0094
+motion+dark+jpeg,3,UNet-EffNet,exposed rebars,87,0.9425,0.0541
+motion+dark+jpeg,3,UNet-EffNet,spalling,374,0.9884,0.0118
+motion+dark+jpeg,3,DeepLabV3+,crack,198,0.9966,0.0086
+motion+dark+jpeg,3,DeepLabV3+,alligator crack,37,0.9910,0.0155
+motion+dark+jpeg,3,DeepLabV3+,exposed rebars,87,0.9962,0.0098
+motion+dark+jpeg,3,DeepLabV3+,spalling,374,0.9982,0.0042
+motion+dark+jpeg,3,YOLO11,crack,198,0.9966,0.0057
+motion+dark+jpeg,3,YOLO11,alligator crack,37,1.0000,0.0000
+motion+dark+jpeg,3,YOLO11,exposed rebars,87,1.0000,0.0000
+motion+dark+jpeg,3,YOLO11,spalling,374,1.0000,0.0000

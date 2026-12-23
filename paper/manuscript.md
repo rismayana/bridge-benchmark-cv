@@ -1,16 +1,16 @@
-# Does the Benchmark Ranking Transfer? A Multi-Seed Audit of Robustness, Cross-Dataset Generalization, Speed and Leakage for Bridge Damage Segmentation on DACL10k
+# Does the Benchmark Ranking Transfer? A Multi-Seed Audit of Robustness, Cross-Dataset Generalization and Leakage for Bridge Damage Segmentation on DACL10k
 
 ## Abstract
 
-Bridge damage segmentation models are ranked by benchmark accuracy, but inspection needs reliability under degraded capture and on new data. Four off-the-shelf models (SegFormer-B2, UNet-EfficientNet-B4, DeepLabV3+, YOLO11-seg) were trained with three seeds each on DACL10k, tested under six single and three compound corruptions, scored for missed critical damage and, without retraining, tested on two independently labeled datasets. Differences were claimed only if Holm-significant and consistent across seeds. SegFormer led on DACL10k (mean IoU 0.444) and corrosion images but tied with two convolutional models on S2DS. Robustness did not follow accuracy: under motion blur with JPEG compression UNet-EfficientNet matched SegFormer in mIoU yet missed less critical damage, and blur removed most DeepLabV3+ predictions. Compound corruptions hurt more than their worst component. Tuned thresholds did not transfer, one seed reversed two conclusions, and scene leakage inflated scores by under 0.01. The results are condensed into a pre-deployment acceptance protocol.
+Bridge damage segmentation models are ranked by benchmark accuracy, but inspection needs reliability under degraded capture and on new data. Four off-the-shelf models (SegFormer-B2, UNet-EfficientNet-B4, DeepLabV3+, YOLO11-seg) were trained with three seeds each on DACL10k, tested under six single and three compound synthetic corruptions, scored for critical damage missed entirely and, without retraining, tested on two independently labeled datasets. Differences were claimed only if Holm-significant and consistent across seeds. SegFormer led on DACL10k (mean IoU 0.444) and corrosion images but not on S2DS. Robustness did not follow accuracy: under combined motion blur and JPEG, UNet-EfficientNet matched SegFormer in mIoU yet missed fewer critical defects, and blur removed most DeepLabV3+ predictions. Compound corruptions hurt more than their worst component; with three combined, no model found a third of critical damage. Tuned thresholds did not transfer, and one seed reversed two conclusions. The results are condensed into a proposed pre-deployment acceptance protocol.
 
 ## Highlights
 
 - Four segmentation models, three seeds each, tested on DACL10k and two independently labeled datasets
-- The DACL10k ranking held on corrosion images but became a statistical tie on S2DS
-- At equal mIoU under motion blur plus JPEG, UNet-EffNet missed less critical damage than SegFormer
-- Compound corruptions hurt more than their worst component; tuned thresholds did not transfer
-- A pre-deployment acceptance protocol turns the benchmark results into model choices for inspection
+- The DACL10k ranking held on corrosion images, but SegFormer's lead vanished on S2DS
+- Under motion blur plus JPEG, UNet-EffNet matched SegFormer in mIoU but missed fewer critical defects
+- Combined corruptions hurt more than their worst component; with three, no model found a third of critical damage
+- A proposed pre-deployment acceptance protocol turns benchmark results into model choices
 
 ## Keywords
 
@@ -34,10 +34,10 @@ Our contributions are:
 1. A controlled multi-label benchmark of four model families with three seeds, tested under six corruptions at five severities and three compound corruptions, with a paired image-level bootstrap with Holm correction, and a claim rule that also requires the same direction in every seed.
 2. A test without retraining on two independently labeled datasets, S2DS and a corrosion condition-state dataset, showing that the DACL10k ranking transfers only partly and that tuned thresholds do not transfer.
 3. A leakage audit by local-feature retrieval and geometric verification with positive controls, applied both between datasets and within the DACL10k split, with the effect of overlap on mIoU quantified.
-4. Speed measured for all models on one GPU, end to end to the class masks.
-5. A measure of missed critical damage (cracks, exposed rebars, spalling) next to mIoU, and a pre-deployment acceptance protocol that turns the results into model choices for inspection scenarios, with the evaluation code released for reuse.
+4. Model throughput measured for all models on one GPU, from input tensor to the class masks.
+5. A zero-overlap miss rate for critical damage (cracks, exposed rebars, spalling) next to mIoU, and a proposed pre-deployment acceptance protocol that turns the results into model choices for inspection scenarios, with the evaluation code released for reuse.
 
-We do not propose a new architecture and do not compete with challenge-winning ensembles. Seeds, corruption tests and leakage checks have each been used before on DACL10k [@ma2026; @rafiei2026; @ali2026]; the contribution here is to combine them with an external test in one audit of whether the benchmark ranking transfers, and to translate the result into a model profile, scenario guidance and an acceptance protocol that an inspection team can apply to its own models and images (Section 5.6).
+We do not propose a new architecture and do not compete with challenge-winning ensembles. Seeds, corruption tests and leakage checks have each been used before on DACL10k [@ma2026; @rafiei2026; @ali2026]; the contribution here is to combine them with an external test in one audit of whether the benchmark ranking transfers, and to translate the result into a model profile, scenario guidance and a proposed acceptance protocol that an inspection team can apply to its own models and images (Section 5.6). The evaluation has three levels: the DACL10k test split measures accuracy within the source distribution, the corruptions measure sensitivity to capture quality, and the two external datasets, from other bridges, cameras and annotators, test transfer to new data. A bridge-disjoint split of DACL10k, which would lie between the first and the third level, was not possible because the dataset does not identify bridges.
 
 ## 2. Related work
 
@@ -55,7 +55,7 @@ Because the official test labels are hidden, recent journal studies repartition 
 
 ### 2.4 Reliability studies on DACL10k
 
-Two recent works move beyond accuracy. Rafiei et al. [@rafiei2026] combine a ViT-S adapter with conformal calibration, five seeds and 17 perturbations, and state that external-domain transfer remains unvalidated. Ali and Nasir [@ali2026] release code for a manuscript on calibrated uncertainty, explanations and robustness, with three seeds, four corruptions at three severities, and a near-duplicate filter based on perceptual hashing. Their SegFormer-B2 result (0.410 ± 0.002 on the official validation split) is close to ours.
+Two recent works move beyond accuracy. Rafiei et al. [@rafiei2026] combine a ViT-S adapter with conformal calibration, five seeds and 17 perturbations, and state that external-domain transfer remains unvalidated. Ali and Nasir [@ali2026] release code for a manuscript on calibrated uncertainty, explanations and robustness, with three seeds, four corruptions at three severities, and a near-duplicate filter based on perceptual hashing. Their SegFormer-B2 baseline reached 0.410 ± 0.002 on the official validation split.
 
 ### 2.5 Robustness, dataset shift and evaluation practice
 
@@ -77,7 +77,7 @@ Table: Table 1. Evaluation practice in recent DACL10k studies.
 | Ali and Nasir [@ali2026] | 3 seeds, bootstrap + Holm | 4 types, 3 levels | No | Perceptual hash | Not stated |
 | This study | 3 seeds, bootstrap + Holm + seed-consistency rule | 6 types, 5 levels; 3 compound | S2DS, corrosion | Geometric verification with positive controls | Yes (L4, to masks) |
 
-The gap this study fills is the external test. No DACL10k study we found evaluates trained models on independently labeled data, and none audits whether external images overlap the training source. Our corruption test covers fewer types than [@rafiei2026] but more severities than [@ali2026], and adds compression and haze, which matter for drone footage, as well as compound corruptions and a measure of missed critical damage.
+The gap this study fills is the external test. No DACL10k study we found evaluates trained models on independently labeled data, and none audits whether external images overlap the training source. Our corruption test covers fewer types than [@rafiei2026] but more severities than [@ali2026], and adds compression and haze, which matter for drone footage, as well as compound corruptions and a zero-overlap miss rate for critical damage.
 
 ## 3. Methods
 
@@ -133,11 +133,11 @@ The PyTorch models used Albumentations [@buslaev2020] with flips, 90° rotation,
 
 **Compound corruptions.** Field images often suffer several degradations at once. Three combinations were tested at severities 1–3: motion blur + JPEG (a moving camera with compressed video), low light + Gaussian noise (shade under the deck, where the sensor raises gain) and motion blur + low light + JPEG. The components were applied in that order, each at the same severity and with the same random pattern as in the single-corruption test, so that a compound result can be compared directly with its worst component applied alone.
 
-**Missed critical damage.** mIoU averages over 19 classes, including objects such as drainage whose omission carries little risk, and it rewards pixel overlap rather than finding each damage. We therefore also measured how often damage that indicates cracking or loss of concrete section was missed entirely. For crack, alligator crack, exposed rebars and spalling, each image–class pair present in the test labels (696 pairs in 791 images: 198, 37, 87 and 374) counts as missed if no predicted pixel of that class overlaps it, and the miss rate is the share of missed pairs. Because a single overlapping pixel counts as found, the rate is a lower bound on what an inspector would call missed. It was computed on clean images, at severity 3 of each single corruption and at every compound severity, with the same bootstrap and claim rule as mIoU.
+**Zero-overlap miss rate.** mIoU averages over 19 classes, including objects such as drainage whose omission carries little risk, and it rewards pixel overlap rather than finding each damage. We therefore also measured how often damage that indicates cracking or loss of concrete section was missed entirely. For crack, alligator crack, exposed rebars and spalling, each image–class pair present in the test labels (696 pairs in 791 images: 198, 37, 87 and 374) counts as missed if no predicted pixel of that class overlaps it, and the zero-overlap miss rate is the share of missed pairs. Because a single overlapping pixel counts as found, the rate is a lower bound on what an inspector would call missed; it does not assess coverage, crack continuity or crack width. As a stricter check, a pair was also counted as missed if less than 10% or 25% of its labeled pixels were predicted. The rates were computed on clean images, at severity 3 of each single corruption and at every compound severity, with the same bootstrap and claim rule as mIoU.
 
 ![Fig. 2. The six corruptions at five severities, applied to one DACL10k test image after resizing to 512 px.](figures/fig2_corruptions.png)
 
-**External test.** Models were applied without retraining. One global threshold per run was chosen on the DACL10k validation split from a grid of 0.05 to 0.90 in steps of 0.05 and is the main setting; the default thresholds are reported as a sensitivity analysis. To see how sensitive each result is to this choice, IoU was also computed at every threshold of the grid on the DACL10k test split, S2DS and the corrosion data. The best threshold on a test set uses its own labels, so it is an optimistic reference rather than a usable setting.
+**External test.** Models were applied without retraining. One global threshold per run (the tuned threshold) was chosen on the DACL10k validation split from a grid of 0.05 to 0.90 in steps of 0.05 and is the main setting; the default thresholds are reported as a sensitivity analysis. To see how sensitive each result is to this choice, IoU was also computed at every threshold of the grid on the DACL10k test split, S2DS and the corrosion data. The best threshold on a test set uses its own labels, so it is an optimistic reference rather than a usable setting.
 
 **Statistics.** Model scores are means over the three seeds. Pairs of models were compared with a paired bootstrap over images [@efron1993] (10,000 resamples, the same resampled images for all seeds and models), and two-sided p-values were Holm-corrected [@holm1979]. A difference is claimed only if it is significant after correction and has the same sign in all three seeds. The seed standard deviation describes training variation and the bootstrap interval describes variation over test images; neither captures variation between bridges. The same test and rule were applied at every corruption severity and to the per-corruption mean mIoU and retention.
 
@@ -178,7 +178,7 @@ The UNet-EffNet vs DeepLabV3+ gap was small (0.017) but consistent; with one see
 
 ### 4.2 Robustness (RQ2)
 
-Robustness did not follow accuracy, and its ranking depended on the corruption (Table 6, Fig. 4). SegFormer retained the most accuracy under Gaussian blur, noise, low light and haze, but UNet-EffNet retained more under JPEG compression and matched it under motion blur.
+Robustness did not follow accuracy, and its ranking depended on the corruption (Table 6, Fig. 4). SegFormer had the highest mean mIoU under Gaussian blur, noise, low light and haze and the highest retention under noise and haze, but UNet-EffNet retained more under JPEG compression and matched it under motion blur.
 
 Table: Table 6. Retention per corruption: mean over severities 1–5 of mIoU divided by clean mIoU, mean of three seeds, 95% bootstrap interval in brackets. Best per row in bold.
 
@@ -204,11 +204,11 @@ The loss under blur was a loss of output. Averaged over three seeds, the false-a
 
 **Compound corruptions.** Combined corruptions were worse than their worst component alone in 34 of 36 model–condition cases (Fig. 5). Under low light + noise at severity 3, SegFormer fell to 0.247 mIoU, while its worse component alone left 0.408; with all three corruptions at severity 3 no model kept more than 0.057. The two exceptions were DeepLabV3+ under motion blur + JPEG at severities 1–2, where blur alone had already removed most of its predictions. SegFormer and UNet-EffNet stayed ahead of DeepLabV3+ and YOLO11 in every compound condition. Between the two, SegFormer was higher under low light + noise (0.040 at severity 2, 95% CI 0.028–0.052), while under the two combinations with motion blur they were tied (difference at most 0.019 and not consistent across seeds). YOLO11 lost half its mIoU already at low light + noise severity 1 (0.175), which again reflects its missing noise augmentation.
 
-![Fig. 5. Compound corruptions. Top: mIoU (solid) and the mIoU of the worst component applied alone at the same severity (dotted). Bottom: share of critical damage (crack, alligator crack, exposed rebars, spalling) missed entirely. Mean of three seeds; bands are 95% bootstrap intervals over images.](figures/fig5_compound.png)
+![Fig. 5. Compound corruptions. Top: mIoU (solid) and the mIoU of the worst component applied alone at the same severity (dotted). Bottom: zero-overlap miss rate of critical damage (crack, alligator crack, exposed rebars, spalling). Mean of three seeds; bands are 95% bootstrap intervals over images.](figures/fig5_compound.png)
 
-**Missed critical damage.** Even on clean images, a large share of critical damage was not touched by any prediction (Table 7). SegFormer missed 0.299 of the image–class pairs (95% CI 0.268–0.332), fewer than every other model under the claim rule, against 0.354 for UNet-EffNet, 0.372 for DeepLabV3+ and 0.542 for YOLO11. Cracks and spalling were missed most often (0.33–0.43 for the three PyTorch models) and exposed rebars least (0.15–0.18), while YOLO11 missed 0.63 of the exposed-rebar images. Low light and haze raised the miss rates by at most 0.07, but blur raised them sharply: at severity 3 of Gaussian blur DeepLabV3+ missed 0.93 of the pairs.
+**Zero-overlap miss rate.** Even on clean images, a large share of critical damage was not touched by any prediction (Table 7). SegFormer missed 0.299 of the image–class pairs (95% CI 0.268–0.332), fewer than every other model under the claim rule, against 0.354 for UNet-EffNet, 0.372 for DeepLabV3+ and 0.542 for YOLO11. Cracks and spalling were missed most often (0.33–0.43 for the three PyTorch models) and exposed rebars least (0.15–0.18), while YOLO11 missed 0.63 of the exposed-rebar images. Low light and haze raised the miss rates by at most 0.07, but blur raised them sharply: at severity 3 of Gaussian blur DeepLabV3+ missed 0.93 of the pairs. With the stricter criteria the rates rose (clean SegFormer 0.38 at 10% coverage and 0.45 at 25%), and SegFormer still missed fewer pairs than every other model under the claim rule.
 
-Table: Table 7. Share of critical-damage image–class pairs missed entirely (lower is better), on clean images and at severity 3 of each corruption. Mean of three seeds; best per row in bold.
+Table: Table 7. Zero-overlap miss rate: share of critical-damage image–class pairs not touched by any prediction (lower is better), on clean images and at severity 3 of each corruption. Mean of three seeds; best per row in bold.
 
 | Condition | SegFormer | UNet-EffNet | DeepLabV3+ | YOLO11 |
 | --- | --- | --- | --- | --- |
@@ -222,7 +222,7 @@ Table: Table 7. Share of critical-damage image–class pairs missed entirely (lo
 
 † YOLO11 was trained without noise augmentation.
 
-The miss rate separated models that mIoU did not. Under motion blur + JPEG at severity 2, SegFormer and UNet-EffNet had the same mIoU (0.283 and 0.287; difference −0.005, 95% CI −0.017 to 0.009), but UNet-EffNet missed fewer critical pairs (0.626 vs 0.679; difference 0.053, 95% CI 0.030–0.076, same sign in all seeds although small in one). At severity 3 the gap grew to 0.106 (0.785 vs 0.891). Single motion blur and JPEG pointed the same way (0.058 and 0.043 at severity 3), but not consistently across seeds. Under low light + noise the order was reversed: SegFormer missed fewer pairs than UNet-EffNet at severities 1 and 2 (0.324 vs 0.389, 0.402 vs 0.462).
+The miss rate separated models that mIoU did not. Under motion blur + JPEG at severity 2, SegFormer and UNet-EffNet had the same mIoU (0.283 and 0.287; difference −0.005, 95% CI −0.017 to 0.009), but UNet-EffNet missed fewer critical pairs (0.626 vs 0.679; difference 0.053, 95% CI 0.030–0.076, same sign in all seeds although small in one). At severity 3 the gap grew to 0.106 (0.785 vs 0.891). Single motion blur and JPEG pointed the same way (0.058 and 0.043 at severity 3), but not consistently across seeds. The advantage is mainly in finding a defect at all, not in covering it: with the 10% coverage criterion it remained significant at severity 2 (0.707 vs 0.735) but one seed reversed, and it met the claim rule only at severity 3 (0.855 vs 0.923); with the 25% criterion it was significant at severities 2 and 3 but not consistent across seeds. Under low light + noise the order was reversed: SegFormer missed fewer pairs than UNet-EffNet at severities 1 and 2 (0.324 vs 0.389, 0.402 vs 0.462), and this held under both stricter criteria.
 
 ### 4.3 Cross-dataset generalization (RQ3)
 
@@ -239,34 +239,34 @@ Table: Table 8. IoU on matched classes, with thresholds tuned on the DACL10k val
 
 ![Fig. 6. IoU on DACL10k and on the external datasets for the matched classes (tuned thresholds, mean of three seeds, 95% bootstrap intervals).](figures/fig6_external.png)
 
-On S2DS, SegFormer, DeepLabV3+ and UNet-EffNet were statistically tied, and only YOLO11 was significantly lower, under both threshold settings. On corrosion, SegFormer was significantly better than all three others under both settings. SegFormer's drop from DACL10k to S2DS (0.067) was significant with tuned thresholds; with default thresholds it was 0.048 (95% CI −0.000 to 0.094). On S2DS all models predicted more damage than was labeled: recall was 0.88–0.91 but precision 0.36–0.42 (tuned thresholds). The lenient IoU kept the same order as the standard IoU (UNet-EffNet 0.452, DeepLabV3+ 0.433, SegFormer 0.424, YOLO11 0.375), so the tie is not an artifact of single-label scoring. IoU across datasets is not directly comparable because damage prevalence differs: rust covers 25% of pixels in the corrosion images but 2% in DACL10k, which partly explains the higher corrosion IoU.
+On S2DS, SegFormer, DeepLabV3+ and UNet-EffNet were statistically tied, and only YOLO11 was significantly lower, under both threshold settings. On corrosion, SegFormer was significantly better than all three others under both settings. SegFormer's drop from DACL10k to S2DS (0.067) was significant with tuned thresholds; with default thresholds it was 0.048 (95% CI −0.000 to 0.094). On S2DS all models predicted more damage than was labeled: recall was 0.88–0.91 but precision 0.36–0.42 (tuned thresholds). Under the lenient IoU the order was the same as under the standard IoU (UNet-EffNet 0.452, DeepLabV3+ 0.433, SegFormer 0.424, YOLO11 0.375), but the gaps widened: with tuned thresholds UNet-EffNet was ahead of SegFormer (0.028, 95% CI 0.011–0.046) and of DeepLabV3+ (0.019, 95% CI 0.004–0.034) under the claim rule, while with default thresholds no difference among the three met it. SegFormer's DACL10k lead was therefore not recovered by either scoring of S2DS. IoU across datasets is not directly comparable because damage prevalence differs: rust covers 25% of pixels in the corrosion images but 2% in DACL10k, which partly explains the higher corrosion IoU.
 
-Tuned thresholds did not transfer. They changed across seeds (SegFormer 0.30, 0.15 and 0.25; DeepLabV3+ 0.35, 0.45 and 0.30) although validation mIoU was nearly flat around the optimum, and they lowered S2DS IoU (SegFormer 0.383 tuned vs 0.404 default). On the corrosion data, recall rose sharply from Fair (0.63–0.68) to Poor (0.80–0.85) and stayed at that level for Severe (0.79–0.84).
+Tuned thresholds did not transfer. They changed across seeds (SegFormer 0.30, 0.15 and 0.25; DeepLabV3+ 0.35, 0.45 and 0.30; UNet-EffNet 0.40, 0.40 and 0.25; YOLO11 0.15, 0.15 and 0.25) although validation mIoU was nearly flat around the optimum, and they lowered S2DS IoU (SegFormer 0.383 tuned vs 0.404 default). On the corrosion data, recall rose sharply from Fair (0.63–0.68) to Poor (0.80–0.85) and stayed at that level for Severe (0.79–0.84).
 
-**Threshold sensitivity.** On DACL10k and on the corrosion data, the IoU of the three PyTorch models changed little with the threshold (Fig. 7): the default of 0.5 lost at most 0.002 IoU on DACL10k and 0.008 on corrosion against the best threshold chosen on the test labels. YOLO11 peaked at lower confidence on these two datasets (0.05–0.20) and lost 0.010 on DACL10k and 0.035 on corrosion at its default of 0.25. On S2DS the curves of the PyTorch models rose steadily up to 0.90, the end of the grid: IoU was 0.422–0.436 at 0.90 against 0.394–0.404 at 0.5, and the thresholds tuned on DACL10k lost 0.033–0.053. Only very confident pixels matched the S2DS labels, consistent with the over-prediction noted above. The three models stayed within 0.025 of each other at every threshold, so the S2DS tie does not depend on the threshold.
+**Threshold sensitivity.** On DACL10k and on the corrosion data, the IoU of the three PyTorch models changed little with the threshold (Fig. 7): the default of 0.5 lost at most 0.002 IoU on DACL10k and 0.008 on corrosion against the best threshold chosen on the test labels. YOLO11 peaked at lower confidence on these two datasets (0.05–0.20) and lost 0.010 on DACL10k and 0.035 on corrosion at its default of 0.25. On S2DS the curves of the PyTorch models rose steadily up to 0.90, the end of the grid: IoU was 0.422–0.436 at 0.90 against 0.394–0.404 at 0.5, and the thresholds tuned on DACL10k lost 0.033–0.053. Only very confident pixels matched the S2DS labels, consistent with the over-prediction noted above. The three models stayed within 0.025 of each other at every threshold, so the S2DS tie in standard IoU does not depend on the threshold.
 
 ![Fig. 7. IoU against decision threshold on DACL10k, S2DS and the corrosion data (mean of three seeds; bands show the range over seeds).](figures/fig7_thresholds.png)
 
 ### 4.4 Reliability of claims (RQ4)
 
-Two conclusions from seed 42 alone were reversed by the extra seeds. UNet-EffNet looked most robust to blur (0.356), but its other seeds gave 0.305 and 0.323, placing it below SegFormer. SegFormer was best or tied in 17 classes with seed 42 but in 13 over three seeds. Conversely, the small UNet-EffNet vs DeepLabV3+ gap became a consistent difference only with three seeds.
+Two conclusions from seed 42 alone were reversed by the extra seeds. In the single-severity blur test, UNet-EffNet looked most robust to blur (0.356), but its other seeds gave 0.305 and 0.323, placing it below SegFormer. SegFormer was best or tied in 17 classes with seed 42 but in 13 over three seeds. Conversely, the small UNet-EffNet vs DeepLabV3+ gap became a consistent difference only with three seeds.
 
-**Leakage audit.** No S2DS image was derived from DACL10k. The best match of any of the 743 S2DS images had 4 inliers (median 3), while 37 of 40 positive controls were found (source inliers 17–400). Within DACL10k, 47 of 791 test images (5.9%) had a training neighbor of the same scene (11–582 inliers, median 99), and 39 of 40 controls were found (Table 9).
+**Leakage audit.** No geometric overlap between S2DS and DACL10k was detected under our procedure. The best match of any of the 743 S2DS images had 4 inliers (median 3), while 37 of 40 positive controls were found (source inliers 17–400). Within DACL10k, 47 of 791 test images (5.9%) had a training neighbor of the same scene (11–582 inliers, median 99), and 39 of 40 controls were found (Table 9).
 
 Table: Table 9. Effect of train–test scene overlap on DACL10k test mIoU (default thresholds).
 
 | Model | mIoU, all 791 | mIoU, 744 clean | mIoU, 47 with neighbor | Change if clean only |
 | --- | --- | --- | --- | --- |
-| SegFormer | 0.445 | 0.438 | 0.596 | −0.007 |
-| UNet-EffNet | 0.415 | 0.409 | 0.549 | −0.006 |
-| DeepLabV3+ | 0.402 | 0.395 | 0.531 | −0.006 |
-| YOLO11 | 0.350 | 0.344 | 0.473 | −0.006 |
+| SegFormer | 0.444 | 0.437 | 0.592 | −0.007 |
+| UNet-EffNet | 0.419 | 0.413 | 0.554 | −0.006 |
+| DeepLabV3+ | 0.402 | 0.395 | 0.537 | −0.006 |
+| YOLO11 | 0.352 | 0.346 | 0.478 | −0.006 |
 
-Images with a training neighbor scored 0.13–0.16 mIoU higher (95% CIs excluding zero), so leakage exists, but it raised the overall score by only 0.006–0.007, almost equally for all models, and the ranking was unchanged. Values come from the external-test pipeline, a separate inference pass in which YOLO11 instances are merged by per-pixel maximum confidence, and differ from Table 4 by at most 0.004 mIoU. Changes were computed before rounding.
+Images with a training neighbor scored 0.13–0.15 mIoU higher (95% CIs excluding zero), so leakage exists, but it raised the overall score by only 0.006–0.007, almost equally for all models, and the ranking was unchanged. Changes were computed before rounding; tuned thresholds gave the same conclusion.
 
 ### 4.5 Speed
 
-All models exceeded 30 frames per second on one L4 GPU: DeepLabV3+ 127 (7.9 ms), YOLO11 64 (15.7 ms), UNet-EffNet 50 (19.9 ms) and SegFormer 48 (20.7 ms) (Fig. 8). Run-to-run variation was under 3%. The L4 is a data-center GPU, matching processing on a ground station or in the cloud; on-board processing on embedded hardware would be slower, although the relative order may still be informative.
+All models exceeded 30 frames per second of model throughput on one L4 GPU: DeepLabV3+ 127 (7.9 ms), YOLO11 64 (15.7 ms), UNet-EffNet 50 (19.9 ms) and SegFormer 48 (20.7 ms) (Fig. 8). Every round was within 3% of the median. The L4 is a data-center GPU, matching processing on a ground station or in the cloud; on-board processing on embedded hardware would be slower, although the relative order may still be informative.
 
 ![Fig. 8. Accuracy against speed. Error bars are the standard deviation over three seeds; the dashed line marks 30 frames per second.](figures/fig8_accuracy_speed.png)
 
@@ -274,15 +274,15 @@ All models exceeded 30 frames per second on one L4 GPU: DeepLabV3+ 127 (7.9 ms),
 
 ### 5.1 What a benchmark score does and does not tell a user
 
-On DACL10k the ranking was clear and stable, but it held fully on only one of two external datasets. On S2DS, SegFormer's lead of 0.04–0.05 over the two CNNs on the same four classes vanished. One plausible reason is labeling convention: S2DS assigns one class per pixel and draws crack boundaries differently, so part of what DACL10k rewards may be agreement with its own annotators rather than better damage recognition, a form of dataset bias [@torralba2011]. Corrosion is a single, visually distinct class whose labeling is closer to DACL10k rust, and there the ranking held.
+On DACL10k the ranking was clear and stable, but it held fully on only one of two external datasets. On S2DS, SegFormer's lead of 0.04–0.05 over the two CNNs on the same four classes vanished, and under lenient scoring with tuned thresholds UNet-EffNet was ahead. One plausible reason is labeling convention: S2DS assigns one class per pixel and draws crack boundaries differently, so part of what DACL10k rewards may be agreement with its own annotators rather than better damage recognition, a form of dataset bias [@torralba2011]. Corrosion is a single, visually distinct class whose labeling is closer to DACL10k rust, and there the ranking held.
 
-The practical reading is that the benchmark identifies models that are clearly weaker (YOLO11 here) but does not separate the stronger models reliably once the data source changes. This agrees with the observation that small ranking differences are fragile to the choice of test data [@maierhein2018; @recht2019]. A user should test the shortlisted models on a sample of their own images.
+The practical reading is that the benchmark identifies models that are clearly weaker (YOLO11 here) but does not separate the stronger models reliably once the data source changes. The DACL10k results describe accuracy within one data distribution; only the external tests speak to new bridges, cameras and annotators, and two datasets are a small sample of those. This agrees with the observation that small ranking differences are fragile to the choice of test data [@maierhein2018; @recht2019]. A user should test the shortlisted models on a sample of their own images.
 
 ### 5.2 Robustness is a separate property
 
 Robustness is not one property, and it is not ranked like accuracy, consistent with corruption benchmarks in general segmentation [@kamann2020]. DeepLabV3+ is the fastest model and third in accuracy, yet under blur its predictions almost disappear. That failure is a loss of recall, not a rise in false alarms, so a deployment that monitors only false positives would miss it. Image-quality studies already show that blur and compression harm deep networks [@dodge2016; @lee2025]; our results add that the harm differs sharply between models of similar clean accuracy. Compression matters as much for drone inspection, because video is always compressed and streamed or archived footage is often compressed hard. Our test used still-image JPEG, so it shows sensitivity to compression rather than performance on a particular video codec or drone pipeline. Under JPEG the clean order of SegFormer and UNet-EffNet reversed, and YOLO11, only 0.09 mIoU below SegFormer on clean images, became unusable at low quality. A single robustness score would hide both results, so models should be checked against the degradations of the planned capture and transmission chain.
 
-Two further results show that single-corruption mIoU understates the field risk. First, corruptions combined: in almost every case a combination was worse than its worst component, so a model that passes each test separately may still fail on footage that is dark, noisy and compressed at once. Second, mIoU and missed damage can disagree. Under motion blur with compression SegFormer and UNet-EffNet had the same mIoU, yet UNet-EffNet missed fewer cracks, rebars and spalls. For an inspection, where a missed defect costs more than a loose boundary, the miss rate is the more relevant measure, and it should be reported for the classes the owner cares about.
+Two further results show that single-corruption mIoU understates the field risk. First, corruptions combined: in almost every case a combination was worse than its worst component, so a model that passes each test separately may still fail on footage that is dark, noisy and compressed at once. Second, mIoU and missed damage can disagree. Under motion blur with compression SegFormer and UNet-EffNet had the same mIoU, yet UNet-EffNet left fewer cracks, rebars and spalls untouched; the difference was smaller and less consistent once partial coverage was required. The two errors have different costs in an inspection. A missed defect does not enter the follow-up list and may stay unrepaired until the next cycle, whereas a false alarm adds manual review time. mIoU mixes both and weighs boundary accuracy, so the miss rate for the classes the owner cares about should be reported next to it, together with the false-alarm rate as a proxy for review workload.
 
 ### 5.3 Thresholds and seeds
 
@@ -292,7 +292,7 @@ Three seeds were enough to reverse two conclusions and to confirm one small diff
 
 ### 5.4 Leakage
 
-Near-duplicate overlap between training and test sets is a known source of inflated scores [@barz2020; @kapoor2023]. Scene-level overlap inside DACL10k is real but small for random splits, and it inflated all models by nearly the same amount. Perceptual hashes, as used in [@ali2026], detect near-identical images; our geometric check also finds crops and different views of the same scene, and its positive controls give a measured sensitivity (92.5–97.5%). The audit only finds overlapping views; images of the same bridge that show different elements can still fall on both sides of the split. We recommend that future DACL10k splits group images by scene and, where the metadata allow, by bridge.
+Near-duplicate overlap between training and test sets is a known source of inflated scores [@barz2020; @kapoor2023]. Scene-level overlap inside DACL10k is real but small for a stratified image-level split, and it inflated all models by nearly the same amount. Perceptual hashes, as used in [@ali2026], detect near-identical images; our geometric check also finds crops and different views of the same scene, and its positive controls give a measured sensitivity (92.5–97.5%). The audit only finds overlapping views; images of the same bridge that show different elements can still fall on both sides of the split. We recommend that future DACL10k splits group images by scene and, where the metadata allow, by bridge.
 
 ### 5.5 Comparison with published scores
 
@@ -307,34 +307,34 @@ Table: Table 10. Profile of the four models across the evaluation dimensions (me
 | Dimension | SegFormer | UNet-EffNet | DeepLabV3+ | YOLO11 |
 | --- | --- | --- | --- | --- |
 | Accuracy, DACL10k mIoU | 0.444 (best) | 0.419 | 0.402 | 0.352 (lowest) |
-| Critical damage missed, clean | 0.30 (fewest) | 0.35 | 0.37 | 0.54 |
+| Zero-overlap miss rate, clean | 0.30 (fewest) | 0.35 | 0.37 | 0.54 |
 | Weakest corruption (retention) | Motion blur (0.49) | Gaussian blur (0.50) | Gaussian blur (0.26) | JPEG and motion blur (0.32) |
-| Ranked first under | Gaussian blur, noise, low light, haze; low light + noise | JPEG; fewest misses under motion blur + JPEG | None | None; tied under low light |
-| External, S2DS | Tied with top three | Tied with top three | Tied with top three | Lower |
+| Ranked first under | Gaussian blur, noise, low light, haze; low light + noise | JPEG; fewest zero-overlap misses under motion blur + JPEG | None | None; tied in retention under low light |
+| External, S2DS | Tied with top three | Tied with top three; ahead in lenient IoU (tuned) | Tied with top three | Lower |
 | External, corrosion | Best | Below SegFormer | Below SegFormer | Below SegFormer |
 | Threshold sensitivity | Low on source; high across datasets | Low on source; high across datasets | Low on source; high across datasets | High |
 | Seed spread of mIoU (SD) | 0.003 | 0.004 | 0.005 | 0.016 |
 | Speed, L4 (FPS) | 48 | 50 | 127 | 64 |
-| Main risk | More missed damage than UNet-EffNet under blur plus compression | Lower clean accuracy | Missed damage on blurred images | Collapse under compression; variable training |
+| Main risk | More zero-overlap misses than UNet-EffNet under blur plus compression | Lower clean accuracy | Missed damage on blurred images | Collapse under compression; variable training |
 
 Table 11 translates the profile into typical inspection scenarios. Each scenario is matched to the test condition that best represents its expected degradations, at severity 2 (motion blur 9 px, JPEG quality 30, intensity × 0.5, noise σ = 12). The mapping is an assumption: the actual severities depend on the camera, platform and transmission chain, and should be measured for a given project.
 
-Table: Table 11. Inspection scenarios, the test condition used to represent them, and the results (mean of three seeds). Model favored: lowest miss rate or highest mIoU under the claim rule.
+Table: Table 11. Inspection scenarios, the test condition used to represent them, and the results (mean of three seeds). Model favored: lowest zero-overlap miss rate or highest mIoU under the claim rule.
 
 | Scenario | Expected degradations | Test condition | mIoU (SF / UNet / DLV / YOLO) | Critical missed (SF / UNet / DLV / YOLO) | Model favored |
 | --- | --- | --- | --- | --- | --- |
 | Close-range still photos in good light | Little | Clean | 0.44 / 0.42 / 0.40 / 0.35 | 0.30 / 0.35 / 0.37 / 0.54 | SegFormer |
 | Drone or pole camera under the deck | Shade, sensor noise | Low light + noise | 0.38 / 0.34 / 0.27 / 0.06† | 0.40 / 0.46 / 0.52 / 0.82† | SegFormer |
-| Vehicle-mounted camera or moving drone, streamed video | Motion blur, compression | Motion blur + JPEG | 0.28 / 0.29 / 0.17 / 0.09 | 0.68 / 0.63 / 0.76 / 0.95 | UNet-EffNet (equal mIoU, fewer misses) |
+| Vehicle-mounted camera or moving drone, streamed video | Motion blur, compression | Motion blur + JPEG | 0.28 / 0.29 / 0.17 / 0.09 | 0.68 / 0.63 / 0.76 / 0.95 | UNet-EffNet, weakly (equal mIoU, fewer zero-overlap misses; not consistent under coverage criteria) |
 | Moving drone video under the deck | Motion blur, shade, compression | Motion blur + low light + JPEG | 0.21 / 0.19 / 0.11 / 0.05 | 0.76 / 0.73 / 0.83 / 0.97 | None adequate; SegFormer and UNet-EffNet tied; improve capture |
 
 SF = SegFormer, UNet = UNet-EffNet, DLV = DeepLabV3+, YOLO = YOLO11. † YOLO11 was trained without noise augmentation.
 
-The last row is the most important for practice: when degradations combine, no model in this study found even a third of the critical damage, so the remedy lies in the capture (slower flight, lighting, lower compression), not in the choice of model.
+The last row is the most important for practice: when motion blur, low light and compression combine, no model in this study found even a third of the critical damage, so the remedy lies in the capture (slower flight, lighting, lower compression), not in the choice of model.
 
-Table 12 condenses the study into a protocol that an asset owner or inspection contractor can apply before deploying any segmentation model, including models not tested here. The protocol fixes what to measure and how to decide; the tolerances, such as the acceptable miss rate, are for the owner to set, because they depend on the inspection purpose and the cost of a missed defect.
+Table 12 condenses the study into a proposed protocol that an asset owner or inspection contractor can apply before deploying any segmentation model, including models not tested here. The protocol fixes what to measure and how to decide; the tolerances, such as the acceptable miss rate, are for the owner to set, because they depend on the inspection purpose and the cost of a missed defect.
 
-Table: Table 12. Pre-deployment acceptance protocol for damage segmentation models, with the evidence from this study for each step.
+Table: Table 12. Proposed pre-deployment acceptance protocol for damage segmentation models, with the evidence from this study for each step.
 
 | Step | What to measure | Decision | Evidence in this study |
 | --- | --- | --- | --- |
@@ -345,23 +345,23 @@ Table: Table 12. Pre-deployment acceptance protocol for damage segmentation mode
 | 5. Split and leakage audit | Scene- or bridge-grouped split; geometric overlap check with positive controls | Report scores on non-overlapping images | 5.9% of test images had training neighbors; inflation under 0.01 |
 | 6. Throughput on target hardware | Frame rate end to end on the deployment hardware | Must meet the capture rate | All models exceeded 48 FPS on an L4; embedded hardware not tested |
 
-All steps except the last two can be run with the released code on the owner's images, given a small labeled sample. The protocol has been derived from, and illustrated on, the four models in this study; it has not been validated in a field deployment.
+All steps can be run with the released code on the owner's images, given a small labeled sample; grouping the split by bridge in step 5 needs bridge metadata, and step 6 must be run on the deployment hardware. The protocol has been derived from, and illustrated on, the four models in this study; it has not been validated in a field deployment.
 
 ### 5.7 Limitations
 
-1. Three seeds per model; the claim rule is conservative but the seed variance is estimated from three values.
+1. Three seeds per model; the claim rule is conservative but the seed variance is estimated from three values, and the results should not be generalized to other seeds or training budgets.
 2. Pretraining differs across models (ADE20K, ImageNet, COCO). Khan and Kromanis [@khan2026] show pretraining strongly affects DACL10k results, so the results describe model configurations as packaged, not architecture families in isolation.
 3. YOLO11 uses the Ultralytics loss and augmentation and is trained as instance segmentation; noise augmentation was used only for the PyTorch models.
 4. Corruptions were synthetic and applied after resizing. Three combinations were tested, but real footage mixes degradations at severities that vary within a flight, and video codecs differ from still-image JPEG. The mapping of scenarios to test conditions in Table 11 is an assumption.
-5. S2DS images are patches cut from larger photos and may be correlated, so its intervals may be too narrow.
+5. S2DS images are patches cut from larger photos and may be correlated, so its intervals may be too narrow; the released file names do not identify the parent photo, so a cluster bootstrap was not possible.
 6. Label conventions differ across datasets (single label in S2DS, no light rust in the corrosion data).
-7. The random split leaves 5.9% of test images with a training neighbor; Section 4.4 quantifies the effect. The split is not grouped by bridge, and the bootstrap treats images as independent.
-8. The critical-damage miss rate counts any overlap as found and weighs all four classes equally; it does not measure crack width or damage extent, which condition rating needs.
+7. The stratified image-level split leaves 5.9% of test images with a training neighbor; Section 4.4 quantifies the effect. The split is not grouped by bridge, because DACL10k does not identify bridges, so the DACL10k results do not measure performance on unseen bridges, and the bootstrap treats images as independent.
+8. The zero-overlap miss rate counts any overlap as found and weighs all four classes equally; the coverage criteria are a partial check, and none of the measures assesses crack continuity, width or damage extent, which condition rating needs.
 9. No field video was evaluated, and the acceptance protocol has not been tested in a deployment.
 
 ## 6. Conclusion
 
-Four off-the-shelf models were trained three times each on DACL10k and tested on corrupted images and two independently labeled datasets. The DACL10k ranking was stable within the benchmark but only partly transferable: SegFormer stayed best on corrosion but was tied with two CNNs on S2DS. Robustness did not follow accuracy: under JPEG compression UNet-EffNet outranked SegFormer and YOLO11 failed, and under blur DeepLabV3+ lost most of its output. Compound corruptions were worse than any single one, and under motion blur with compression UNet-EffNet missed less critical damage than SegFormer at the same mIoU. Tuned thresholds did not transfer, because accuracy was flat over thresholds on the source data and peaked elsewhere on S2DS, and one seed was enough to produce two wrong conclusions. Scene overlap inside the random DACL10k split inflated scores by under 0.01 mIoU without changing the ranking. For bridge inspection, we recommend the acceptance protocol of Table 12: shortlist models on the benchmark with at least three seeds, test them under the combined degradations of the planned capture chain with missed critical damage as the main measure, set the threshold on a labeled local sample, and audit the split for scene overlap.
+Four off-the-shelf models were trained three times each on DACL10k and tested on corrupted images and two independently labeled datasets. The DACL10k ranking was stable within the benchmark but only partly transferable: SegFormer stayed best on corrosion but was tied with two CNNs on S2DS. Robustness did not follow accuracy: under JPEG compression UNet-EffNet outranked SegFormer and YOLO11 failed, and under blur DeepLabV3+ lost most of its output. Compound corruptions were worse than any single one, and with motion blur, low light and compression combined no model found even a third of the critical damage, so better capture, not another model, is the remedy there. Under motion blur with compression UNet-EffNet left less critical damage untouched than SegFormer at the same mIoU, showing that the most accurate model is not necessarily the most reliable one for inspection. Tuned thresholds did not transfer, because accuracy was flat over thresholds on the source data and peaked elsewhere on S2DS, and one seed was enough to produce two wrong conclusions. Scene overlap inside the stratified image-level DACL10k split inflated scores by under 0.01 mIoU without changing the ranking. For bridge inspection, we propose the acceptance protocol of Table 12: shortlist models on the benchmark with at least three seeds, test them under the combined degradations of the planned capture chain with the critical-damage miss rate as the main measure, set the threshold on a labeled local sample, and audit the split for scene overlap.
 
 ## CRediT authorship contribution statement
 
