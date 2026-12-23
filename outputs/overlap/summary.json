@@ -1,0 +1,67 @@
+{
+  "n_s2ds": 743,
+  "n_dacl": 9920,
+  "n_dacl_gagal_dibaca": 0,
+  "n_s2ds_flag": 0,
+  "n_s2ds_cek_dhash": 37,
+  "n_s2ds_fitur_sedikit_lt100": 3,
+  "titik_sift_s2ds_p5_p50": [
+    395.0,
+    2000.0
+  ],
+  "titik_sift_kontrol_min_p50": [
+    211,
+    2000.0
+  ],
+  "s2ds_flag_per_split_dacl": {},
+  "s2ds_flag_per_split_s2ds": {},
+  "s2ds_inliers_p50_p99_max": [
+    3.0,
+    4.0,
+    4
+  ],
+  "kontrol_ditemukan": "32/40",
+  "kontrol_inlier_sumber_min_median": [
+    0,
+    131.5
+  ],
+  "kontrol_rank_sumber_ditemukan_di_topk": "39/40",
+  "kontrol_di_topk_per_metode": {
+    "bow_ubin": "31/40",
+    "bow_porsi": "26/40",
+    "cnn_ubin": "38/40"
+  },
+  "inlier_bukan_pasangan_p99_max": [
+    3.0,
+    70
+  ],
+  "params": {
+    "dacl_tar": "data/dacl10k/dacl10k-DatasetNinja.tar",
+    "dacl_dir": "/content/dacl10k_full",
+    "manifest_dir": "data/dacl10k",
+    "s2ds_zip": "/content/external/s2ds.zip",
+    "work": "/content/overlap_work",
+    "out": "outputs/overlap",
+    "dacl_side": 1600,
+    "query_side": 1024,
+    "n_feat": 2000,
+    "branch": 128,
+    "topk": 50,
+    "grids": [
+      1,
+      2,
+      3
+    ],
+    "cnn": true,
+    "cnn_size": 224,
+    "cnn_side": 1024,
+    "cnn_weights": "",
+    "n_ctrl": 40,
+    "min_inliers": 30,
+    "max_dhash": 6,
+    "workers": 0,
+    "quick": 0,
+    "seed": 0
+  },
+  "menit": 43.8
+}

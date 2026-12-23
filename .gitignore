@@ -68,3 +68,7 @@ outputs/external_quicktest/
 # Salinan notebook per kolaborator / versi lama
 notebooks/colab_2_training[A-Z].ipynb
 notebooks/colab_2_training\[*\].ipynb
+
+# ── Hasil uji cepat dan file kunci Office ───────────────────────────
+outputs/*_quicktest/
+~$*

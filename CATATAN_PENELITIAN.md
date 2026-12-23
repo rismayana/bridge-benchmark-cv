@@ -34,6 +34,32 @@ Hasil utama:
 - **Korosi berat lebih jarang terlewat** daripada korosi ringan, di semua model.
 - **YOLO11 paling tidak stabil antar seed** (SD mIoU 0,016, model lain ≤ 0,005).
 
+### Pertanyaan penelitian (disepakati 22 Desember 2026)
+
+**Judul kerja:** *Beyond Benchmark Accuracy: Robustness, Cross-Dataset Generalization,
+and Efficiency of Segmentation Models for Bridge Damage Inspection*
+
+**Benang merah:** apakah model yang menang di benchmark juga paling andal untuk
+inspeksi jembatan?
+
+| RQ | Pertanyaan | Jawaban dari hasil 3 seed |
+|---|---|---|
+| **RQ1** Akurasi per kelas | Bagaimana empat keluarga model (Transformer, dua CNN encoder-decoder, model instance segmentation) dibandingkan pada segmentasi multi-label 19 kelas kerusakan jembatan, terutama kelas kecil dan jarang? | Urutan SegFormer > UNet-EffNet > DeepLabV3+ > YOLO11, keenam pasangan signifikan dan konsisten. SegFormer terbaik di 13 kelas, UNet-EffNet di 3 dari 6 kelas objek. Kelas kecil sulit bagi semua model. |
+| **RQ2** Ketahanan | Apakah peringkat akurasi bertahan saat gambar mengalami gangguan khas lapangan (blur, noise, pencahayaan)? | Model teratas tetap teratas, tetapi model tengah bisa jatuh drastis: DeepLabV3+ (paling cepat) turun ke 0,165 saat blur, di bawah YOLO11. Perbandingan noise dibatasi ke tiga model PyTorch karena augmentasi YOLO11 berbeda. Uji multi-tingkat (7.3b): pada JPEG peringkat terbalik (UNet > SegFormer) dan YOLO11 runtuh. |
+| **RQ3** Generalisasi lintas dataset | Apakah keunggulan di DACL10k bertahan pada dataset yang dilabeli secara independen, tanpa pelatihan ulang? | Tergantung dataset: keunggulan SegFormer hilang di S2DS tetapi bertahan di data korosi. Ambang yang disetel di DACL10k tidak berpindah ke dataset lain dan tidak stabil antar seed. Tidak ada tumpang tindih S2DS–DACL10k (bagian 7.4b). |
+| **RQ4** Relevansi praktis | Bagaimana keseimbangan akurasi, ketahanan, kecepatan, dan kemampuan menangkap kerusakan berat untuk inspeksi nyata? | Semua model di atas 30 FPS (L4); DeepLabV3+ tercepat tetapi rapuh blur; kerusakan korosi berat lebih jarang terlewat di semua model. |
+| RQ5 (opsional) | Bagaimana model bekerja pada video drone Jembatan Fisabilillah? | Hanya jika video didapat; kualitatif. |
+
+**Kontribusi metodologis (bukan RQ):** benchmark satu seed bisa menyesatkan. Dua
+klaim dari seed 42 gugur ("UNet-EffNet paling tahan blur", "SegFormer unggul di 17
+kelas"), sementara selisih kecil UNet-EffNet vs DeepLabV3+ ternyata konsisten.
+
+**Aturan penulisan:**
+- Tulis sebagai pertanyaan evaluasi, bukan hipotesis: RQ disusun setelah hasil keluar.
+- Klaim mengikuti bukti: jangan menulis "SegFormer paling unggul" tanpa menyebut S2DS,
+  atau "YOLO11 paling lemah terhadap noise" tanpa menyebut perbedaan augmentasi.
+- Hanya klaim perbedaan dengan `klaim_kuat = True`.
+
 ---
 
 ## 2. Status
@@ -42,16 +68,19 @@ Hasil utama:
 |---|---|
 | Pembagian data (manifest, seed 42) | Selesai |
 | Konversi ke multi-label | Selesai |
-| Training 4 model (seed 42) | Selesai |
+| Training 4 model × 3 seed | Selesai |
 | Evaluasi DACL10k + ketahanan | Selesai |
+| Ketahanan multi-tingkat (6 × 5 tingkat) | Selesai 23 Desember 2026 (bagian 7.3b) |
 | Uji eksternal S2DS + korosi | Selesai |
 | FPS di satu GPU | Selesai |
 | Tabel gabungan | Selesai |
 | Seed tambahan (123, 456): training, uji eksternal, tabel gabungan | Selesai 22 Desember 2026 |
-| Pertanyaan penelitian (RQ) final | Belum |
+| Pertanyaan penelitian (RQ) final | Disepakati 22 Desember 2026 (bagian 1) |
+| Cek tumpang tindih S2DS–DACL10k | Selesai 22 Desember 2026: tidak ditemukan (bagian 7.4b) |
+| Cek foto bertetangga test–train DACL10k | Selesai 23 Desember 2026: 47/791 foto test, dampak kecil (bagian 7.4c) |
 | Tinjauan pustaka | Belum |
 | Naskah paper | Belum |
-| Commit kode terbaru ke GitHub | Belum (terakhir `01146d8`) |
+| Commit kode terbaru ke GitHub | `059d3bd` (22 Desember 2026) |
 
 ---
 
@@ -61,10 +90,11 @@ Hasil utama:
 
 Foto inspeksi jembatan beton dengan anotasi poligon, 19 kelas:
 
-- **Kerusakan (15):** crack, alligator crack, efflorescence, exposed rebars,
-  graffiti, hollowareas, joint tape, restformwork, rockpocket, rust, spalling,
+- **Kerusakan (13, sesuai taksonomi resmi):** crack, alligator crack, efflorescence,
+  exposed rebars, graffiti, hollowareas, rockpocket, rust, spalling,
   washouts/concrete corrosion, weathering, wetspot, cavity
-- **Komponen (4):** bearing, drainage, expansion joint, protective equipment
+- **Objek/komponen (6):** bearing, drainage, expansion joint, protective equipment,
+  joint tape, restformwork
 
 **Pembagian data.** Data test resmi DACL10k tidak punya label, sehingga gambar
 train + validation resmi dibagi ulang 80:10:10 dengan seed 42:
@@ -263,7 +293,7 @@ UNet-EffNet > DeepLabV3+ > YOLO11. Selisih UNet-EffNet vs DeepLabV3+ kecil
 | **Rata-rata** | 0,352 | **0,444** | 0,402 | 0,419 |
 
 Rata-rata 3 seed. SegFormer terbaik di 13 dari 19 kelas, UNet-EffNet di 4
-(termasuk 3 dari 4 kelas komponen), DeepLabV3+ di 2. Dengan seed 42 saja,
+(termasuk 3 dari 6 kelas objek), DeepLabV3+ di 2. Dengan seed 42 saja,
 SegFormer terbaik atau seri di 17 kelas; sebagian keunggulan per kelas itu
 ternyata tidak stabil. Kelas kecil (washouts, cavity, rockpocket, crack) sulit
 bagi semua model.
@@ -288,6 +318,41 @@ bagi semua model.
   antara YOLO11 dan model lain tidak adil dan harus ditulis demikian.
 - Ketahanan baru punya SD antar seed, belum punya selang kepercayaan bootstrap
   atau uji signifikansi, dan tiap gangguan baru diuji di satu tingkat kekuatan.
+
+### 7.3b Ketahanan multi-tingkat (23 Desember 2026)
+
+6 gangguan × 5 tingkat + bersih, 12 run (4 model × 3 seed), 791 gambar test, GPU L4.
+Bootstrap 10.000 per gambar, uji berpasangan + Holm, `klaim_kuat` = signifikan dan arah
+sama di ketiga seed. Hasil: `outputs/robustness_levels/tables/`.
+
+Cek kondisi bersih cocok dengan hasil utama: SegFormer 0,444; UNet 0,419; DeepLabV3+ 0,402; YOLO11 0,352.
+
+Retensi (rata-rata mIoU tingkat 1–5 dibagi mIoU bersih):
+
+| Gangguan | SegFormer | UNet-EffNet | DeepLabV3+ | YOLO11 |
+|---|---|---|---|---|
+| Gaussian blur | **0,54** | 0,50 | 0,26 | 0,36 |
+| Motion blur | 0,49 | **0,54** | 0,30 | 0,32 |
+| Noise | **0,87** | 0,84 | 0,68 | 0,34* |
+| Cahaya redup | **0,97** | 0,95 | 0,86 | 0,96 |
+| JPEG | 0,68 | **0,77** | 0,61 | 0,32 |
+| Kabut | **0,97** | 0,94 | 0,87 | 0,85 |
+
+\* YOLO11 dilatih tanpa augmentasi noise.
+
+Temuan (klaim kuat kecuali disebut lain):
+- **JPEG membalik peringkat:** UNet-EffNet lebih tahan dari SegFormer (retensi +0,088;
+  mIoU rata-rata +0,019). Pada tingkat 4–5 UNet unggul jelas (0,290 vs 0,258; 0,193 vs 0,132).
+- **YOLO11 runtuh pada JPEG:** 0,277 → 0,173 → 0,078 → 0,028 → 0,008 (kualitas 50 → 7).
+  Ini tidak bisa dijelaskan oleh perbedaan augmentasi noise. Penting untuk video drone.
+- **Motion blur:** SegFormer dan UNet setara (mIoU tidak signifikan; retensi signifikan
+  tetapi arah tidak konsisten antar seed).
+- **Gaussian blur:** SegFormer > UNet di mIoU; retensi tidak konsisten antar seed.
+  DeepLabV3+ paling rapuh blur, di bawah YOLO11 (klaim kuat).
+- **Cahaya redup:** retensi YOLO11 setara SegFormer dan UNet; DeepLabV3+ paling turun.
+- **Kabut dan noise:** SegFormer > UNet > DeepLabV3+ (YOLO11 terendah).
+- Hasil satu tingkat sebelumnya (bagian 7.3) tetap konsisten; bagian ini menggantikan
+  keterbatasan "hanya satu tingkat, tanpa CI".
 
 ### 7.4 Uji eksternal (ambang hasil penyetelan)
 
@@ -337,6 +402,60 @@ jenis ambang. Yang masih berubah hanya kelas rust di DACL10k: SegFormer vs
 UNet-EffNet signifikan dengan ambang tuned (p Holm 0,047) tetapi tidak dengan
 ambang bawaan (0,056). Pasangan ini tidak diklaim.
 
+### 7.4b Tumpang tindih S2DS–DACL10k
+
+`eval/check_overlap.py` (Colab T4, 44 menit): 743 patch S2DS dibandingkan dengan 9.920
+foto DACL10k (train, validation, testdev/testchallenge). Kandidat dicari dengan SIFT +
+kosakata visual dan CNN per ubin, lalu diverifikasi geometris (RANSAC model similaritas).
+
+| Pemeriksaan | Hasil |
+|---|---|
+| Inlier tertinggi gambar S2DS ke foto DACL10k mana pun | **maksimal 4** (median 3) |
+| Kontrol positif (potongan acak foto train, disamarkan) yang sumbernya terdeteksi (≥ 10 inlier) | **37 dari 40** (inlier sumber 17–400, median 132) |
+| Kontrol dengan sumber masuk daftar kandidat | 39 dari 40 |
+| Pasangan bukan sumber, selain foto bersebelahan dari adegan sama | maksimal 9 |
+| S2DS dengan dHash dekat tetapi tanpa kecocokan geometris | 37 (kebetulan; ≤ 4 inlier) |
+| S2DS terlalu polos (< 100 titik SIFT) | 3 |
+
+**Kesimpulan:** tidak ada bukti patch S2DS berasal dari foto DACL10k. Dengan kepekaan
+sekitar 92% per gambar, peluang semua patch yang tumpang tindih terlewat sangat kecil,
+kecuali jumlahnya hanya satu. Uji eksternal S2DS dapat dianggap independen.
+
+Catatan metode: ambang awal 30 inlier terlalu ketat (kontrol ditemukan 32/40). Ambang
+10 dipilih dari sebaran pasangan yang pasti tidak cocok (≤ 4, selain foto bersebelahan
+dalam DACL10k); dengan ambang 5–15 pun hasilnya sama: 0 patch S2DS, 37/40 kontrol.
+
+### 7.4c Foto bertetangga test–train di DACL10k
+
+`eval/check_overlap.py --mode dacl` (Colab, 39 menit): 791 foto test dibandingkan dengan
+6.328 foto train, metode sama dengan 7.4b. Dampaknya dihitung dengan
+`eval/leakage_effect.py` (3 seed, image-level bootstrap).
+
+| Pemeriksaan | Hasil |
+|---|---|
+| Foto test yang punya tetangga di train (≥ 10 inlier) | **47 dari 791 (5,9%)**; 37 di antaranya ≥ 30 inlier |
+| Nomor file berdekatan (selisih ≤ 5) | 22 dari 47 |
+| Kontrol positif terdeteksi | 39 dari 40 (sumber masuk kandidat 40/40) |
+| Inlier median foto test (semua) | 3 |
+
+Dampak ke mIoU (ambang default; ambang tuned memberi kesimpulan sama):
+
+| Model | mIoU semua | mIoU bersih (744 foto) | mIoU bertetangga (47 foto) | Turun jika hanya bersih |
+|---|---|---|---|---|
+| SegFormer | 0,445 | 0,438 | 0,596 | 0,007 |
+| UNet-EffNet | 0,415 | 0,409 | 0,549 | 0,006 |
+| DeepLabV3+ | 0,402 | 0,395 | 0,531 | 0,006 |
+| YOLO11 | 0,350 | 0,344 | 0,473 | 0,006 |
+
+**Kesimpulan:** foto bertetangga memang dinilai jauh lebih mudah (+0,13 s.d. +0,16 mIoU,
+CI tidak memuat 0), jadi ada kebocoran kecil. Tetapi karena hanya 6% foto, skor total
+hanya naik sekitar 0,006–0,007, **hampir sama untuk semua model**, dan urutan model tidak
+berubah. Selisih antar model (≥ 0,013) jauh lebih besar dari efek ini. Untuk paper,
+laporkan juga mIoU subset bersih sebagai pemeriksaan ketahanan.
+
+Catatan: mIoU "semua" UNet dan YOLO sedikit berbeda dari tabel utama (0,415 vs 0,419;
+0,350 vs 0,352) karena dihitung dari file hitungan pipeline uji eksternal.
+
 ### 7.5 Kecepatan (NVIDIA L4)
 
 | Model | FPS | Waktu per gambar | Parameter |
@@ -379,9 +498,15 @@ training) diukur di GPU berbeda dan tidak dipakai.
 3. **YOLO11 adalah model segmentasi instance** yang hasilnya diubah ke mask per
    kelas, dengan loss dan augmentasi bawaan Ultralytics.
 4. **Augmentasi tidak sama**: noise hanya ada di pelatihan model PyTorch.
-5. **Ketahanan** baru punya SD antar seed (tanpa selang kepercayaan bootstrap)
-   dan hanya satu tingkat gangguan.
-6. **Tumpang tindih gambar S2DS dan DACL10k belum diperiksa.**
+5. ~~Ketahanan hanya satu tingkat tanpa CI~~ **sudah diperbaiki (23 Desember 2026,
+   bagian 7.3b):** 6 gangguan × 5 tingkat dengan bootstrap dan Holm. Gangguan tetap
+   sintetis, belum diuji pada video lapangan.
+6. ~~Tumpang tindih S2DS–DACL10k~~ **sudah diperiksa (22 Desember 2026): tidak ditemukan**
+   (lihat bagian 7.4b). Tetapi pemeriksaan itu menemukan foto bersebelahan dari adegan yang
+   sama **di dalam** DACL10k (misalnya train_2649 dan train_2650). Pembagian acak 80:10:10
+   bisa menaruh foto bertetangga di train dan test. **Sudah diperiksa (23 Desember 2026,
+   bagian 7.4c):** 47 dari 791 foto test punya tetangga di train; skor internal terlalu
+   optimis sekitar 0,006–0,007 mIoU, sama untuk semua model, urutan tidak berubah.
 7. **Gambar S2DS** adalah potongan dari foto yang lebih besar, sehingga bisa saling
    berkaitan dan selang kepercayaannya terlalu sempit.
 8. **Aturan pelabelan berbeda antar dataset** (S2DS satu label per piksel; data
@@ -395,15 +520,15 @@ training) diukur di GPU berbeda dan tidak dipakai.
 
 | Prioritas | Pekerjaan | Butuh GPU? |
 |---|---|---|
-| 1 | Tetapkan pertanyaan penelitian (RQ) dan klaim kebaruan | Tidak |
+| 1 | ~~Tetapkan RQ~~ (selesai, bagian 1) | – |
 | 2 | Kerangka paper dan draf bagian Metode | Tidak |
-| 3 | Selang kepercayaan untuk ketahanan, beberapa tingkat gangguan | Sedikit |
-| 4 | Periksa tumpang tindih gambar S2DS dan DACL10k | Tidak |
+| 3 | ~~Ketahanan multi-tingkat~~ (selesai 23 Desember 2026, bagian 7.3b) | – |
+| 4 | ~~Tumpang tindih S2DS–DACL10k dan foto bertetangga test–train~~ (selesai, bagian 7.4b–7.4c) | – |
 | 5 | ~~Seed tambahan~~ (selesai 22 Desember 2026) | – |
 | 6 | Tinjauan pustaka | Tidak |
 | 7 | Grafik akurasi vs kecepatan, grafik ketahanan, contoh prediksi berdampingan | Tidak |
 | 8 | Perbarui `README.md` | Tidak |
-| 9 | Commit dan push kode terbaru | Tidak |
+| 9 | ~~Commit dan push~~ (`059d3bd`) | – |
 
 Ide yang belum diputuskan:
 - Studi kasus video drone Jembatan Fisabilillah, Batam (tautan video masih diusahakan).
@@ -445,9 +570,12 @@ Aturan kerja:
 | `eval/external_test.py`, `eval/external_stats.py` | Uji eksternal dan statistiknya |
 | `eval/measure_fps.py` | FPS di satu GPU |
 | `eval/merge_results.py` | Tabel dan grafik gabungan |
+| `eval/check_overlap.py`, `notebooks/cek_tumpang_tindih.ipynb` | Cek tumpang tindih S2DS–DACL10k (hasil di `outputs/overlap/`) |
+| `eval/robustness_levels.py`, `eval/robustness_stats.py`, `notebooks/uji_ketahanan_multitingkat.ipynb` | Uji ketahanan 6 gangguan × 5 tingkat untuk 12 run, dengan statistik (hasil di `outputs/robustness_levels/`) |
+| `eval/check_overlap.py --mode dacl`, `notebooks/cek_bertetangga_dacl.ipynb`, `eval/leakage_effect.py` | Cek foto test DACL10k yang punya tetangga di train, dan dampaknya ke mIoU (hasil di `outputs/overlap_dacl/`) |
 | `outputs/<model>/` | Bobot, log training, `final_summary.json` |
 | `outputs/results/` | `benchmark_summary.csv`, `benchmark_per_class_iou.csv`, `fps_same_gpu.csv`, hasil per model |
-| `outputs/external/` | Hasil uji eksternal (`tables_tuned/` = utama, `tables_default/` = sensitivitas) |
+| `outputs/external/` | Hasil uji eksternal (`tables_tuned_3seed/` = utama, `tables_default_3seed/` = sensitivitas; tanpa `_3seed` = seed 42 saja) |
 | `outputs/figures/` | Grafik mIoU dan contoh prediksi |
 | `outputs_archive/` | Hasil lama (multi-class, uji 1 epoch); tidak dipakai di paper |
 | WandB | Project `bridge-benchmark-cv` |

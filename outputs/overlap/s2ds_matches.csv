@@ -1,0 +1,744 @@
+kind,query,query_split,best_dacl,best_dacl_split,best_inliers,best_n_match,best_scale,best_spread,second_inliers,retrieval_rank,dhash_min,dhash_dacl,n_kp,flag,cek_dhash
+s2ds,test/674,test,dacl10k_v2_validation_0774,train,4,46,0.34,0.229,3,79,15,dacl10k_v2_train_6604,2000,False,False
+s2ds,val/628,val,dacl10k_v2_train_6765,train,4,19,0.665,0.109,3,106,13,dacl10k_v2_train_0335,2000,False,False
+s2ds,test/655,test,dacl10k_v2_train_2312,train,4,38,0.237,0.149,3,7,14,dacl10k_v2_train_6334,2001,False,False
+s2ds,test/737,test,dacl10k_v2_train_6929,train,4,41,0.515,0.215,3,101,11,dacl10k_v2_train_5786,2000,False,False
+s2ds,train/050,train,dacl10k_v2_train_4138,train,4,42,0.236,0.186,3,56,12,dacl10k_v2_train_0485,2000,False,False
+s2ds,train/423,train,dacl10k_v2_train_4031,train,4,26,0.056,0.111,3,108,16,dacl10k_v2_train_2980,2000,False,False
+s2ds,train/367,train,dacl10k_v2_testdev_0384,testchallenge (tidak dipakai),4,32,0.093,0.08,3,83,13,dacl10k_v2_train_5071,2000,False,False
+s2ds,train/013,train,dacl10k_v2_train_4668,train,4,47,0.21,0.092,3,8,16,dacl10k_v2_train_1863,2000,False,False
+s2ds,train/425,train,dacl10k_v2_testdev_0047,testchallenge (tidak dipakai),4,42,0.246,0.051,3,2,14,dacl10k_v2_testdev_0802,2000,False,False
+s2ds,test/673,test,dacl10k_v2_train_1948,train,4,28,0.547,0.065,3,7,16,dacl10k_v2_testchallenge_0704,2000,False,False
+s2ds,train/468,train,dacl10k_v2_train_4217,train,4,28,0.051,0.151,3,62,16,dacl10k_v2_train_2445,2001,False,False
+s2ds,val/574,val,dacl10k_v2_train_2495,train,4,39,0.39,0.068,3,85,12,dacl10k_v2_train_0912,2000,False,False
+s2ds,train/310,train,dacl10k_v2_testchallenge_0675,testchallenge (tidak dipakai),4,32,0.053,0.19,3,138,13,dacl10k_v2_train_6718,2000,False,False
+s2ds,train/081,train,dacl10k_v2_testdev_0430,testchallenge (tidak dipakai),4,38,0.352,0.119,3,59,12,dacl10k_v2_testdev_0866,2000,False,False
+s2ds,train/141,train,dacl10k_v2_train_6501,train,4,36,0.242,0.149,3,45,17,dacl10k_v2_train_4191,2001,False,False
+s2ds,train/278,train,dacl10k_v2_train_1938,test,4,26,0.335,0.069,3,114,18,dacl10k_v2_train_1602,2000,False,False
+s2ds,train/254,train,dacl10k_v2_train_1056,train,4,31,0.069,0.096,3,27,11,dacl10k_v2_train_0803,1799,False,False
+s2ds,train/229,train,dacl10k_v2_train_0225,train,4,14,0.295,0.062,0,9,17,dacl10k_v2_testdev_0975,831,False,False
+s2ds,train/231,train,dacl10k_v2_validation_0357,train,4,18,0.597,0.098,3,100,15,dacl10k_v2_train_3635,2000,False,False
+s2ds,val/563,val,dacl10k_v2_testdev_0554,testchallenge (tidak dipakai),4,43,0.084,0.116,3,1,13,dacl10k_v2_train_1051,2000,False,False
+s2ds,test/664,test,dacl10k_v2_train_1619,val,4,27,0.16,0.101,3,38,11,dacl10k_v2_testdev_0043,2000,False,False
+s2ds,train/286,train,dacl10k_v2_train_0301,test,3,24,0.888,0.091,3,23,16,dacl10k_v2_train_4533,2000,False,False
+s2ds,train/287,train,dacl10k_v2_train_5682,train,3,20,0.36,0.102,3,4,20,dacl10k_v2_testchallenge_0506,2000,False,False
+s2ds,train/289,train,dacl10k_v2_train_4597,train,3,29,0.164,0.052,3,27,14,dacl10k_v2_validation_0205,2000,False,False
+s2ds,train/275,train,dacl10k_v2_train_4602,train,3,27,0.661,0.132,3,12,12,dacl10k_v2_train_1167,1542,False,False
+s2ds,train/276,train,dacl10k_v2_train_6897,train,3,28,0.533,0.086,3,55,16,dacl10k_v2_validation_0729,2000,False,False
+s2ds,train/277,train,dacl10k_v2_testdev_0342,testchallenge (tidak dipakai),3,25,0.838,0.15,3,1,16,dacl10k_v2_train_1938,1770,False,False
+s2ds,train/440,train,dacl10k_v2_train_0225,train,3,27,0.426,0.062,3,17,16,dacl10k_v2_train_6855,2000,False,False
+s2ds,train/339,train,dacl10k_v2_testdev_0536,testchallenge (tidak dipakai),3,32,0.354,0.104,3,66,11,dacl10k_v2_train_1015,1718,False,False
+s2ds,train/340,train,dacl10k_v2_validation_0321,train,3,28,0.731,0.1,3,13,18,dacl10k_v2_train_1971,2000,False,False
+s2ds,train/341,train,dacl10k_v2_train_3112,train,3,27,0.592,0.189,3,101,12,dacl10k_v2_train_6528,1623,False,False
+s2ds,train/439,train,dacl10k_v2_train_2299,train,3,27,0.29,0.281,3,20,17,dacl10k_v2_train_3425,2000,False,False
+s2ds,train/342,train,dacl10k_v2_testdev_0040,testchallenge (tidak dipakai),3,42,0.519,0.146,3,2,12,dacl10k_v2_train_4197,2000,False,False
+s2ds,train/344,train,dacl10k_v2_train_5186,train,3,26,0.484,0.094,3,114,13,dacl10k_v2_validation_0412,2000,False,False
+s2ds,train/345,train,dacl10k_v2_train_3050,train,3,42,1.765,0.108,3,98,9,dacl10k_v2_train_1773,2000,False,False
+s2ds,train/330,train,dacl10k_v2_train_5596,test,3,26,0.676,0.055,3,2,18,dacl10k_v2_testchallenge_0018,1693,False,False
+s2ds,train/338,train,dacl10k_v2_train_3560,train,3,27,0.622,0.067,3,67,17,dacl10k_v2_testdev_0711,2000,False,False
+s2ds,train/322,train,dacl10k_v2_validation_0577,train,3,24,0.601,0.067,0,95,15,dacl10k_v2_train_2553,781,False,False
+s2ds,train/323,train,dacl10k_v2_train_4663,train,3,27,0.772,0.051,3,126,16,dacl10k_v2_train_6894,2000,False,False
+s2ds,train/324,train,dacl10k_v2_train_0114,train,3,25,0.062,0.071,0,28,12,dacl10k_v2_testdev_0320,2000,False,False
+s2ds,train/325,train,dacl10k_v2_testchallenge_0679,testchallenge (tidak dipakai),3,26,0.905,0.073,0,115,18,dacl10k_v2_train_4814,2000,False,False
+s2ds,train/326,train,dacl10k_v2_train_2052,train,3,29,1.183,0.059,0,4,13,dacl10k_v2_train_1291,2000,False,False
+s2ds,train/327,train,dacl10k_v2_train_1580,train,3,15,0.584,0.074,0,88,9,dacl10k_v2_train_5956,599,False,False
+s2ds,train/328,train,dacl10k_v2_train_6707,train,3,24,0.177,0.157,3,54,15,dacl10k_v2_train_3750,1923,False,False
+s2ds,train/285,train,dacl10k_v2_train_1784,train,3,27,0.42,0.152,3,64,15,dacl10k_v2_testchallenge_0105,2000,False,False
+s2ds,train/281,train,dacl10k_v2_testchallenge_0179,testchallenge (tidak dipakai),3,14,0.825,0.079,0,14,14,dacl10k_v2_train_2544,2000,False,False
+s2ds,train/266,train,dacl10k_v2_testdev_0560,testchallenge (tidak dipakai),3,27,0.236,0.101,3,24,15,dacl10k_v2_validation_0021,1182,False,False
+s2ds,train/267,train,dacl10k_v2_train_6521,train,3,19,0.518,0.06,3,103,12,dacl10k_v2_train_2954,2000,False,False
+s2ds,train/268,train,dacl10k_v2_train_3371,val,3,21,0.318,0.146,3,38,4,dacl10k_v2_testdev_0379,2000,False,True
+s2ds,train/270,train,dacl10k_v2_testdev_0275,testchallenge (tidak dipakai),3,24,0.548,0.065,3,10,6,dacl10k_v2_testchallenge_0564,2000,False,True
+s2ds,train/271,train,dacl10k_v2_validation_0374,train,3,23,0.171,0.172,0,34,19,dacl10k_v2_testdev_0711,690,False,False
+s2ds,train/272,train,dacl10k_v2_train_0379,val,3,46,0.929,0.264,3,7,11,dacl10k_v2_train_1585,2000,False,False
+s2ds,train/273,train,dacl10k_v2_validation_0211,train,3,32,0.432,0.081,0,75,11,dacl10k_v2_train_2695,2000,False,False
+s2ds,train/314,train,dacl10k_v2_train_3134,train,3,24,0.218,0.292,3,106,4,dacl10k_v2_testchallenge_0047,1717,False,True
+s2ds,train/309,train,dacl10k_v2_testchallenge_0768,testchallenge (tidak dipakai),3,33,0.209,0.091,3,2,13,dacl10k_v2_testchallenge_0407,2000,False,False
+s2ds,train/437,train,dacl10k_v2_train_1898,train,3,33,0.319,0.066,3,98,14,dacl10k_v2_train_2144,2000,False,False
+s2ds,train/311,train,dacl10k_v2_testchallenge_0251,testchallenge (tidak dipakai),3,15,0.147,0.124,0,57,14,dacl10k_v2_testdev_0200,2002,False,False
+s2ds,train/312,train,dacl10k_v2_testdev_0938,testchallenge (tidak dipakai),3,23,0.193,0.087,3,82,15,dacl10k_v2_train_3201,2000,False,False
+s2ds,train/313,train,dacl10k_v2_train_2810,test,3,24,0.435,0.083,3,7,12,dacl10k_v2_testchallenge_0680,2001,False,False
+s2ds,train/298,train,dacl10k_v2_train_2116,test,3,45,0.169,0.073,3,118,17,dacl10k_v2_train_4699,2000,False,False
+s2ds,train/299,train,dacl10k_v2_train_3722,train,3,32,0.35,0.09,3,3,17,dacl10k_v2_train_3886,2000,False,False
+s2ds,train/359,train,dacl10k_v2_train_1783,train,3,18,0.627,0.078,3,10,16,dacl10k_v2_train_4968,2000,False,False
+s2ds,train/462,train,dacl10k_v2_train_2177,train,3,21,0.097,0.076,3,112,14,dacl10k_v2_testchallenge_0069,960,False,False
+s2ds,train/463,train,dacl10k_v2_train_0284,val,3,19,0.303,0.057,3,46,18,dacl10k_v2_testchallenge_0107,2000,False,False
+s2ds,train/464,train,dacl10k_v2_train_0002,train,3,20,0.358,0.061,3,125,14,dacl10k_v2_train_3564,2000,False,False
+s2ds,train/465,train,dacl10k_v2_train_2775,train,3,30,0.136,0.056,0,88,10,dacl10k_v2_testdev_0948,2000,False,False
+s2ds,train/436,train,dacl10k_v2_train_1819,train,3,13,0.207,0.13,0,80,13,dacl10k_v2_testchallenge_0601,2000,False,False
+s2ds,train/386,train,dacl10k_v2_train_1702,train,3,17,0.546,0.146,0,125,14,dacl10k_v2_train_3589,2000,False,False
+s2ds,train/387,train,dacl10k_v2_validation_0807,train,3,27,0.32,0.207,3,20,11,dacl10k_v2_testdev_0223,2000,False,False
+s2ds,train/388,train,dacl10k_v2_validation_0652,val,3,25,0.724,0.107,3,49,14,dacl10k_v2_train_2564,2000,False,False
+s2ds,train/461,train,dacl10k_v2_train_0536,train,3,24,0.064,0.061,3,36,15,dacl10k_v2_testchallenge_0971,1520,False,False
+s2ds,train/360,train,dacl10k_v2_validation_0593,train,3,19,0.825,0.102,3,21,18,dacl10k_v2_train_0854,2000,False,False
+s2ds,train/361,train,dacl10k_v2_train_1796,train,3,19,0.24,0.065,0,26,11,dacl10k_v2_train_0033,856,False,False
+s2ds,train/347,train,dacl10k_v2_train_1668,val,3,24,0.494,0.102,3,46,16,dacl10k_v2_train_4173,2000,False,False
+s2ds,train/348,train,dacl10k_v2_train_2052,train,3,21,1.154,0.068,3,86,17,dacl10k_v2_train_2274,2000,False,False
+s2ds,train/349,train,dacl10k_v2_train_2559,train,3,20,0.316,0.067,3,35,5,dacl10k_v2_train_3092,2000,False,True
+s2ds,train/438,train,dacl10k_v2_testdev_0938,testchallenge (tidak dipakai),3,26,0.596,0.235,3,59,12,dacl10k_v2_train_2803,2000,False,False
+s2ds,train/351,train,dacl10k_v2_train_2360,train,3,19,0.314,0.068,3,23,16,dacl10k_v2_train_1483,2000,False,False
+s2ds,train/308,train,dacl10k_v2_testdev_0664,testchallenge (tidak dipakai),3,10,1.609,0.083,0,139,15,dacl10k_v2_train_5033,620,False,False
+s2ds,train/301,train,dacl10k_v2_train_3707,train,3,34,1.089,0.09,3,84,11,dacl10k_v2_train_4426,2000,False,False
+s2ds,train/302,train,dacl10k_v2_train_1830,train,3,33,0.727,0.165,3,111,17,dacl10k_v2_testchallenge_0016,2004,False,False
+s2ds,train/304,train,dacl10k_v2_testdev_0278,testchallenge (tidak dipakai),3,16,0.235,0.067,0,41,11,dacl10k_v2_train_2700,2000,False,False
+s2ds,train/354,train,dacl10k_v2_train_2484,train,3,30,0.293,0.112,3,16,16,dacl10k_v2_train_2542,2000,False,False
+s2ds,train/355,train,dacl10k_v2_train_5762,train,3,29,0.062,0.064,3,11,14,dacl10k_v2_train_3406,2000,False,False
+s2ds,train/356,train,dacl10k_v2_train_4030,train,3,26,0.602,0.187,3,81,13,dacl10k_v2_train_6855,2000,False,False
+s2ds,train/357,train,dacl10k_v2_train_0952,train,3,33,0.453,0.055,3,88,4,dacl10k_v2_testdev_0379,1575,False,True
+s2ds,train/358,train,dacl10k_v2_train_2283,train,3,19,0.366,0.216,0,94,13,dacl10k_v2_train_2343,2000,False,False
+s2ds,train/352,train,dacl10k_v2_train_2996,train,3,13,0.505,0.057,3,21,12,dacl10k_v2_testchallenge_0252,2001,False,False
+s2ds,train/508,train,dacl10k_v2_train_4026,val,3,23,0.431,0.09,3,127,14,dacl10k_v2_train_1265,2000,False,False
+s2ds,train/509,train,dacl10k_v2_testdev_0055,testchallenge (tidak dipakai),3,35,1.149,0.089,3,34,17,dacl10k_v2_train_3211,1275,False,False
+s2ds,train/202,train,dacl10k_v2_train_3444,val,3,27,0.417,0.4,0,11,8,dacl10k_v2_train_6698,1111,False,False
+s2ds,train/205,train,dacl10k_v2_train_5128,train,3,38,0.221,0.095,3,46,13,dacl10k_v2_train_0751,2000,False,False
+s2ds,train/206,train,dacl10k_v2_train_0693,train,3,11,0.394,0.077,0,69,18,dacl10k_v2_train_0685,658,False,False
+s2ds,train/208,train,dacl10k_v2_testdev_0357,testchallenge (tidak dipakai),3,34,0.369,0.066,3,89,16,dacl10k_v2_train_2343,2000,False,False
+s2ds,train/209,train,dacl10k_v2_testchallenge_0627,testchallenge (tidak dipakai),3,9,0.207,0.127,3,54,17,dacl10k_v2_train_1615,2000,False,False
+s2ds,train/307,train,dacl10k_v2_train_2713,train,3,16,0.571,0.073,3,40,11,dacl10k_v2_train_6497,2000,False,False
+s2ds,val/612,val,dacl10k_v2_train_1625,test,3,19,0.402,0.056,3,29,13,dacl10k_v2_testchallenge_0801,2000,False,False
+s2ds,train/514,train,dacl10k_v2_train_2184,train,3,30,0.492,0.068,3,72,17,dacl10k_v2_train_4168,2001,False,False
+s2ds,train/515,train,dacl10k_v2_train_5709,train,3,19,0.666,0.255,3,134,14,dacl10k_v2_train_0096,2000,False,False
+s2ds,train/517,train,dacl10k_v2_validation_0894,test,3,15,0.675,0.202,0,66,18,dacl10k_v2_train_1269,2000,False,False
+s2ds,train/292,train,dacl10k_v2_train_5553,train,3,24,0.614,0.08,3,6,14,dacl10k_v2_train_1965,2000,False,False
+s2ds,train/293,train,dacl10k_v2_train_6319,test,3,29,0.642,0.14,3,3,14,dacl10k_v2_validation_0117,2000,False,False
+s2ds,train/294,train,dacl10k_v2_testdev_0342,testchallenge (tidak dipakai),3,31,1.627,0.078,3,1,17,dacl10k_v2_train_3393,2001,False,False
+s2ds,train/295,train,dacl10k_v2_testchallenge_0650,testchallenge (tidak dipakai),3,22,1.444,0.144,3,3,8,dacl10k_v2_train_1381,1171,False,False
+s2ds,train/492,train,dacl10k_v2_train_5400,val,3,22,0.088,0.141,3,118,14,dacl10k_v2_validation_0393,2000,False,False
+s2ds,train/494,train,dacl10k_v2_train_0240,train,3,24,0.652,0.059,3,2,13,dacl10k_v2_train_1940,1701,False,False
+s2ds,train/496,train,dacl10k_v2_train_4171,test,3,20,1.173,0.063,3,20,9,dacl10k_v2_testdev_0019,2000,False,False
+s2ds,train/497,train,dacl10k_v2_testchallenge_0261,testchallenge (tidak dipakai),3,29,1.216,0.087,0,16,17,dacl10k_v2_train_3659,1680,False,False
+s2ds,train/511,train,dacl10k_v2_train_4923,train,3,17,0.786,0.057,0,78,14,dacl10k_v2_train_1274,1238,False,False
+s2ds,train/512,train,dacl10k_v2_train_0756,train,3,24,0.616,0.052,3,24,18,dacl10k_v2_testchallenge_0629,1591,False,False
+s2ds,train/513,train,dacl10k_v2_train_0070,train,3,28,0.641,0.056,3,106,14,dacl10k_v2_train_3362,2001,False,False
+s2ds,train/498,train,dacl10k_v2_testdev_0536,testchallenge (tidak dipakai),3,32,1.263,0.097,3,59,13,dacl10k_v2_train_6862,2000,False,False
+s2ds,train/507,train,dacl10k_v2_train_4777,train,3,30,0.649,0.092,3,5,15,dacl10k_v2_train_1802,2000,False,False
+s2ds,train/501,train,dacl10k_v2_train_6486,train,3,23,0.12,0.18,3,69,15,dacl10k_v2_testchallenge_0189,2000,False,False
+s2ds,train/502,train,dacl10k_v2_train_5665,train,3,16,0.151,0.153,3,72,14,dacl10k_v2_train_3026,2000,False,False
+s2ds,train/503,train,dacl10k_v2_train_0288,train,3,19,0.374,0.185,0,7,14,dacl10k_v2_train_6797,2000,False,False
+s2ds,train/518,train,dacl10k_v2_train_4056,train,3,22,0.467,0.073,3,54,12,dacl10k_v2_train_1366,1753,False,False
+s2ds,train/519,train,dacl10k_v2_train_6188,train,3,19,0.759,0.056,3,74,2,dacl10k_v2_train_3160,866,False,True
+s2ds,train/520,train,dacl10k_v2_train_6168,train,3,33,1.069,0.098,3,104,8,dacl10k_v2_train_0959,2000,False,False
+s2ds,train/521,train,dacl10k_v2_train_4448,train,3,30,1.498,0.06,3,117,17,dacl10k_v2_testdev_0882,2000,False,False
+s2ds,train/506,train,dacl10k_v2_testdev_0225,testchallenge (tidak dipakai),3,21,1.2,0.105,3,25,15,dacl10k_v2_testdev_0837,2000,False,False
+s2ds,train/499,train,dacl10k_v2_testdev_0561,testchallenge (tidak dipakai),3,10,0.348,0.096,3,40,15,dacl10k_v2_train_1186,2000,False,False
+s2ds,train/246,train,dacl10k_v2_train_0173,train,3,29,0.295,0.124,3,34,12,dacl10k_v2_train_5727,2001,False,False
+s2ds,train/258,train,dacl10k_v2_validation_0847,train,3,22,0.612,0.051,3,94,11,dacl10k_v2_testdev_0823,2000,False,False
+s2ds,train/259,train,dacl10k_v2_train_1697,train,3,20,0.216,0.1,0,3,14,dacl10k_v2_train_6624,2001,False,False
+s2ds,train/264,train,dacl10k_v2_train_0599,train,3,25,0.252,0.175,3,2,14,dacl10k_v2_train_4229,1476,False,False
+s2ds,train/265,train,dacl10k_v2_train_1154,train,3,14,1.148,0.058,0,91,14,dacl10k_v2_testchallenge_0196,2000,False,False
+s2ds,train/250,train,dacl10k_v2_train_1634,train,3,44,1.206,0.168,3,10,10,dacl10k_v2_train_0555,2000,False,False
+s2ds,train/251,train,dacl10k_v2_train_3647,train,3,24,0.347,0.1,3,16,13,dacl10k_v2_train_3989,2000,False,False
+s2ds,train/297,train,dacl10k_v2_testdev_0743,testchallenge (tidak dipakai),3,8,0.677,0.073,3,40,16,dacl10k_v2_train_6688,1489,False,False
+s2ds,train/253,train,dacl10k_v2_train_2893,train,3,18,0.347,0.094,3,19,15,dacl10k_v2_testchallenge_0286,509,False,False
+s2ds,train/315,train,dacl10k_v2_testdev_0952,testchallenge (tidak dipakai),3,16,1.215,0.063,3,60,15,dacl10k_v2_train_4712,748,False,False
+s2ds,train/317,train,dacl10k_v2_train_0782,train,3,32,0.073,0.067,3,103,6,dacl10k_v2_train_2092,1369,False,True
+s2ds,train/318,train,dacl10k_v2_train_5021,train,3,14,0.194,0.068,3,78,17,dacl10k_v2_testchallenge_0760,2000,False,False
+s2ds,train/319,train,dacl10k_v2_train_2203,train,3,25,1.095,0.134,3,33,15,dacl10k_v2_train_1736,2000,False,False
+s2ds,train/320,train,dacl10k_v2_train_4193,train,3,31,0.664,0.078,3,106,14,dacl10k_v2_testchallenge_0904,2001,False,False
+s2ds,train/321,train,dacl10k_v2_train_3700,train,3,22,1.193,0.06,3,4,11,dacl10k_v2_testdev_0759,1063,False,False
+s2ds,train/306,train,dacl10k_v2_testdev_0993,testchallenge (tidak dipakai),3,36,0.134,0.125,3,14,13,dacl10k_v2_train_2616,1758,False,False
+s2ds,train/252,train,dacl10k_v2_train_2152,test,3,19,0.554,0.068,0,131,14,dacl10k_v2_train_2446,479,False,False
+s2ds,train/282,train,dacl10k_v2_testchallenge_0162,testchallenge (tidak dipakai),3,24,0.577,0.052,0,23,14,dacl10k_v2_testdev_0316,2000,False,False
+s2ds,train/283,train,dacl10k_v2_testchallenge_0097,testchallenge (tidak dipakai),3,18,0.872,0.106,0,3,12,dacl10k_v2_train_6647,2000,False,False
+s2ds,train/284,train,dacl10k_v2_validation_0176,train,3,16,0.157,0.056,3,61,15,dacl10k_v2_testdev_0822,1085,False,False
+s2ds,train/247,train,dacl10k_v2_train_0149,train,3,12,0.775,0.058,3,38,12,dacl10k_v2_train_5473,976,False,False
+s2ds,train/248,train,dacl10k_v2_train_1124,train,3,24,0.475,0.051,3,37,17,dacl10k_v2_train_0020,2001,False,False
+s2ds,train/235,train,dacl10k_v2_testchallenge_0548,testchallenge (tidak dipakai),3,29,1.16,0.056,3,10,11,dacl10k_v2_validation_0310,2000,False,False
+s2ds,train/236,train,dacl10k_v2_train_5369,val,3,35,0.245,0.177,0,115,11,dacl10k_v2_train_6917,2000,False,False
+s2ds,train/237,train,dacl10k_v2_validation_0431,train,3,19,0.236,0.13,3,17,14,dacl10k_v2_testdev_0259,2000,False,False
+s2ds,train/244,train,dacl10k_v2_train_4171,test,3,19,1.158,0.146,3,3,11,dacl10k_v2_validation_0827,2000,False,False
+s2ds,train/241,train,dacl10k_v2_train_4558,train,3,31,0.396,0.052,3,87,15,dacl10k_v2_train_6898,2000,False,False
+s2ds,train/290,train,dacl10k_v2_train_1601,val,3,27,1.284,0.237,3,47,14,dacl10k_v2_train_0178,2001,False,False
+s2ds,train/426,train,dacl10k_v2_train_3194,train,3,32,0.669,0.085,0,56,15,dacl10k_v2_train_2765,2000,False,False
+s2ds,train/255,train,dacl10k_v2_testchallenge_0914,testchallenge (tidak dipakai),3,30,0.431,0.114,3,18,17,dacl10k_v2_testchallenge_0649,2000,False,False
+s2ds,train/256,train,dacl10k_v2_train_4104,train,3,31,1.425,0.093,3,51,13,dacl10k_v2_train_1813,1726,False,False
+s2ds,train/257,train,dacl10k_v2_train_1080,train,3,24,0.33,0.117,3,111,12,dacl10k_v2_train_6393,2001,False,False
+s2ds,train/242,train,dacl10k_v2_testchallenge_0109,testchallenge (tidak dipakai),3,20,0.687,0.082,3,41,10,dacl10k_v2_train_1896,2000,False,False
+s2ds,train/243,train,dacl10k_v2_train_6621,train,3,21,0.5,0.148,0,25,12,dacl10k_v2_testdev_0153,1659,False,False
+s2ds,train/240,train,dacl10k_v2_train_6585,train,3,14,0.417,0.246,0,88,12,dacl10k_v2_train_0873,792,False,False
+s2ds,train/406,train,dacl10k_v2_train_1299,train,3,17,0.349,0.076,3,15,15,dacl10k_v2_train_2957,817,False,False
+s2ds,train/407,train,dacl10k_v2_testdev_0396,testchallenge (tidak dipakai),3,26,0.674,0.219,3,28,15,dacl10k_v2_testchallenge_0181,2000,False,False
+s2ds,train/408,train,dacl10k_v2_train_2353,val,3,27,0.528,0.172,0,80,17,dacl10k_v2_train_4459,2000,False,False
+s2ds,train/409,train,dacl10k_v2_validation_0853,train,3,33,0.277,0.055,3,55,11,dacl10k_v2_testdev_0153,2000,False,False
+s2ds,train/394,train,dacl10k_v2_train_2284,train,3,8,0.631,0.141,0,62,12,dacl10k_v2_train_0018,96,False,False
+s2ds,val/587,val,dacl10k_v2_testdev_0586,testchallenge (tidak dipakai),3,26,0.208,0.06,0,79,13,dacl10k_v2_testchallenge_0871,1606,False,False
+s2ds,val/588,val,dacl10k_v2_train_0907,train,3,29,0.252,0.108,3,1,12,dacl10k_v2_train_0118,1708,False,False
+s2ds,train/467,train,dacl10k_v2_train_0059,train,3,15,0.369,0.08,3,80,8,dacl10k_v2_train_2717,2001,False,False
+s2ds,val/590,val,dacl10k_v2_train_3832,train,3,26,0.869,0.051,0,77,18,dacl10k_v2_testdev_0684,2000,False,False
+s2ds,val/591,val,dacl10k_v2_train_0340,val,3,34,0.273,0.102,3,16,4,dacl10k_v2_train_0040,2000,False,True
+s2ds,test/713,test,dacl10k_v2_train_3869,train,3,32,0.245,0.074,3,79,10,dacl10k_v2_train_0408,2001,False,False
+s2ds,test/714,test,dacl10k_v2_train_0457,train,3,21,1.256,0.054,0,95,13,dacl10k_v2_testdev_0195,2000,False,False
+s2ds,test/650,test,dacl10k_v2_train_2312,train,3,34,0.066,0.069,3,19,18,dacl10k_v2_train_6560,2000,False,False
+s2ds,val/606,val,dacl10k_v2_train_1793,train,3,18,0.425,0.075,3,3,14,dacl10k_v2_train_1358,2000,False,False
+s2ds,val/607,val,dacl10k_v2_train_2958,train,3,23,0.223,0.063,0,112,8,dacl10k_v2_train_1528,2000,False,False
+s2ds,val/608,val,dacl10k_v2_testchallenge_0368,testchallenge (tidak dipakai),3,27,0.21,0.069,3,30,13,dacl10k_v2_validation_0493,1250,False,False
+s2ds,val/589,val,dacl10k_v2_train_1333,test,3,31,0.235,0.091,0,20,16,dacl10k_v2_testchallenge_0784,2001,False,False
+s2ds,train/453,train,dacl10k_v2_train_1763,val,3,24,0.299,0.065,3,12,14,dacl10k_v2_train_5109,2000,False,False
+s2ds,train/454,train,dacl10k_v2_testchallenge_0501,testchallenge (tidak dipakai),3,22,0.557,0.072,3,24,10,dacl10k_v2_testdev_0933,2001,False,False
+s2ds,train/455,train,dacl10k_v2_train_6814,train,3,18,0.482,0.228,3,27,12,dacl10k_v2_train_0486,2000,False,False
+s2ds,train/456,train,dacl10k_v2_train_4563,train,3,24,0.316,0.167,3,69,4,dacl10k_v2_train_2120,2000,False,True
+s2ds,train/457,train,dacl10k_v2_validation_0715,test,3,22,0.969,0.124,3,94,15,dacl10k_v2_train_6889,1484,False,False
+s2ds,train/442,train,dacl10k_v2_train_3699,train,3,36,0.134,0.168,3,1,13,dacl10k_v2_validation_0005,2002,False,False
+s2ds,train/395,train,dacl10k_v2_train_2092,train,3,22,0.951,0.12,3,131,17,dacl10k_v2_train_1317,1990,False,False
+s2ds,train/405,train,dacl10k_v2_train_1643,train,3,21,0.361,0.103,3,136,9,dacl10k_v2_testchallenge_0251,1548,False,False
+s2ds,train/397,train,dacl10k_v2_train_0620,train,3,25,0.891,0.102,3,2,15,dacl10k_v2_testchallenge_0092,2001,False,False
+s2ds,train/398,train,dacl10k_v2_train_1503,train,3,28,0.68,0.076,3,7,16,dacl10k_v2_train_2410,2000,False,False
+s2ds,train/399,train,dacl10k_v2_testchallenge_0173,testchallenge (tidak dipakai),3,17,0.182,0.072,0,45,16,dacl10k_v2_train_4813,2000,False,False
+s2ds,train/400,train,dacl10k_v2_train_1235,train,3,15,0.894,0.069,3,78,13,dacl10k_v2_train_6681,2000,False,False
+s2ds,train/401,train,dacl10k_v2_train_3515,train,3,34,0.55,0.087,3,70,11,dacl10k_v2_train_0499,2000,False,False
+s2ds,train/450,train,dacl10k_v2_testdev_0358,testchallenge (tidak dipakai),3,27,0.491,0.096,3,31,16,dacl10k_v2_testchallenge_0929,2001,False,False
+s2ds,train/403,train,dacl10k_v2_train_4196,train,3,20,0.541,0.129,3,36,18,dacl10k_v2_testchallenge_0247,2000,False,False
+s2ds,train/404,train,dacl10k_v2_train_4542,train,3,25,0.461,0.069,0,30,10,dacl10k_v2_testchallenge_0150,2001,False,False
+s2ds,train/396,train,dacl10k_v2_testdev_0080,testchallenge (tidak dipakai),3,22,0.839,0.05,0,26,12,dacl10k_v2_train_2247,1328,False,False
+s2ds,val/611,val,dacl10k_v2_train_3847,test,3,21,1.238,0.063,3,22,12,dacl10k_v2_train_3638,2002,False,False
+s2ds,test/685,test,dacl10k_v2_testdev_0024,testchallenge (tidak dipakai),3,23,0.767,0.073,3,4,10,dacl10k_v2_testdev_0994,1691,False,False
+s2ds,val/641,val,dacl10k_v2_train_2301,train,3,22,0.505,0.062,3,132,13,dacl10k_v2_testchallenge_0148,2001,False,False
+s2ds,val/626,val,dacl10k_v2_train_6842,train,3,27,0.435,0.081,3,55,10,dacl10k_v2_train_0467,2000,False,False
+s2ds,val/627,val,dacl10k_v2_train_2055,val,3,25,0.674,0.055,3,15,11,dacl10k_v2_train_1604,2001,False,False
+s2ds,val/639,val,dacl10k_v2_train_2912,train,3,19,0.696,0.051,0,116,10,dacl10k_v2_train_2866,686,False,False
+s2ds,val/629,val,dacl10k_v2_train_4461,train,3,26,0.807,0.054,0,6,11,dacl10k_v2_train_1078,1689,False,False
+s2ds,val/609,val,dacl10k_v2_testchallenge_0087,testchallenge (tidak dipakai),3,22,0.066,0.107,3,45,11,dacl10k_v2_train_2717,2000,False,False
+s2ds,val/633,val,dacl10k_v2_train_2592,train,3,20,0.604,0.28,3,121,14,dacl10k_v2_testdev_0280,2000,False,False
+s2ds,test/715,test,dacl10k_v2_testdev_0621,testchallenge (tidak dipakai),3,22,0.114,0.189,3,7,12,dacl10k_v2_train_1787,2000,False,False
+s2ds,val/648,val,dacl10k_v2_train_4565,train,3,13,0.862,0.074,3,11,14,dacl10k_v2_train_3492,1273,False,False
+s2ds,test/656,test,dacl10k_v2_train_3886,train,3,17,0.157,0.079,3,102,14,dacl10k_v2_train_0580,785,False,False
+s2ds,val/635,val,dacl10k_v2_train_0173,train,3,28,0.268,0.071,0,1,15,dacl10k_v2_train_1427,1166,False,False
+s2ds,val/638,val,dacl10k_v2_train_0129,val,3,36,0.193,0.204,3,111,17,dacl10k_v2_testchallenge_0444,2001,False,False
+s2ds,val/637,val,dacl10k_v2_testdev_0683,testchallenge (tidak dipakai),3,33,0.406,0.161,3,95,13,dacl10k_v2_train_1565,2000,False,False
+s2ds,val/636,val,dacl10k_v2_train_2934,train,3,40,0.371,0.067,3,5,14,dacl10k_v2_train_1860,2000,False,False
+s2ds,val/631,val,dacl10k_v2_train_1564,train,3,14,0.062,0.126,0,12,14,dacl10k_v2_testchallenge_0311,2001,False,False
+s2ds,val/594,val,dacl10k_v2_validation_0177,train,3,24,0.182,0.133,3,47,11,dacl10k_v2_train_3413,1278,False,False
+s2ds,val/595,val,dacl10k_v2_train_5906,test,3,20,0.576,0.082,3,1,11,dacl10k_v2_train_6868,775,False,False
+s2ds,val/597,val,dacl10k_v2_testchallenge_0162,testchallenge (tidak dipakai),3,19,0.502,0.091,3,45,17,dacl10k_v2_testchallenge_0350,2000,False,False
+s2ds,val/599,val,dacl10k_v2_testdev_0186,testchallenge (tidak dipakai),3,13,0.16,0.083,3,62,11,dacl10k_v2_testchallenge_0193,1093,False,False
+s2ds,val/613,val,dacl10k_v2_train_1755,train,3,29,0.377,0.055,3,14,14,dacl10k_v2_train_2441,2000,False,False
+s2ds,val/614,val,dacl10k_v2_train_4687,train,3,11,0.325,0.176,0,66,10,dacl10k_v2_testdev_1011,414,False,False
+s2ds,val/615,val,dacl10k_v2_train_2161,train,3,15,1.683,0.073,3,25,14,dacl10k_v2_train_3988,2000,False,False
+s2ds,val/616,val,dacl10k_v2_validation_0857,train,3,13,1.15,0.146,3,52,16,dacl10k_v2_testchallenge_0690,1839,False,False
+s2ds,val/610,val,dacl10k_v2_train_4076,train,3,15,1.079,0.214,3,104,9,dacl10k_v2_train_0686,2000,False,False
+s2ds,val/602,val,dacl10k_v2_train_2078,train,3,14,0.743,0.132,0,29,15,dacl10k_v2_testchallenge_0112,555,False,False
+s2ds,val/603,val,dacl10k_v2_testdev_0310,testchallenge (tidak dipakai),3,24,0.458,0.064,0,16,8,dacl10k_v2_testdev_0390,1294,False,False
+s2ds,val/604,val,dacl10k_v2_train_5717,train,3,23,0.386,0.05,3,8,17,dacl10k_v2_train_4294,2000,False,False
+s2ds,test/651,test,dacl10k_v2_testchallenge_0675,testchallenge (tidak dipakai),3,31,0.134,0.081,3,108,13,dacl10k_v2_train_4245,2000,False,False
+s2ds,test/652,test,dacl10k_v2_train_0253,train,3,8,0.061,0.07,3,0,13,dacl10k_v2_train_0253,2000,False,False
+s2ds,test/653,test,dacl10k_v2_train_0568,train,3,44,1.33,0.063,3,17,15,dacl10k_v2_train_2569,2000,False,False
+s2ds,test/654,test,dacl10k_v2_train_6377,train,3,25,0.441,0.05,3,83,13,dacl10k_v2_testdev_0035,2000,False,False
+s2ds,val/640,val,dacl10k_v2_validation_0946,val,3,30,0.163,0.109,3,110,14,dacl10k_v2_train_5335,2000,False,False
+s2ds,val/617,val,dacl10k_v2_train_3590,train,3,20,0.415,0.071,3,70,14,dacl10k_v2_train_4435,2000,False,False
+s2ds,train/332,train,dacl10k_v2_testchallenge_0013,testchallenge (tidak dipakai),3,32,1.539,0.08,3,125,16,dacl10k_v2_train_4615,2001,False,False
+s2ds,train/333,train,dacl10k_v2_train_5724,train,3,21,0.811,0.061,3,30,9,dacl10k_v2_train_5724,2000,False,False
+s2ds,train/334,train,dacl10k_v2_validation_0805,train,3,29,0.156,0.101,3,11,14,dacl10k_v2_train_5465,2000,False,False
+s2ds,train/336,train,dacl10k_v2_train_5888,val,3,25,1.093,0.082,3,37,14,dacl10k_v2_validation_0342,2000,False,False
+s2ds,train/482,train,dacl10k_v2_testchallenge_0042,testchallenge (tidak dipakai),3,21,0.628,0.117,0,30,14,dacl10k_v2_train_3761,973,False,False
+s2ds,train/484,train,dacl10k_v2_train_0255,train,3,16,0.427,0.057,3,3,16,dacl10k_v2_testdev_0803,2000,False,False
+s2ds,train/485,train,dacl10k_v2_train_3344,test,3,35,1.453,0.094,3,25,12,dacl10k_v2_train_1166,2000,False,False
+s2ds,train/452,train,dacl10k_v2_train_0448,test,3,21,0.13,0.056,3,34,12,dacl10k_v2_validation_0668,1738,False,False
+s2ds,train/410,train,dacl10k_v2_train_1794,train,3,27,0.846,0.105,3,43,15,dacl10k_v2_testdev_0383,2000,False,False
+s2ds,train/412,train,dacl10k_v2_validation_0440,test,3,12,0.763,0.136,0,20,5,dacl10k_v2_testdev_0138,1117,False,True
+s2ds,train/414,train,dacl10k_v2_train_1242,train,3,14,0.201,0.064,3,2,10,dacl10k_v2_train_5272,1734,False,False
+s2ds,train/415,train,dacl10k_v2_train_6814,train,3,18,0.461,0.092,3,2,19,dacl10k_v2_testchallenge_0432,2001,False,False
+s2ds,train/416,train,dacl10k_v2_train_0448,test,3,26,0.784,0.183,3,26,16,dacl10k_v2_train_2261,2000,False,False
+s2ds,val/642,val,dacl10k_v2_train_1285,test,3,12,0.175,0.165,0,10,9,dacl10k_v2_train_2417,2001,False,False
+s2ds,train/417,train,dacl10k_v2_train_1141,test,3,16,0.22,0.066,0,107,16,dacl10k_v2_train_2491,2000,False,False
+s2ds,train/402,train,dacl10k_v2_train_6801,train,3,35,0.428,0.106,3,2,12,dacl10k_v2_testdev_0279,1421,False,False
+s2ds,val/643,val,dacl10k_v2_train_4616,train,3,42,0.257,0.171,3,86,9,dacl10k_v2_train_3470,1666,False,False
+s2ds,val/646,val,dacl10k_v2_train_0474,train,3,22,0.617,0.067,0,73,8,dacl10k_v2_train_2645,1037,False,False
+s2ds,train/469,train,dacl10k_v2_testdev_0126,testchallenge (tidak dipakai),3,24,0.065,0.056,3,51,18,dacl10k_v2_train_5104,2000,False,False
+s2ds,train/471,train,dacl10k_v2_train_5882,train,3,22,0.714,0.087,3,17,14,dacl10k_v2_train_2647,2001,False,False
+s2ds,train/472,train,dacl10k_v2_train_1242,train,3,11,0.428,0.054,3,100,6,dacl10k_v2_train_2739,1088,False,True
+s2ds,train/458,train,dacl10k_v2_train_2970,val,3,34,0.221,0.103,3,24,17,dacl10k_v2_train_1343,2000,False,False
+s2ds,train/459,train,dacl10k_v2_train_1484,train,3,26,0.286,0.081,3,6,12,dacl10k_v2_train_2159,1795,False,False
+s2ds,train/460,train,dacl10k_v2_train_0495,train,3,19,0.846,0.206,3,102,17,dacl10k_v2_train_2854,2000,False,False
+s2ds,train/331,train,dacl10k_v2_train_6797,train,3,34,0.085,0.088,3,27,14,dacl10k_v2_train_1378,2000,False,False
+s2ds,train/488,train,dacl10k_v2_train_3084,val,3,30,0.462,0.101,3,19,15,dacl10k_v2_train_4573,1695,False,False
+s2ds,val/644,val,dacl10k_v2_train_3630,train,3,35,0.349,0.114,3,2,15,dacl10k_v2_train_1473,2000,False,False
+s2ds,train/489,train,dacl10k_v2_testdev_0679,testchallenge (tidak dipakai),3,17,1.266,0.187,3,47,12,dacl10k_v2_testdev_0660,2000,False,False
+s2ds,train/475,train,dacl10k_v2_train_4033,val,3,19,0.642,0.053,0,121,13,dacl10k_v2_train_5569,2000,False,False
+s2ds,train/477,train,dacl10k_v2_train_2239,train,3,24,0.61,0.093,3,18,18,dacl10k_v2_train_4823,2000,False,False
+s2ds,train/478,train,dacl10k_v2_validation_0482,train,3,26,0.073,0.229,3,52,13,dacl10k_v2_testdev_0726,1580,False,False
+s2ds,train/479,train,dacl10k_v2_testdev_0616,testchallenge (tidak dipakai),3,25,0.134,0.217,3,31,15,dacl10k_v2_train_3962,2000,False,False
+s2ds,train/481,train,dacl10k_v2_train_0446,train,3,24,0.712,0.089,0,124,13,dacl10k_v2_train_4358,1485,False,False
+s2ds,train/487,train,dacl10k_v2_train_5369,val,3,19,0.773,0.087,3,7,10,dacl10k_v2_train_4862,1402,False,False
+s2ds,train/391,train,dacl10k_v2_train_1598,train,3,42,1.469,0.065,0,59,11,dacl10k_v2_train_0046,2000,False,False
+s2ds,train/392,train,dacl10k_v2_testchallenge_0802,testchallenge (tidak dipakai),3,25,0.246,0.058,0,27,14,dacl10k_v2_train_3797,844,False,False
+s2ds,train/393,train,dacl10k_v2_train_0585,train,3,38,0.953,0.054,3,30,16,dacl10k_v2_testdev_0582,2000,False,False
+s2ds,train/378,train,dacl10k_v2_train_4424,train,3,36,0.506,0.095,3,2,13,dacl10k_v2_testdev_0480,2000,False,False
+s2ds,train/381,train,dacl10k_v2_train_6567,train,3,31,0.553,0.058,3,10,14,dacl10k_v2_train_0635,1947,False,False
+s2ds,train/382,train,dacl10k_v2_train_1095,train,3,20,1.074,0.128,3,23,12,dacl10k_v2_train_3635,2001,False,False
+s2ds,train/443,train,dacl10k_v2_testdev_0096,testchallenge (tidak dipakai),3,38,0.549,0.164,3,88,14,dacl10k_v2_validation_0120,1853,False,False
+s2ds,train/433,train,dacl10k_v2_train_1335,train,3,31,0.459,0.082,3,115,13,dacl10k_v2_testchallenge_0540,2000,False,False
+s2ds,train/445,train,dacl10k_v2_validation_0229,train,3,29,0.224,0.205,3,69,15,dacl10k_v2_train_6824,2000,False,False
+s2ds,train/446,train,dacl10k_v2_train_2078,train,3,24,0.222,0.163,0,1,15,dacl10k_v2_train_2443,2000,False,False
+s2ds,train/447,train,dacl10k_v2_train_3774,train,3,26,0.082,0.217,3,50,18,dacl10k_v2_train_3686,2000,False,False
+s2ds,train/448,train,dacl10k_v2_train_4649,train,3,26,0.213,0.101,0,23,16,dacl10k_v2_testchallenge_0234,2000,False,False
+s2ds,train/449,train,dacl10k_v2_train_3701,train,3,12,0.845,0.084,0,42,14,dacl10k_v2_train_2785,443,False,False
+s2ds,train/430,train,dacl10k_v2_train_0342,train,3,18,0.12,0.129,3,106,15,dacl10k_v2_train_1298,1412,False,False
+s2ds,train/434,train,dacl10k_v2_testchallenge_0447,testchallenge (tidak dipakai),3,40,0.394,0.086,3,17,15,dacl10k_v2_validation_0522,2000,False,False
+s2ds,train/451,train,dacl10k_v2_train_0306,train,3,28,0.64,0.082,3,15,14,dacl10k_v2_validation_0550,2001,False,False
+s2ds,train/444,train,dacl10k_v2_train_1986,test,3,18,1.258,0.22,0,93,6,dacl10k_v2_train_1109,2000,False,True
+s2ds,train/368,train,dacl10k_v2_train_2609,train,3,17,0.814,0.18,3,101,15,dacl10k_v2_testchallenge_0376,1282,False,False
+s2ds,train/369,train,dacl10k_v2_train_2275,train,3,40,0.522,0.104,3,112,12,dacl10k_v2_train_2804,1487,False,False
+s2ds,train/419,train,dacl10k_v2_train_3869,train,3,22,0.178,0.131,0,77,11,dacl10k_v2_train_2098,2002,False,False
+s2ds,train/420,train,dacl10k_v2_train_5596,test,3,26,0.43,0.126,3,15,17,dacl10k_v2_testdev_0286,2001,False,False
+s2ds,train/421,train,dacl10k_v2_testdev_0669,testchallenge (tidak dipakai),3,14,0.157,0.26,3,58,14,dacl10k_v2_testchallenge_0303,929,False,False
+s2ds,train/432,train,dacl10k_v2_train_3817,train,3,18,0.086,0.125,0,88,17,dacl10k_v2_train_6403,721,False,False
+s2ds,train/424,train,dacl10k_v2_train_1229,train,3,29,0.456,0.074,0,39,15,dacl10k_v2_train_1252,2000,False,False
+s2ds,train/383,train,dacl10k_v2_testchallenge_0806,testchallenge (tidak dipakai),3,17,0.519,0.137,3,1,8,dacl10k_v2_train_2717,2000,False,False
+s2ds,train/390,train,dacl10k_v2_validation_0544,train,3,34,0.349,0.167,3,1,13,dacl10k_v2_testdev_0923,2000,False,False
+s2ds,train/385,train,dacl10k_v2_validation_0237,train,3,20,0.33,0.106,0,18,11,dacl10k_v2_train_1215,1248,False,False
+s2ds,train/373,train,dacl10k_v2_train_2127,train,3,41,0.691,0.226,0,116,15,dacl10k_v2_train_2325,2001,False,False
+s2ds,train/431,train,dacl10k_v2_train_3778,val,3,17,0.693,0.089,3,93,14,dacl10k_v2_train_0941,2001,False,False
+s2ds,train/375,train,dacl10k_v2_train_2774,train,3,32,0.156,0.203,3,3,14,dacl10k_v2_train_3018,1694,False,False
+s2ds,train/377,train,dacl10k_v2_testchallenge_0046,testchallenge (tidak dipakai),3,25,0.296,0.07,0,107,15,dacl10k_v2_testdev_0837,2001,False,False
+s2ds,train/363,train,dacl10k_v2_train_3664,train,3,34,0.105,0.056,3,55,14,dacl10k_v2_testchallenge_0563,1937,False,False
+s2ds,train/364,train,dacl10k_v2_validation_0185,train,3,15,0.977,0.057,3,25,11,dacl10k_v2_train_4852,1006,False,False
+s2ds,train/389,train,dacl10k_v2_train_1491,train,3,19,0.548,0.082,3,96,9,dacl10k_v2_validation_0313,2001,False,False
+s2ds,train/384,train,dacl10k_v2_train_1098,train,3,29,0.093,0.095,3,33,14,dacl10k_v2_testchallenge_0806,2000,False,False
+s2ds,test/740,test,dacl10k_v2_testdev_0574,testchallenge (tidak dipakai),3,26,0.694,0.06,3,26,14,dacl10k_v2_testchallenge_0243,1702,False,False
+s2ds,test/742,test,dacl10k_v2_train_1800,train,3,31,0.461,0.145,3,33,13,dacl10k_v2_train_0517,2000,False,False
+s2ds,train/000,train,dacl10k_v2_train_2300,train,3,29,0.211,0.081,3,50,15,dacl10k_v2_train_5533,2000,False,False
+s2ds,train/001,train,dacl10k_v2_train_1168,train,3,19,0.545,0.095,0,38,14,dacl10k_v2_train_1052,2000,False,False
+s2ds,test/729,test,dacl10k_v2_testchallenge_0106,testchallenge (tidak dipakai),3,18,0.242,0.096,0,119,14,dacl10k_v2_train_2685,1585,False,False
+s2ds,train/054,train,dacl10k_v2_train_1486,train,3,13,0.625,0.152,0,36,18,dacl10k_v2_train_5090,2001,False,False
+s2ds,train/055,train,dacl10k_v2_train_0531,train,3,23,0.301,0.135,0,37,14,dacl10k_v2_train_4545,497,False,False
+s2ds,train/427,train,dacl10k_v2_train_3618,train,3,16,0.648,0.066,3,108,1,dacl10k_v2_train_2241,1317,False,True
+s2ds,train/042,train,dacl10k_v2_testdev_0592,testchallenge (tidak dipakai),3,22,1.071,0.091,0,96,14,dacl10k_v2_train_1437,2000,False,False
+s2ds,train/043,train,dacl10k_v2_testchallenge_0137,testchallenge (tidak dipakai),3,20,0.715,0.226,3,70,12,dacl10k_v2_testchallenge_0820,1182,False,False
+s2ds,train/046,train,dacl10k_v2_testchallenge_0447,testchallenge (tidak dipakai),3,36,0.231,0.05,3,3,19,dacl10k_v2_testdev_0830,2000,False,False
+s2ds,train/048,train,dacl10k_v2_testdev_0581,testchallenge (tidak dipakai),3,32,0.313,0.054,3,2,16,dacl10k_v2_train_0779,2000,False,False
+s2ds,val/578,val,dacl10k_v2_train_0027,test,3,52,0.187,0.067,3,8,10,dacl10k_v2_testchallenge_0057,2001,False,False
+s2ds,train/060,train,dacl10k_v2_train_1533,train,3,33,0.116,0.069,3,107,6,dacl10k_v2_train_6500,2001,False,True
+s2ds,train/062,train,dacl10k_v2_train_6152,train,3,35,0.258,0.176,0,96,14,dacl10k_v2_train_2323,2000,False,False
+s2ds,train/063,train,dacl10k_v2_testdev_0716,testchallenge (tidak dipakai),3,22,0.491,0.138,3,6,12,dacl10k_v2_train_1077,963,False,False
+s2ds,train/057,train,dacl10k_v2_train_5881,train,3,19,0.363,0.081,0,108,16,dacl10k_v2_train_1258,2000,False,False
+s2ds,test/727,test,dacl10k_v2_testdev_0586,testchallenge (tidak dipakai),3,13,0.392,0.105,0,13,11,dacl10k_v2_train_0614,495,False,False
+s2ds,train/034,train,dacl10k_v2_testdev_0658,testchallenge (tidak dipakai),3,28,0.524,0.091,3,5,16,dacl10k_v2_testdev_0187,2001,False,False
+s2ds,train/037,train,dacl10k_v2_testchallenge_0277,testchallenge (tidak dipakai),3,28,0.242,0.105,3,78,12,dacl10k_v2_testdev_0383,2000,False,False
+s2ds,train/038,train,dacl10k_v2_train_0778,train,3,22,0.59,0.055,0,96,15,dacl10k_v2_testchallenge_0751,2000,False,False
+s2ds,train/039,train,dacl10k_v2_testchallenge_0295,testchallenge (tidak dipakai),3,21,0.148,0.063,3,95,12,dacl10k_v2_testdev_0901,1349,False,False
+s2ds,train/040,train,dacl10k_v2_testdev_0995,testchallenge (tidak dipakai),3,38,0.788,0.087,3,63,11,dacl10k_v2_testdev_0010,2000,False,False
+s2ds,train/041,train,dacl10k_v2_train_0317,test,3,19,0.477,0.146,3,91,10,dacl10k_v2_train_1381,1546,False,False
+s2ds,train/027,train,dacl10k_v2_train_3984,train,3,28,0.703,0.082,3,84,15,dacl10k_v2_testdev_0299,1249,False,False
+s2ds,test/739,test,dacl10k_v2_train_2052,train,3,26,1.1,0.092,3,16,13,dacl10k_v2_train_6839,2000,False,False
+s2ds,test/731,test,dacl10k_v2_train_0431,train,3,24,0.62,0.076,0,79,15,dacl10k_v2_testchallenge_0525,2001,False,False
+s2ds,test/732,test,dacl10k_v2_train_0443,train,3,17,0.151,0.103,3,6,17,dacl10k_v2_testdev_0361,2001,False,False
+s2ds,test/735,test,dacl10k_v2_validation_0359,train,3,16,0.252,0.084,3,57,15,dacl10k_v2_train_2928,2000,False,False
+s2ds,test/736,test,dacl10k_v2_train_1018,train,3,15,0.299,0.08,3,9,12,dacl10k_v2_validation_0134,2000,False,False
+s2ds,test/721,test,dacl10k_v2_train_0405,test,3,26,0.529,0.077,3,3,12,dacl10k_v2_train_6651,2001,False,False
+s2ds,test/725,test,dacl10k_v2_testdev_0047,testchallenge (tidak dipakai),3,21,0.83,0.105,3,5,9,dacl10k_v2_train_2215,2001,False,False
+s2ds,test/726,test,dacl10k_v2_validation_0357,train,3,24,0.502,0.214,0,77,17,dacl10k_v2_testchallenge_0201,2000,False,False
+s2ds,train/009,train,dacl10k_v2_train_6790,train,3,26,0.4,0.065,0,6,15,dacl10k_v2_testdev_0845,2000,False,False
+s2ds,test/730,test,dacl10k_v2_train_0526,train,3,17,0.095,0.074,3,24,10,dacl10k_v2_train_0051,1259,False,False
+s2ds,train/102,train,dacl10k_v2_train_3824,train,3,30,0.345,0.136,3,104,16,dacl10k_v2_testchallenge_0978,2000,False,False
+s2ds,train/103,train,dacl10k_v2_train_4671,train,3,28,0.426,0.338,3,75,14,dacl10k_v2_train_1745,2000,False,False
+s2ds,train/104,train,dacl10k_v2_train_4866,train,3,28,0.834,0.062,3,19,15,dacl10k_v2_train_0256,2001,False,False
+s2ds,train/105,train,dacl10k_v2_train_2869,train,3,31,0.208,0.069,3,2,18,dacl10k_v2_validation_0673,2000,False,False
+s2ds,train/090,train,dacl10k_v2_train_6045,train,3,24,0.17,0.101,3,80,15,dacl10k_v2_testchallenge_0988,2000,False,False
+s2ds,train/091,train,dacl10k_v2_validation_0390,train,3,19,0.166,0.139,0,34,13,dacl10k_v2_validation_0715,1601,False,False
+s2ds,train/092,train,dacl10k_v2_train_3111,train,3,38,0.561,0.184,3,7,10,dacl10k_v2_train_5368,1655,False,False
+s2ds,train/064,train,dacl10k_v2_train_1010,train,3,20,0.509,0.053,3,4,12,dacl10k_v2_testdev_0253,2000,False,False
+s2ds,train/556,train,dacl10k_v2_train_2083,train,3,25,0.495,0.171,3,116,8,dacl10k_v2_train_1046,2001,False,False
+s2ds,train/557,train,dacl10k_v2_testchallenge_0767,testchallenge (tidak dipakai),3,44,0.85,0.139,3,95,14,dacl10k_v2_train_6286,2000,False,False
+s2ds,train/559,train,dacl10k_v2_train_1511,train,3,23,0.581,0.072,0,32,10,dacl10k_v2_train_0237,2001,False,False
+s2ds,train/560,train,dacl10k_v2_train_1634,train,3,22,0.486,0.057,3,4,7,dacl10k_v2_testchallenge_0855,2000,False,False
+s2ds,train/561,train,dacl10k_v2_train_5062,train,3,28,0.926,0.177,3,6,12,dacl10k_v2_train_4328,2000,False,False
+s2ds,train/099,train,dacl10k_v2_train_2015,train,3,27,0.428,0.057,3,36,19,dacl10k_v2_train_0521,1592,False,False
+s2ds,train/100,train,dacl10k_v2_train_3762,test,3,34,0.34,0.067,3,4,5,dacl10k_v2_train_1468,547,False,True
+s2ds,train/101,train,dacl10k_v2_train_4536,train,3,15,0.096,0.094,3,25,15,dacl10k_v2_testchallenge_0099,2001,False,False
+s2ds,train/093,train,dacl10k_v2_train_2268,train,3,34,0.273,0.051,3,49,17,dacl10k_v2_testchallenge_0578,2000,False,False
+s2ds,train/065,train,dacl10k_v2_testdev_0502,testchallenge (tidak dipakai),3,34,0.057,0.087,3,15,11,dacl10k_v2_train_2695,2000,False,False
+s2ds,train/052,train,dacl10k_v2_testdev_0095,testchallenge (tidak dipakai),3,21,0.682,0.062,3,79,5,dacl10k_v2_train_1554,2000,False,True
+s2ds,train/053,train,dacl10k_v2_train_1255,train,3,24,0.78,0.058,3,11,17,dacl10k_v2_train_2448,1877,False,False
+s2ds,train/066,train,dacl10k_v2_train_5752,train,3,23,0.896,0.076,3,3,14,dacl10k_v2_validation_0905,2001,False,False
+s2ds,train/067,train,dacl10k_v2_train_5789,train,3,34,0.356,0.061,3,107,16,dacl10k_v2_testdev_0586,2000,False,False
+s2ds,train/068,train,dacl10k_v2_train_0337,train,3,21,0.378,0.147,3,3,14,dacl10k_v2_train_4948,2000,False,False
+s2ds,train/070,train,dacl10k_v2_train_5289,train,3,21,1.228,0.06,3,113,14,dacl10k_v2_testdev_0656,2000,False,False
+s2ds,train/072,train,dacl10k_v2_train_2237,val,3,25,0.888,0.052,0,12,13,dacl10k_v2_testdev_0097,2000,False,False
+s2ds,train/017,train,dacl10k_v2_train_4957,train,3,26,0.446,0.184,3,132,18,dacl10k_v2_train_3340,2000,False,False
+s2ds,train/058,train,dacl10k_v2_testchallenge_0057,testchallenge (tidak dipakai),3,25,0.472,0.067,3,72,13,dacl10k_v2_testchallenge_0269,1347,False,False
+s2ds,train/059,train,dacl10k_v2_testdev_0275,testchallenge (tidak dipakai),3,37,0.342,0.092,3,30,11,dacl10k_v2_testchallenge_0373,2000,False,False
+s2ds,train/024,train,dacl10k_v2_train_0529,train,3,38,0.287,0.124,0,40,12,dacl10k_v2_testdev_0686,2000,False,False
+s2ds,train/025,train,dacl10k_v2_train_2781,train,3,22,0.809,0.07,3,59,15,dacl10k_v2_testdev_0132,2000,False,False
+s2ds,train/010,train,dacl10k_v2_train_6801,train,3,38,0.248,0.104,3,13,16,dacl10k_v2_train_4251,1743,False,False
+s2ds,train/012,train,dacl10k_v2_validation_0431,train,3,22,0.502,0.071,3,11,14,dacl10k_v2_testdev_0755,2000,False,False
+s2ds,train/014,train,dacl10k_v2_testchallenge_0048,testchallenge (tidak dipakai),3,37,0.368,0.075,3,11,11,dacl10k_v2_train_0002,2001,False,False
+s2ds,train/016,train,dacl10k_v2_train_1590,train,3,36,0.92,0.07,3,89,16,dacl10k_v2_train_1840,2000,False,False
+s2ds,train/073,train,dacl10k_v2_validation_0406,train,3,14,0.701,0.09,0,118,17,dacl10k_v2_testchallenge_0074,660,False,False
+s2ds,test/687,test,dacl10k_v2_train_5315,test,3,19,0.734,0.15,3,49,14,dacl10k_v2_train_2188,2000,False,False
+s2ds,test/688,test,dacl10k_v2_train_2491,train,3,24,0.763,0.231,3,19,15,dacl10k_v2_testchallenge_0925,1789,False,False
+s2ds,test/675,test,dacl10k_v2_testdev_0055,testchallenge (tidak dipakai),3,33,1.24,0.054,3,26,16,dacl10k_v2_train_1460,1431,False,False
+s2ds,test/676,test,dacl10k_v2_train_0486,train,3,22,0.077,0.161,3,26,17,dacl10k_v2_train_1099,2001,False,False
+s2ds,test/677,test,dacl10k_v2_testchallenge_0944,testchallenge (tidak dipakai),3,43,0.053,0.069,3,47,17,dacl10k_v2_train_1430,2000,False,False
+s2ds,val/619,val,dacl10k_v2_train_2135,train,3,13,0.077,0.129,3,33,15,dacl10k_v2_train_4575,2000,False,False
+s2ds,val/621,val,dacl10k_v2_testchallenge_0649,testchallenge (tidak dipakai),3,22,0.484,0.137,0,96,16,dacl10k_v2_train_1434,1664,False,False
+s2ds,train/023,train,dacl10k_v2_train_4464,train,3,27,0.336,0.104,3,11,14,dacl10k_v2_train_2086,2000,False,False
+s2ds,val/623,val,dacl10k_v2_testdev_0868,testchallenge (tidak dipakai),3,22,0.078,0.129,0,110,14,dacl10k_v2_train_6434,1461,False,False
+s2ds,val/625,val,dacl10k_v2_train_6821,val,3,14,0.487,0.088,3,11,11,dacl10k_v2_train_1426,2000,False,False
+s2ds,test/682,test,dacl10k_v2_train_2376,train,3,31,0.971,0.171,3,3,12,dacl10k_v2_testdev_0164,2000,False,False
+s2ds,test/684,test,dacl10k_v2_train_6010,train,3,17,0.304,0.053,3,5,14,dacl10k_v2_train_0116,2000,False,False
+s2ds,train/428,train,dacl10k_v2_train_4028,train,3,20,0.427,0.061,3,28,15,dacl10k_v2_train_2624,2000,False,False
+s2ds,test/695,test,dacl10k_v2_testchallenge_0996,testchallenge (tidak dipakai),3,35,0.269,0.086,3,138,11,dacl10k_v2_train_1917,2000,False,False
+s2ds,train/002,train,dacl10k_v2_train_3520,train,3,24,0.297,0.068,3,104,13,dacl10k_v2_testchallenge_0270,2001,False,False
+s2ds,train/003,train,dacl10k_v2_train_5787,train,3,33,0.74,0.072,0,112,17,dacl10k_v2_testchallenge_0131,2000,False,False
+s2ds,val/622,val,dacl10k_v2_validation_0600,test,3,24,0.409,0.155,3,39,7,dacl10k_v2_train_1050,2000,False,False
+s2ds,val/649,val,dacl10k_v2_train_2224,train,3,12,0.13,0.068,3,116,12,dacl10k_v2_train_1477,646,False,False
+s2ds,test/672,test,dacl10k_v2_testdev_0262,testchallenge (tidak dipakai),3,14,0.425,0.114,0,32,14,dacl10k_v2_testdev_0748,1117,False,False
+s2ds,test/657,test,dacl10k_v2_train_4907,train,3,32,0.198,0.1,3,73,16,dacl10k_v2_testdev_0369,2000,False,False
+s2ds,test/658,test,dacl10k_v2_train_4028,train,3,25,0.155,0.301,3,102,15,dacl10k_v2_train_2460,2000,False,False
+s2ds,test/659,test,dacl10k_v2_train_5769,train,3,32,0.144,0.163,3,10,13,dacl10k_v2_train_0990,1668,False,False
+s2ds,test/660,test,dacl10k_v2_train_3522,train,3,28,0.305,0.056,0,6,15,dacl10k_v2_train_0316,952,False,False
+s2ds,test/661,test,dacl10k_v2_testchallenge_0327,testchallenge (tidak dipakai),3,32,0.95,0.168,3,53,16,dacl10k_v2_testchallenge_0115,2000,False,False
+s2ds,test/663,test,dacl10k_v2_testchallenge_0774,testchallenge (tidak dipakai),3,16,0.145,0.094,3,96,18,dacl10k_v2_testdev_0058,2000,False,False
+s2ds,test/686,test,dacl10k_v2_train_1874,train,3,18,0.336,0.084,0,75,16,dacl10k_v2_testdev_0079,2001,False,False
+s2ds,test/678,test,dacl10k_v2_train_4000,train,3,22,0.608,0.135,0,89,16,dacl10k_v2_train_4466,1085,False,False
+s2ds,test/679,test,dacl10k_v2_testdev_0410,testchallenge (tidak dipakai),3,20,0.437,0.109,3,47,15,dacl10k_v2_train_0104,2000,False,False
+s2ds,test/680,test,dacl10k_v2_testdev_0819,testchallenge (tidak dipakai),3,33,0.281,0.085,3,59,14,dacl10k_v2_train_4730,2000,False,False
+s2ds,test/665,test,dacl10k_v2_train_4198,train,3,22,0.967,0.055,0,116,11,dacl10k_v2_train_3471,1006,False,False
+s2ds,test/666,test,dacl10k_v2_validation_0903,train,3,13,0.565,0.068,0,60,16,dacl10k_v2_train_3986,2000,False,False
+s2ds,test/667,test,dacl10k_v2_train_3766,train,3,18,0.84,0.057,0,70,12,dacl10k_v2_testdev_0326,2000,False,False
+s2ds,test/670,test,dacl10k_v2_train_2078,train,3,21,1.232,0.135,3,9,16,dacl10k_v2_train_3984,2000,False,False
+s2ds,test/671,test,dacl10k_v2_testdev_0382,testchallenge (tidak dipakai),3,40,0.221,0.054,3,81,11,dacl10k_v2_train_1292,2000,False,False
+s2ds,val/618,val,dacl10k_v2_train_1698,train,3,16,0.971,0.164,0,85,9,dacl10k_v2_testchallenge_0939,927,False,False
+s2ds,test/700,test,dacl10k_v2_train_2940,train,3,14,0.39,0.155,0,92,16,dacl10k_v2_train_3496,2000,False,False
+s2ds,test/701,test,dacl10k_v2_train_2364,train,3,23,0.231,0.074,3,22,15,dacl10k_v2_testchallenge_0674,2001,False,False
+s2ds,test/717,test,dacl10k_v2_train_6192,test,3,16,0.462,0.123,3,7,18,dacl10k_v2_train_6541,2001,False,False
+s2ds,test/718,test,dacl10k_v2_train_4045,train,3,25,0.198,0.093,3,2,14,dacl10k_v2_testchallenge_0321,2000,False,False
+s2ds,test/719,test,dacl10k_v2_testdev_0081,testchallenge (tidak dipakai),3,45,0.305,0.056,3,22,12,dacl10k_v2_train_3469,2000,False,False
+s2ds,test/720,test,dacl10k_v2_validation_0588,train,3,19,0.372,0.083,3,90,16,dacl10k_v2_train_1278,1702,False,False
+s2ds,test/705,test,dacl10k_v2_train_4138,train,3,20,0.348,0.071,3,113,11,dacl10k_v2_train_4886,1262,False,False
+s2ds,test/706,test,dacl10k_v2_validation_0794,train,3,12,0.452,0.103,3,53,17,dacl10k_v2_train_2584,2003,False,False
+s2ds,train/004,train,dacl10k_v2_train_6588,test,3,20,0.576,0.082,3,107,14,dacl10k_v2_train_1337,1599,False,False
+s2ds,test/708,test,dacl10k_v2_train_3526,val,3,14,0.158,0.075,3,54,10,dacl10k_v2_train_0687,2000,False,False
+s2ds,train/028,train,dacl10k_v2_train_2607,train,3,25,0.34,0.094,0,6,12,dacl10k_v2_train_0365,2000,False,False
+s2ds,train/029,train,dacl10k_v2_train_5518,train,3,19,0.345,0.16,3,87,15,dacl10k_v2_train_6621,2000,False,False
+s2ds,train/032,train,dacl10k_v2_train_2322,val,3,45,0.758,0.226,3,34,11,dacl10k_v2_testdev_0279,2000,False,False
+s2ds,train/033,train,dacl10k_v2_validation_0709,train,3,26,0.533,0.06,3,45,12,dacl10k_v2_train_3332,2000,False,False
+s2ds,train/019,train,dacl10k_v2_train_6156,train,3,34,0.175,0.126,3,78,11,dacl10k_v2_train_0311,2000,False,False
+s2ds,train/021,train,dacl10k_v2_train_2892,train,3,24,0.618,0.19,3,19,10,dacl10k_v2_train_1889,650,False,False
+s2ds,train/022,train,dacl10k_v2_train_2869,train,3,33,0.612,0.093,3,73,10,dacl10k_v2_train_3447,1434,False,False
+s2ds,test/707,test,dacl10k_v2_train_3931,train,3,26,1.926,0.085,3,7,19,dacl10k_v2_train_0177,2000,False,False
+s2ds,train/005,train,dacl10k_v2_train_2055,val,3,40,0.283,0.147,3,23,15,dacl10k_v2_train_1075,2000,False,False
+s2ds,train/006,train,dacl10k_v2_train_1914,val,3,22,1.022,0.156,3,27,15,dacl10k_v2_testdev_0769,1633,False,False
+s2ds,train/007,train,dacl10k_v2_train_1781,train,3,20,0.944,0.112,3,120,14,dacl10k_v2_testdev_0076,2000,False,False
+s2ds,train/008,train,dacl10k_v2_train_2326,train,3,30,0.807,0.084,3,46,15,dacl10k_v2_train_1117,2000,False,False
+s2ds,test/702,test,dacl10k_v2_train_5685,train,3,15,0.364,0.057,3,36,15,dacl10k_v2_testchallenge_0483,2000,False,False
+s2ds,test/703,test,dacl10k_v2_testchallenge_0098,testchallenge (tidak dipakai),3,31,0.404,0.199,3,6,18,dacl10k_v2_train_1102,2000,False,False
+s2ds,test/704,test,dacl10k_v2_train_6495,train,3,21,0.626,0.075,3,121,9,dacl10k_v2_testdev_0781,2000,False,False
+s2ds,test/689,test,dacl10k_v2_train_0897,train,3,20,0.42,0.061,0,6,15,dacl10k_v2_train_6542,2000,False,False
+s2ds,test/699,test,dacl10k_v2_train_2346,train,3,21,0.408,0.146,0,90,15,dacl10k_v2_train_0203,2000,False,False
+s2ds,test/691,test,dacl10k_v2_testchallenge_0391,testchallenge (tidak dipakai),3,12,0.824,0.102,0,38,9,dacl10k_v2_testchallenge_0456,2000,False,False
+s2ds,test/692,test,dacl10k_v2_validation_0152,train,3,22,0.323,0.081,0,35,11,dacl10k_v2_train_1573,1394,False,False
+s2ds,test/693,test,dacl10k_v2_train_3555,train,3,14,1.164,0.129,3,45,15,dacl10k_v2_testdev_0480,2001,False,False
+s2ds,test/709,test,dacl10k_v2_train_6495,train,3,22,0.066,0.058,3,65,13,dacl10k_v2_train_2317,2000,False,False
+s2ds,test/711,test,dacl10k_v2_train_6119,train,3,27,0.185,0.159,0,8,15,dacl10k_v2_train_1974,2001,False,False
+s2ds,test/712,test,dacl10k_v2_testdev_0081,testchallenge (tidak dipakai),3,39,0.118,0.052,3,9,14,dacl10k_v2_train_6787,2001,False,False
+s2ds,test/697,test,dacl10k_v2_train_0537,train,3,34,0.138,0.074,3,79,18,dacl10k_v2_train_0378,2000,False,False
+s2ds,test/698,test,dacl10k_v2_validation_0780,train,3,26,0.324,0.161,3,36,12,dacl10k_v2_validation_0226,2000,False,False
+s2ds,test/690,test,dacl10k_v2_train_2409,train,3,35,0.908,0.053,0,16,17,dacl10k_v2_train_3614,2000,False,False
+s2ds,train/525,train,dacl10k_v2_testchallenge_0946,testchallenge (tidak dipakai),3,18,0.266,0.084,3,122,10,dacl10k_v2_testchallenge_0151,1475,False,False
+s2ds,train/526,train,dacl10k_v2_train_4562,train,3,22,0.665,0.066,3,5,11,dacl10k_v2_train_6913,2001,False,False
+s2ds,train/539,train,dacl10k_v2_train_4543,test,3,27,1.087,0.053,0,38,17,dacl10k_v2_train_0514,2000,False,False
+s2ds,train/540,train,dacl10k_v2_testchallenge_0287,testchallenge (tidak dipakai),3,21,1.782,0.051,3,30,16,dacl10k_v2_train_1646,2000,False,False
+s2ds,train/544,train,dacl10k_v2_train_2274,train,3,33,1.407,0.086,3,12,15,dacl10k_v2_testdev_0457,2001,False,False
+s2ds,train/545,train,dacl10k_v2_train_0029,train,3,26,1.433,0.061,3,36,14,dacl10k_v2_train_1501,2000,False,False
+s2ds,train/530,train,dacl10k_v2_train_4028,train,3,29,1.029,0.105,3,8,1,dacl10k_v2_validation_0113,1863,False,True
+s2ds,train/562,train,dacl10k_v2_train_1942,train,3,15,0.285,0.057,0,70,16,dacl10k_v2_testchallenge_0399,917,False,False
+s2ds,train/532,train,dacl10k_v2_train_2645,test,3,25,0.94,0.052,3,24,16,dacl10k_v2_train_6721,2001,False,False
+s2ds,train/533,train,dacl10k_v2_train_2005,train,3,23,0.111,0.101,3,3,14,dacl10k_v2_train_4832,2000,False,False
+s2ds,train/547,train,dacl10k_v2_train_6819,val,3,28,1.312,0.139,3,23,17,dacl10k_v2_train_3232,1798,False,False
+s2ds,train/548,train,dacl10k_v2_train_2342,train,3,20,0.824,0.05,3,37,12,dacl10k_v2_testdev_0759,2000,False,False
+s2ds,train/549,train,dacl10k_v2_train_5473,train,3,24,0.61,0.121,3,3,12,dacl10k_v2_testdev_0840,2000,False,False
+s2ds,train/550,train,dacl10k_v2_validation_0024,val,3,19,0.05,0.084,3,19,15,dacl10k_v2_train_3188,1922,False,False
+s2ds,train/551,train,dacl10k_v2_train_5182,train,3,18,0.339,0.127,3,22,18,dacl10k_v2_testdev_0107,2000,False,False
+s2ds,train/552,train,dacl10k_v2_testdev_0870,testchallenge (tidak dipakai),3,30,0.554,0.064,3,49,12,dacl10k_v2_testchallenge_0931,1958,False,False
+s2ds,train/531,train,dacl10k_v2_testdev_0376,testchallenge (tidak dipakai),3,28,0.491,0.091,3,21,12,dacl10k_v2_testchallenge_0616,2000,False,False
+s2ds,train/112,train,dacl10k_v2_testdev_0234,testchallenge (tidak dipakai),3,18,0.422,0.089,0,70,11,dacl10k_v2_train_3624,594,False,False
+s2ds,train/113,train,dacl10k_v2_train_5697,train,3,18,0.103,0.128,3,131,15,dacl10k_v2_testchallenge_0057,955,False,False
+s2ds,train/164,train,dacl10k_v2_testdev_0644,testchallenge (tidak dipakai),3,24,0.177,0.065,3,6,16,dacl10k_v2_testdev_0811,2000,False,False
+s2ds,train/166,train,dacl10k_v2_train_6340,train,3,22,0.44,0.074,3,5,12,dacl10k_v2_train_6931,2001,False,False
+s2ds,train/527,train,dacl10k_v2_train_6488,train,3,23,1.857,0.07,3,37,11,dacl10k_v2_train_6584,2000,False,False
+s2ds,train/528,train,dacl10k_v2_testdev_0275,testchallenge (tidak dipakai),3,18,0.279,0.09,3,1,17,dacl10k_v2_train_1429,1656,False,False
+s2ds,train/529,train,dacl10k_v2_train_5697,train,3,21,0.557,0.121,3,75,16,dacl10k_v2_train_2054,1643,False,False
+s2ds,train/195,train,dacl10k_v2_testdev_0275,testchallenge (tidak dipakai),3,30,0.084,0.121,3,2,14,dacl10k_v2_testdev_0601,1571,False,False
+s2ds,train/524,train,dacl10k_v2_train_4547,train,3,24,0.253,0.073,0,89,15,dacl10k_v2_train_5486,2000,False,False
+s2ds,train/198,train,dacl10k_v2_testdev_0203,testchallenge (tidak dipakai),3,33,0.185,0.074,3,19,11,dacl10k_v2_train_3186,2000,False,False
+s2ds,train/200,train,dacl10k_v2_testchallenge_0099,testchallenge (tidak dipakai),3,21,0.554,0.056,0,127,13,dacl10k_v2_train_0867,2001,False,False
+s2ds,train/186,train,dacl10k_v2_train_6683,train,3,23,0.384,0.109,3,11,12,dacl10k_v2_train_1531,2001,False,False
+s2ds,train/534,train,dacl10k_v2_train_6495,train,3,29,0.763,0.074,3,2,10,dacl10k_v2_train_1681,2000,False,False
+s2ds,train/536,train,dacl10k_v2_testdev_0611,testchallenge (tidak dipakai),3,20,0.603,0.107,0,85,13,dacl10k_v2_train_4043,2000,False,False
+s2ds,train/537,train,dacl10k_v2_testdev_0796,testchallenge (tidak dipakai),3,19,0.445,0.059,3,64,14,dacl10k_v2_testdev_0598,1823,False,False
+s2ds,train/522,train,dacl10k_v2_testchallenge_0048,testchallenge (tidak dipakai),3,17,0.574,0.104,3,2,7,dacl10k_v2_validation_0176,816,False,False
+s2ds,train/523,train,dacl10k_v2_train_6771,train,3,19,0.643,0.102,0,82,10,dacl10k_v2_testchallenge_0240,2000,False,False
+s2ds,train/196,train,dacl10k_v2_train_0299,train,3,24,1.23,0.058,3,3,12,dacl10k_v2_train_2709,2000,False,False
+s2ds,train/171,train,dacl10k_v2_train_2977,train,3,31,0.56,0.231,3,52,18,dacl10k_v2_validation_0662,2000,False,False
+s2ds,train/172,train,dacl10k_v2_testdev_0045,testchallenge (tidak dipakai),3,23,0.341,0.055,3,107,12,dacl10k_v2_train_0992,2000,False,False
+s2ds,train/174,train,dacl10k_v2_train_0897,train,3,21,0.42,0.061,3,6,15,dacl10k_v2_testdev_0838,2000,False,False
+s2ds,train/175,train,dacl10k_v2_train_4649,train,3,27,0.413,0.199,3,23,8,dacl10k_v2_testdev_0398,2000,False,False
+s2ds,train/176,train,dacl10k_v2_train_2873,train,3,34,1.09,0.087,0,9,15,dacl10k_v2_train_1442,2000,False,False
+s2ds,train/187,train,dacl10k_v2_train_2251,train,3,21,0.722,0.091,3,2,19,dacl10k_v2_train_1548,2000,False,False
+s2ds,train/188,train,dacl10k_v2_train_1538,train,3,21,0.203,0.105,3,103,14,dacl10k_v2_train_0517,2001,False,False
+s2ds,train/189,train,dacl10k_v2_validation_0373,val,3,31,0.168,0.208,3,60,13,dacl10k_v2_testdev_0851,2000,False,False
+s2ds,train/553,train,dacl10k_v2_testchallenge_0279,testchallenge (tidak dipakai),3,18,0.076,0.054,3,5,12,dacl10k_v2_testchallenge_0056,2001,False,False
+s2ds,train/191,train,dacl10k_v2_testchallenge_0368,testchallenge (tidak dipakai),3,30,0.639,0.188,3,35,16,dacl10k_v2_train_0168,2000,False,False
+s2ds,train/179,train,dacl10k_v2_train_5714,train,3,23,0.199,0.162,0,45,12,dacl10k_v2_validation_0895,2000,False,False
+s2ds,train/180,train,dacl10k_v2_testchallenge_0097,testchallenge (tidak dipakai),3,32,0.697,0.199,3,16,13,dacl10k_v2_train_2829,2000,False,False
+s2ds,train/182,train,dacl10k_v2_train_2958,train,3,31,0.28,0.055,3,68,5,dacl10k_v2_validation_0374,1704,False,True
+s2ds,train/504,train,dacl10k_v2_train_6381,train,3,23,0.992,0.071,3,65,11,dacl10k_v2_testchallenge_0160,2000,False,False
+s2ds,train/505,train,dacl10k_v2_train_5372,train,3,19,0.395,0.115,3,68,13,dacl10k_v2_testdev_0505,2000,False,False
+s2ds,train/490,train,dacl10k_v2_testchallenge_0204,testchallenge (tidak dipakai),3,21,0.501,0.072,0,80,14,dacl10k_v2_train_2722,1121,False,False
+s2ds,train/491,train,dacl10k_v2_validation_0673,train,3,14,0.081,0.082,3,59,5,dacl10k_v2_train_3470,975,False,True
+s2ds,train/190,train,dacl10k_v2_testdev_0342,testchallenge (tidak dipakai),3,30,0.807,0.088,3,28,15,dacl10k_v2_testchallenge_0496,2000,False,False
+s2ds,train/538,train,dacl10k_v2_train_6861,train,3,29,0.486,0.125,3,53,12,dacl10k_v2_train_1123,1975,False,False
+s2ds,train/224,train,dacl10k_v2_testdev_0716,testchallenge (tidak dipakai),3,25,0.204,0.06,3,3,10,dacl10k_v2_train_1861,2000,False,False
+s2ds,train/225,train,dacl10k_v2_train_0507,train,3,18,0.267,0.079,0,15,13,dacl10k_v2_train_2706,2000,False,False
+s2ds,train/211,train,dacl10k_v2_testdev_0582,testchallenge (tidak dipakai),3,32,0.114,0.162,3,38,15,dacl10k_v2_train_3724,2000,False,False
+s2ds,train/212,train,dacl10k_v2_train_1104,train,3,25,1.045,0.056,3,92,10,dacl10k_v2_train_2645,2000,False,False
+s2ds,train/213,train,dacl10k_v2_train_4602,train,3,34,0.684,0.11,3,32,14,dacl10k_v2_testdev_0705,2000,False,False
+s2ds,train/214,train,dacl10k_v2_train_3820,train,3,27,0.468,0.077,0,92,13,dacl10k_v2_train_5703,2001,False,False
+s2ds,train/215,train,dacl10k_v2_train_4361,train,3,30,0.286,0.067,3,66,16,dacl10k_v2_train_2931,2001,False,False
+s2ds,train/170,train,dacl10k_v2_train_6712,train,3,32,0.513,0.061,3,3,14,dacl10k_v2_train_1528,2000,False,False
+s2ds,train/226,train,dacl10k_v2_train_4597,train,3,27,0.283,0.098,0,32,9,dacl10k_v2_train_6371,1814,False,False
+s2ds,train/228,train,dacl10k_v2_validation_0038,train,3,10,0.49,0.102,0,37,10,dacl10k_v2_testchallenge_0204,764,False,False
+s2ds,train/232,train,dacl10k_v2_train_6697,train,3,34,0.231,0.091,3,49,16,dacl10k_v2_validation_0071,2001,False,False
+s2ds,train/219,train,dacl10k_v2_testdev_0770,testchallenge (tidak dipakai),3,23,0.333,0.147,3,7,12,dacl10k_v2_testdev_0792,2001,False,False
+s2ds,train/221,train,dacl10k_v2_train_2184,train,3,22,0.978,0.09,3,81,16,dacl10k_v2_train_0238,2000,False,False
+s2ds,train/223,train,dacl10k_v2_testchallenge_0059,testchallenge (tidak dipakai),3,24,0.246,0.058,3,116,14,dacl10k_v2_train_5850,2000,False,False
+s2ds,train/183,train,dacl10k_v2_testdev_0374,testchallenge (tidak dipakai),3,19,0.664,0.13,3,3,14,dacl10k_v2_validation_0557,2000,False,False
+s2ds,train/185,train,dacl10k_v2_train_2751,train,3,37,1.025,0.079,3,20,15,dacl10k_v2_validation_0571,1918,False,False
+s2ds,train/217,train,dacl10k_v2_train_2300,train,3,35,0.564,0.17,3,23,15,dacl10k_v2_testdev_0749,2000,False,False
+s2ds,train/117,train,dacl10k_v2_testchallenge_0804,testchallenge (tidak dipakai),3,14,0.363,0.107,0,4,13,dacl10k_v2_train_2777,2000,False,False
+s2ds,train/119,train,dacl10k_v2_train_4166,train,3,27,0.731,0.204,0,13,9,dacl10k_v2_train_2499,2000,False,False
+s2ds,train/120,train,dacl10k_v2_train_4804,train,3,24,1.129,0.075,3,15,17,dacl10k_v2_train_0266,2000,False,False
+s2ds,train/130,train,dacl10k_v2_train_2906,train,3,34,0.279,0.056,3,2,12,dacl10k_v2_testchallenge_0159,2000,False,False
+s2ds,train/131,train,dacl10k_v2_train_6523,val,3,26,0.405,0.054,3,113,7,dacl10k_v2_testdev_0798,2001,False,False
+s2ds,train/132,train,dacl10k_v2_train_4103,train,3,31,0.763,0.084,3,3,20,dacl10k_v2_testdev_0226,2000,False,False
+s2ds,train/133,train,dacl10k_v2_testchallenge_0880,testchallenge (tidak dipakai),3,20,0.349,0.096,3,40,14,dacl10k_v2_validation_0286,2000,False,False
+s2ds,train/111,train,dacl10k_v2_train_0617,train,3,23,0.396,0.063,3,10,13,dacl10k_v2_train_0975,2000,False,False
+s2ds,train/136,train,dacl10k_v2_testchallenge_0550,testchallenge (tidak dipakai),3,32,0.436,0.064,3,4,14,dacl10k_v2_train_2536,2000,False,False
+s2ds,train/137,train,dacl10k_v2_train_6181,val,3,19,0.185,0.1,3,77,17,dacl10k_v2_train_6887,2000,False,False
+s2ds,train/123,train,dacl10k_v2_testchallenge_0650,testchallenge (tidak dipakai),3,31,1.36,0.127,0,8,12,dacl10k_v2_train_0365,2000,False,False
+s2ds,train/087,train,dacl10k_v2_train_5951,val,3,21,0.248,0.191,3,29,12,dacl10k_v2_train_3633,2001,False,False
+s2ds,train/088,train,dacl10k_v2_train_4571,train,3,19,1.126,0.051,3,111,15,dacl10k_v2_train_4760,2000,False,False
+s2ds,train/089,train,dacl10k_v2_train_4532,train,3,35,1.062,0.057,3,66,11,dacl10k_v2_validation_0306,2000,False,False
+s2ds,train/077,train,dacl10k_v2_train_1602,train,3,30,0.241,0.085,3,2,6,dacl10k_v2_train_0217,1286,False,True
+s2ds,train/078,train,dacl10k_v2_validation_0185,train,3,15,0.072,0.062,3,9,12,dacl10k_v2_train_1553,2000,False,False
+s2ds,train/134,train,dacl10k_v2_testchallenge_0991,testchallenge (tidak dipakai),3,29,0.238,0.092,3,74,9,dacl10k_v2_train_3635,2000,False,False
+s2ds,val/565,val,dacl10k_v2_validation_0384,train,3,23,0.626,0.093,3,41,13,dacl10k_v2_train_2206,2000,False,False
+s2ds,val/566,val,dacl10k_v2_train_2344,train,3,32,1.509,0.082,3,60,17,dacl10k_v2_train_2271,2000,False,False
+s2ds,val/567,val,dacl10k_v2_testchallenge_0590,testchallenge (tidak dipakai),3,49,0.958,0.076,3,89,12,dacl10k_v2_train_3500,2000,False,False
+s2ds,val/568,val,dacl10k_v2_train_4558,train,3,18,0.366,0.167,3,51,14,dacl10k_v2_train_1036,2001,False,False
+s2ds,val/569,val,dacl10k_v2_train_2158,val,3,19,0.549,0.148,3,2,13,dacl10k_v2_testdev_0954,2000,False,False
+s2ds,train/555,train,dacl10k_v2_testdev_0376,testchallenge (tidak dipakai),3,19,0.193,0.087,3,22,13,dacl10k_v2_train_4987,1038,False,False
+s2ds,val/579,val,dacl10k_v2_train_2701,train,3,32,0.092,0.061,3,117,16,dacl10k_v2_testchallenge_0377,2000,False,False
+s2ds,val/580,val,dacl10k_v2_testchallenge_0663,testchallenge (tidak dipakai),3,24,0.397,0.183,3,101,18,dacl10k_v2_train_4204,2000,False,False
+s2ds,train/116,train,dacl10k_v2_train_4597,train,3,24,0.48,0.16,3,19,15,dacl10k_v2_train_2671,2000,False,False
+s2ds,val/582,val,dacl10k_v2_train_3363,train,3,23,0.381,0.189,3,49,8,dacl10k_v2_testdev_0802,2000,False,False
+s2ds,val/584,val,dacl10k_v2_testchallenge_0377,testchallenge (tidak dipakai),3,18,0.399,0.117,3,68,15,dacl10k_v2_train_4494,2000,False,False
+s2ds,val/570,val,dacl10k_v2_train_2326,train,3,34,0.413,0.062,3,43,10,dacl10k_v2_train_3734,2001,False,False
+s2ds,val/571,val,dacl10k_v2_train_3978,train,3,25,1.121,0.085,3,10,14,dacl10k_v2_train_4570,2000,False,False
+s2ds,train/124,train,dacl10k_v2_train_2615,train,3,20,0.54,0.085,3,1,18,dacl10k_v2_train_1221,2000,False,False
+s2ds,train/125,train,dacl10k_v2_testdev_0725,testchallenge (tidak dipakai),3,31,1.295,0.064,3,108,13,dacl10k_v2_testdev_0981,1304,False,False
+s2ds,train/126,train,dacl10k_v2_train_5182,train,3,27,0.734,0.057,3,100,17,dacl10k_v2_train_1253,2000,False,False
+s2ds,train/129,train,dacl10k_v2_train_0173,train,3,40,0.797,0.16,3,1,14,dacl10k_v2_testchallenge_0234,2000,False,False
+s2ds,val/581,val,dacl10k_v2_validation_0377,train,3,28,0.505,0.109,3,4,10,dacl10k_v2_train_5555,2000,False,False
+s2ds,train/147,train,dacl10k_v2_testdev_0449,testchallenge (tidak dipakai),3,27,0.152,0.087,3,9,16,dacl10k_v2_train_2620,2000,False,False
+s2ds,train/148,train,dacl10k_v2_train_0487,train,3,25,0.347,0.058,3,74,14,dacl10k_v2_testchallenge_0910,2000,False,False
+s2ds,train/150,train,dacl10k_v2_train_4375,train,3,22,0.559,0.052,3,89,12,dacl10k_v2_train_2544,790,False,False
+s2ds,train/151,train,dacl10k_v2_train_1101,train,3,31,0.168,0.08,3,49,11,dacl10k_v2_train_2589,2000,False,False
+s2ds,train/152,train,dacl10k_v2_train_6137,train,3,14,0.076,0.173,0,7,11,dacl10k_v2_train_2715,1190,False,False
+s2ds,train/153,train,dacl10k_v2_validation_0887,train,3,25,0.13,0.117,0,123,15,dacl10k_v2_testdev_0374,2000,False,False
+s2ds,train/168,train,dacl10k_v2_validation_0400,train,3,36,0.88,0.097,3,30,15,dacl10k_v2_train_2424,2001,False,False
+s2ds,train/169,train,dacl10k_v2_train_1830,train,3,27,0.259,0.103,3,44,16,dacl10k_v2_train_2564,2000,False,False
+s2ds,train/079,train,dacl10k_v2_train_6885,train,3,13,0.497,0.071,0,46,19,dacl10k_v2_testchallenge_0794,395,False,False
+s2ds,train/156,train,dacl10k_v2_train_2274,train,3,32,1.054,0.158,0,44,11,dacl10k_v2_testdev_0313,2000,False,False
+s2ds,train/157,train,dacl10k_v2_testchallenge_0546,testchallenge (tidak dipakai),3,27,0.773,0.06,3,42,16,dacl10k_v2_train_3804,1514,False,False
+s2ds,train/158,train,dacl10k_v2_train_1320,train,3,38,0.806,0.094,3,4,13,dacl10k_v2_testchallenge_0221,2001,False,False
+s2ds,train/159,train,dacl10k_v2_train_3190,train,3,33,0.203,0.06,3,19,10,dacl10k_v2_testchallenge_0784,1420,False,False
+s2ds,train/160,train,dacl10k_v2_train_3906,test,3,21,0.269,0.118,3,85,16,dacl10k_v2_train_4281,1376,False,False
+s2ds,train/107,train,dacl10k_v2_testchallenge_0909,testchallenge (tidak dipakai),3,15,0.096,0.097,0,91,12,dacl10k_v2_train_3519,610,False,False
+s2ds,train/108,train,dacl10k_v2_train_2900,train,3,28,1.06,0.121,3,16,13,dacl10k_v2_train_1093,2000,False,False
+s2ds,train/109,train,dacl10k_v2_testdev_0827,testchallenge (tidak dipakai),3,22,0.311,0.053,3,13,16,dacl10k_v2_train_0641,2001,False,False
+s2ds,train/155,train,dacl10k_v2_train_1149,train,3,23,1.063,0.059,3,87,13,dacl10k_v2_train_3459,2000,False,False
+s2ds,train/080,train,dacl10k_v2_train_0283,train,3,16,0.637,0.068,3,113,15,dacl10k_v2_train_3671,1709,False,False
+s2ds,train/094,train,dacl10k_v2_train_0980,test,3,18,0.254,0.078,0,29,17,dacl10k_v2_testdev_0110,2000,False,False
+s2ds,train/095,train,dacl10k_v2_validation_0390,train,3,20,0.569,0.07,0,87,17,dacl10k_v2_train_6315,2000,False,False
+s2ds,train/096,train,dacl10k_v2_testdev_0325,testchallenge (tidak dipakai),3,32,0.824,0.063,0,62,15,dacl10k_v2_testdev_0256,2001,False,False
+s2ds,train/097,train,dacl10k_v2_train_3244,train,3,24,0.293,0.061,3,2,17,dacl10k_v2_testchallenge_0195,2000,False,False
+s2ds,train/082,train,dacl10k_v2_train_2161,train,3,25,1.074,0.14,3,28,10,dacl10k_v2_train_3613,1557,False,False
+s2ds,train/083,train,dacl10k_v2_testchallenge_0927,testchallenge (tidak dipakai),3,22,0.348,0.052,3,2,11,dacl10k_v2_train_0921,1308,False,False
+s2ds,train/084,train,dacl10k_v2_train_1437,train,3,14,0.862,0.055,3,33,16,dacl10k_v2_train_0098,2002,False,False
+s2ds,train/146,train,dacl10k_v2_train_5715,train,3,25,0.241,0.124,3,6,12,dacl10k_v2_train_0117,2000,False,False
+s2ds,train/139,train,dacl10k_v2_train_2376,train,3,26,0.534,0.141,3,44,15,dacl10k_v2_train_2533,2000,False,False
+s2ds,train/140,train,dacl10k_v2_train_0642,train,3,32,1.024,0.191,0,57,10,dacl10k_v2_testdev_0072,1066,False,False
+s2ds,train/142,train,dacl10k_v2_validation_0406,train,3,15,0.498,0.142,0,90,13,dacl10k_v2_train_2371,1135,False,False
+s2ds,train/143,train,dacl10k_v2_train_3810,test,3,16,0.13,0.053,3,20,10,dacl10k_v2_testdev_0854,1973,False,False
+s2ds,train/144,train,dacl10k_v2_train_1737,train,3,18,1.016,0.064,0,54,14,dacl10k_v2_train_2900,2000,False,False
+s2ds,train/145,train,dacl10k_v2_testdev_0477,testchallenge (tidak dipakai),3,8,0.155,0.093,3,17,12,dacl10k_v2_train_0018,427,False,False
+s2ds,train/546,train,dacl10k_v2_train_5936,train,3,28,1.129,0.114,3,13,18,dacl10k_v2_train_0278,2000,False,False
+s2ds,train/161,train,dacl10k_v2_train_0225,train,3,28,0.58,0.122,3,56,13,dacl10k_v2_validation_0878,1835,False,False
+s2ds,train/085,train,dacl10k_v2_train_5315,test,3,40,0.505,0.107,3,8,17,dacl10k_v2_train_0048,2001,False,False
+s2ds,test/662,test,dacl10k_v2_train_1776,train,0,13,3.027,0.0,0,1,10,dacl10k_v2_train_2422,1025,False,False
+s2ds,test/668,test,dacl10k_v2_train_5170,train,0,18,0.463,0.0,0,1,12,dacl10k_v2_testchallenge_0564,1320,False,False
+s2ds,test/669,test,dacl10k_v2_testdev_0561,testchallenge (tidak dipakai),0,6,0.0,0.0,0,1,12,dacl10k_v2_train_0388,2000,False,False
+s2ds,test/681,test,dacl10k_v2_train_0690,train,0,25,1.658,0.0,0,1,14,dacl10k_v2_validation_0068,1042,False,False
+s2ds,test/683,test,dacl10k_v2_validation_0293,train,0,3,0.0,0.0,0,1,14,dacl10k_v2_testchallenge_0644,77,False,False
+s2ds,val/620,val,dacl10k_v2_train_2491,train,0,24,0.408,0.007,0,1,5,dacl10k_v2_validation_0281,1715,False,True
+s2ds,val/624,val,dacl10k_v2_train_1760,train,0,16,1.694,0.0,0,1,6,dacl10k_v2_train_0272,1730,False,True
+s2ds,val/630,val,dacl10k_v2_train_1782,train,0,10,0.688,0.0,0,1,9,dacl10k_v2_train_0040,2000,False,False
+s2ds,val/632,val,dacl10k_v2_testchallenge_0105,testchallenge (tidak dipakai),0,11,0.498,0.0,0,1,13,dacl10k_v2_train_1437,601,False,False
+s2ds,val/634,val,dacl10k_v2_train_2536,train,0,3,0.0,0.0,0,1,13,dacl10k_v2_validation_0139,113,False,False
+s2ds,val/645,val,dacl10k_v2_testdev_0935,testchallenge (tidak dipakai),0,11,5.317,0.0,0,1,16,dacl10k_v2_train_1287,728,False,False
+s2ds,val/647,val,dacl10k_v2_validation_0685,train,0,31,0.691,0.0,0,1,8,dacl10k_v2_testdev_0551,1168,False,False
+s2ds,train/429,train,dacl10k_v2_train_1692,train,0,9,1.105,0.0,0,1,7,dacl10k_v2_train_1570,424,False,False
+s2ds,train/435,train,dacl10k_v2_testdev_0078,testchallenge (tidak dipakai),0,18,0.891,0.0,0,1,14,dacl10k_v2_train_0216,2001,False,False
+s2ds,train/441,train,dacl10k_v2_train_5782,train,0,17,2.123,0.0,0,1,17,dacl10k_v2_train_2129,1304,False,False
+s2ds,train/411,train,dacl10k_v2_testchallenge_0896,testchallenge (tidak dipakai),0,27,0.338,0.0,0,1,15,dacl10k_v2_testchallenge_0062,679,False,False
+s2ds,train/413,train,dacl10k_v2_validation_0362,val,0,13,1.413,0.0,0,1,14,dacl10k_v2_train_3763,589,False,False
+s2ds,train/418,train,dacl10k_v2_train_2870,val,0,9,0.759,0.0,0,1,1,dacl10k_v2_train_3470,263,False,True
+s2ds,train/422,train,dacl10k_v2_train_6270,train,0,14,1.743,0.0,0,1,12,dacl10k_v2_testdev_0304,473,False,False
+s2ds,train/362,train,dacl10k_v2_train_4610,train,0,15,2.593,0.0,0,1,8,dacl10k_v2_testdev_0200,742,False,False
+s2ds,train/365,train,dacl10k_v2_train_5966,val,0,20,0.2,0.0,0,1,18,dacl10k_v2_train_0936,2000,False,False
+s2ds,train/366,train,dacl10k_v2_validation_0362,val,0,6,0.0,0.0,0,1,14,dacl10k_v2_train_0323,541,False,False
+s2ds,train/370,train,dacl10k_v2_train_1933,val,0,6,0.0,0.0,0,1,16,dacl10k_v2_testchallenge_0387,63,False,False
+s2ds,train/371,train,dacl10k_v2_train_6707,train,0,6,0.0,0.0,0,1,14,dacl10k_v2_train_2965,734,False,False
+s2ds,train/372,train,dacl10k_v2_validation_0362,val,0,10,1.431,0.0,0,1,3,dacl10k_v2_testdev_0551,342,False,True
+s2ds,train/374,train,dacl10k_v2_train_2491,train,0,33,1.008,0.0,0,1,16,dacl10k_v2_train_3805,1004,False,False
+s2ds,train/376,train,dacl10k_v2_train_2491,train,0,14,1.383,0.0,0,1,5,dacl10k_v2_testdev_0138,301,False,True
+s2ds,train/379,train,dacl10k_v2_train_6436,test,0,18,3.458,0.0,0,1,18,dacl10k_v2_train_2729,2000,False,False
+s2ds,train/380,train,dacl10k_v2_train_1026,train,0,9,2.821,0.0,0,1,6,dacl10k_v2_train_0348,408,False,True
+s2ds,train/466,train,dacl10k_v2_train_0907,train,0,21,0.479,0.0,0,1,8,dacl10k_v2_train_1317,936,False,False
+s2ds,train/470,train,dacl10k_v2_testdev_0935,testchallenge (tidak dipakai),0,18,0.631,0.0,0,1,16,dacl10k_v2_train_6586,1323,False,False
+s2ds,train/473,train,dacl10k_v2_testchallenge_0414,testchallenge (tidak dipakai),0,8,0.578,0.0,0,1,17,dacl10k_v2_train_4107,501,False,False
+s2ds,train/474,train,dacl10k_v2_train_6487,train,0,17,0.407,0.0,0,1,18,dacl10k_v2_testdev_0043,2001,False,False
+s2ds,train/476,train,dacl10k_v2_train_2491,train,0,25,0.012,0.0,0,1,16,dacl10k_v2_train_4996,1005,False,False
+s2ds,train/480,train,dacl10k_v2_train_6248,train,0,16,3.003,0.0,0,1,15,dacl10k_v2_train_0517,2000,False,False
+s2ds,train/483,train,dacl10k_v2_train_6487,train,0,12,0.656,0.0,0,1,12,dacl10k_v2_train_3596,2000,False,False
+s2ds,train/486,train,dacl10k_v2_validation_0362,val,0,2,0.0,0.0,0,1,15,dacl10k_v2_validation_0133,121,False,False
+s2ds,train/335,train,dacl10k_v2_train_6747,train,0,7,0.0,0.0,0,1,13,dacl10k_v2_testchallenge_0915,2000,False,False
+s2ds,train/337,train,dacl10k_v2_train_3718,train,0,13,0.954,0.0,0,1,16,dacl10k_v2_train_1733,808,False,False
+s2ds,train/343,train,dacl10k_v2_validation_0377,train,0,19,0.351,0.0,0,1,13,dacl10k_v2_train_5218,1198,False,False
+s2ds,train/346,train,dacl10k_v2_testchallenge_0630,testchallenge (tidak dipakai),0,7,0.0,0.0,0,1,15,dacl10k_v2_validation_0243,2001,False,False
+s2ds,train/350,train,dacl10k_v2_train_2491,train,0,13,3.76,0.0,0,1,6,dacl10k_v2_train_6913,239,False,True
+s2ds,train/353,train,dacl10k_v2_train_6747,train,0,11,0.559,0.0,0,1,15,dacl10k_v2_train_2357,2000,False,False
+s2ds,train/300,train,dacl10k_v2_train_2149,train,0,11,0.287,0.0,0,1,11,dacl10k_v2_train_1088,649,False,False
+s2ds,train/303,train,dacl10k_v2_train_3634,val,0,13,1.047,0.0,0,1,13,dacl10k_v2_train_3720,304,False,False
+s2ds,train/305,train,dacl10k_v2_train_3232,train,0,46,0.781,0.001,0,1,10,dacl10k_v2_train_2404,713,False,False
+s2ds,train/316,train,dacl10k_v2_train_5241,train,0,7,0.0,0.0,0,1,19,dacl10k_v2_train_0173,678,False,False
+s2ds,train/329,train,dacl10k_v2_train_2491,train,0,12,2.57,0.0,0,1,10,dacl10k_v2_testdev_0156,948,False,False
+s2ds,train/269,train,dacl10k_v2_validation_0362,val,0,3,0.0,0.0,0,1,14,dacl10k_v2_train_0914,113,False,False
+s2ds,train/274,train,dacl10k_v2_train_6248,train,0,7,0.0,0.0,0,1,15,dacl10k_v2_train_6043,613,False,False
+s2ds,train/279,train,dacl10k_v2_testdev_0657,testchallenge (tidak dipakai),0,26,2.5,0.0,0,1,17,dacl10k_v2_train_4489,2000,False,False
+s2ds,train/280,train,dacl10k_v2_train_0682,train,0,23,1.008,0.0,0,1,16,dacl10k_v2_validation_0529,1287,False,False
+s2ds,train/288,train,dacl10k_v2_train_6747,train,0,12,1.517,0.0,0,1,13,dacl10k_v2_train_2611,2000,False,False
+s2ds,train/291,train,dacl10k_v2_train_6487,train,0,17,4.269,0.0,0,1,10,dacl10k_v2_testdev_0766,2000,False,False
+s2ds,train/296,train,dacl10k_v2_testdev_0078,testchallenge (tidak dipakai),0,10,1.471,0.0,0,1,13,dacl10k_v2_train_2276,2001,False,False
+s2ds,train/234,train,dacl10k_v2_train_4699,val,0,7,0.0,0.0,0,1,5,dacl10k_v2_testdev_0986,216,False,True
+s2ds,train/238,train,dacl10k_v2_train_5363,train,0,27,0.557,0.0,0,1,14,dacl10k_v2_train_3774,2001,False,False
+s2ds,train/239,train,dacl10k_v2_train_2491,train,0,30,0.607,0.0,0,1,8,dacl10k_v2_train_2696,889,False,False
+s2ds,train/245,train,dacl10k_v2_train_2380,train,0,12,3.032,0.0,0,1,14,dacl10k_v2_testdev_0761,1038,False,False
+s2ds,train/249,train,dacl10k_v2_validation_0282,val,0,11,1.213,0.0,0,1,14,dacl10k_v2_validation_0722,581,False,False
+s2ds,train/260,train,dacl10k_v2_train_4708,train,0,10,2.217,0.0,0,1,15,dacl10k_v2_train_0407,2001,False,False
+s2ds,train/261,train,dacl10k_v2_train_1138,train,0,11,2.274,0.0,0,1,13,dacl10k_v2_train_0686,449,False,False
+s2ds,train/262,train,dacl10k_v2_train_2491,train,0,24,0.472,0.0,0,1,12,dacl10k_v2_train_1109,1125,False,False
+s2ds,train/263,train,dacl10k_v2_train_2491,train,0,11,1.417,0.0,0,1,17,dacl10k_v2_train_1078,360,False,False
+s2ds,train/493,train,dacl10k_v2_train_1138,train,0,11,2.274,0.0,0,1,13,dacl10k_v2_train_0686,449,False,False
+s2ds,train/495,train,dacl10k_v2_train_2191,train,0,23,0.906,0.002,0,1,16,dacl10k_v2_train_0208,552,False,False
+s2ds,train/500,train,dacl10k_v2_validation_0185,train,0,11,0.878,0.0,0,1,12,dacl10k_v2_train_6756,2001,False,False
+s2ds,train/510,train,dacl10k_v2_train_5762,train,0,17,0.682,0.007,0,1,13,dacl10k_v2_train_5074,2000,False,False
+s2ds,train/516,train,dacl10k_v2_validation_0026,train,0,8,3.205,0.0,0,1,16,dacl10k_v2_train_1756,1000,False,False
+s2ds,train/203,train,dacl10k_v2_testchallenge_0455,testchallenge (tidak dipakai),0,4,0.0,0.0,0,1,16,dacl10k_v2_train_3962,165,False,False
+s2ds,train/204,train,dacl10k_v2_validation_0377,train,0,13,3.794,0.0,0,1,14,dacl10k_v2_train_2622,813,False,False
+s2ds,train/207,train,dacl10k_v2_train_4058,train,0,14,0.156,0.0,0,1,14,dacl10k_v2_train_2327,2000,False,False
+s2ds,train/210,train,dacl10k_v2_train_0662,train,0,7,0.0,0.0,0,1,15,dacl10k_v2_train_2085,505,False,False
+s2ds,train/216,train,dacl10k_v2_train_2147,test,0,4,0.0,0.0,0,1,16,dacl10k_v2_train_6605,401,False,False
+s2ds,train/218,train,dacl10k_v2_train_2312,train,0,15,0.657,0.0,0,1,14,dacl10k_v2_train_2052,2001,False,False
+s2ds,train/220,train,dacl10k_v2_train_1692,train,0,6,0.0,0.0,0,1,4,dacl10k_v2_train_0343,350,False,True
+s2ds,train/222,train,dacl10k_v2_train_1634,train,0,10,1.557,0.0,0,1,13,dacl10k_v2_validation_0222,727,False,False
+s2ds,train/227,train,dacl10k_v2_train_3634,val,0,5,0.0,0.0,0,1,11,dacl10k_v2_train_0690,224,False,False
+s2ds,train/230,train,dacl10k_v2_train_2491,train,0,19,7.525,0.0,0,1,11,dacl10k_v2_train_1447,420,False,False
+s2ds,train/233,train,dacl10k_v2_train_4550,train,0,15,6.186,0.0,0,1,10,dacl10k_v2_testdev_0203,861,False,False
+s2ds,train/173,train,dacl10k_v2_train_4569,test,0,11,2.408,0.0,0,1,17,dacl10k_v2_train_3384,786,False,False
+s2ds,train/177,train,dacl10k_v2_train_2899,train,0,14,0.706,0.0,0,1,10,dacl10k_v2_train_3092,444,False,False
+s2ds,train/178,train,dacl10k_v2_train_3990,train,0,8,0.878,0.0,0,1,16,dacl10k_v2_train_2388,2000,False,False
+s2ds,train/181,train,dacl10k_v2_train_5966,val,0,12,0.315,0.0,0,1,2,dacl10k_v2_validation_0113,2000,False,True
+s2ds,train/184,train,dacl10k_v2_validation_0578,train,0,6,0.0,0.0,0,1,2,dacl10k_v2_validation_0374,206,False,True
+s2ds,train/192,train,dacl10k_v2_train_3634,val,0,7,0.0,0.0,0,1,14,dacl10k_v2_train_2158,355,False,False
+s2ds,train/193,train,dacl10k_v2_train_5472,train,0,25,3.039,0.0,0,1,16,dacl10k_v2_train_1204,2000,False,False
+s2ds,train/194,train,dacl10k_v2_train_1056,train,0,15,0.522,0.0,0,1,9,dacl10k_v2_train_1676,789,False,False
+s2ds,train/197,train,dacl10k_v2_validation_0362,val,0,8,3.41,0.0,0,1,11,dacl10k_v2_train_2382,580,False,False
+s2ds,train/199,train,dacl10k_v2_validation_0081,train,0,10,0.705,0.0,0,1,15,dacl10k_v2_train_1944,400,False,False
+s2ds,train/201,train,dacl10k_v2_train_2491,train,0,30,2.458,0.0,0,1,8,dacl10k_v2_train_2608,552,False,False
+s2ds,train/535,train,dacl10k_v2_validation_0400,train,0,11,8.464,0.0,0,1,18,dacl10k_v2_train_1630,631,False,False
+s2ds,train/541,train,dacl10k_v2_train_4076,train,0,10,0.491,0.002,0,1,7,dacl10k_v2_testdev_0311,1548,False,False
+s2ds,train/542,train,dacl10k_v2_train_3718,train,0,2,0.0,0.0,0,1,11,dacl10k_v2_train_3048,184,False,False
+s2ds,train/543,train,dacl10k_v2_train_6225,train,0,16,0.359,0.0,0,1,12,dacl10k_v2_testchallenge_0274,2000,False,False
+s2ds,train/138,train,dacl10k_v2_train_6778,train,0,0,0.0,0.0,0,1,14,dacl10k_v2_train_4087,103,False,False
+s2ds,train/149,train,dacl10k_v2_train_2135,train,0,2,0.0,0.0,0,1,15,dacl10k_v2_train_1866,199,False,False
+s2ds,train/154,train,dacl10k_v2_validation_0182,test,0,5,0.0,0.0,0,1,14,dacl10k_v2_train_0681,295,False,False
+s2ds,train/162,train,dacl10k_v2_train_2870,val,0,6,0.0,0.0,0,1,16,dacl10k_v2_train_4009,197,False,False
+s2ds,train/163,train,dacl10k_v2_testchallenge_0482,testchallenge (tidak dipakai),0,11,0.0,0.0,0,1,6,dacl10k_v2_train_6500,2000,False,True
+s2ds,train/165,train,dacl10k_v2_testchallenge_0642,testchallenge (tidak dipakai),0,7,0.0,0.0,0,1,17,dacl10k_v2_train_6158,644,False,False
+s2ds,train/167,train,dacl10k_v2_train_3634,val,0,9,0.344,0.0,0,1,10,dacl10k_v2_train_6855,487,False,False
+s2ds,train/106,train,dacl10k_v2_train_5433,train,0,19,0.262,0.0,0,1,13,dacl10k_v2_testchallenge_0498,2001,False,False
+s2ds,train/110,train,dacl10k_v2_train_6487,train,0,8,1.985,0.0,0,1,13,dacl10k_v2_testchallenge_0032,2001,False,False
+s2ds,train/114,train,dacl10k_v2_validation_0362,val,0,3,0.0,0.0,0,1,16,dacl10k_v2_train_0273,395,False,False
+s2ds,train/115,train,dacl10k_v2_train_4195,train,0,20,0.912,0.0,0,1,16,dacl10k_v2_train_2828,2000,False,False
+s2ds,train/118,train,dacl10k_v2_validation_0400,train,0,20,20.291,0.0,0,1,15,dacl10k_v2_testdev_0100,776,False,False
+s2ds,train/121,train,dacl10k_v2_validation_0182,test,0,10,1.779,0.0,0,1,10,dacl10k_v2_train_0555,675,False,False
+s2ds,train/122,train,dacl10k_v2_testdev_0363,testchallenge (tidak dipakai),0,4,0.0,0.0,0,1,14,dacl10k_v2_train_6312,220,False,False
+s2ds,train/127,train,dacl10k_v2_train_6487,train,0,15,0.322,0.0,0,1,14,dacl10k_v2_train_0134,2000,False,False
+s2ds,train/128,train,dacl10k_v2_train_2889,val,0,6,0.0,0.0,0,1,14,dacl10k_v2_testchallenge_0789,379,False,False
+s2ds,train/135,train,dacl10k_v2_train_0973,train,0,9,0.27,0.0,0,1,12,dacl10k_v2_train_0392,285,False,False
+s2ds,train/074,train,dacl10k_v2_testdev_0621,testchallenge (tidak dipakai),0,12,2.184,0.0,0,1,6,dacl10k_v2_train_2259,819,False,True
+s2ds,train/075,train,dacl10k_v2_validation_0362,val,0,6,0.0,0.0,0,1,15,dacl10k_v2_train_2063,579,False,False
+s2ds,train/076,train,dacl10k_v2_validation_0362,val,0,9,2.127,0.0,0,1,13,dacl10k_v2_train_1322,636,False,False
+s2ds,train/086,train,dacl10k_v2_train_5941,test,0,6,0.0,0.0,0,1,12,dacl10k_v2_testchallenge_0392,2000,False,False
+s2ds,train/098,train,dacl10k_v2_train_2361,train,0,21,1.439,0.0,0,1,16,dacl10k_v2_testchallenge_0243,2000,False,False
+s2ds,train/554,train,dacl10k_v2_train_6487,train,0,9,1.004,0.0,0,1,8,dacl10k_v2_train_3474,877,False,False
+s2ds,train/558,train,dacl10k_v2_train_0173,train,0,7,0.0,0.0,0,1,12,dacl10k_v2_train_5202,598,False,False
+s2ds,val/564,val,dacl10k_v2_train_1056,train,0,11,4.655,0.0,0,1,7,dacl10k_v2_validation_0176,477,False,False
+s2ds,val/572,val,dacl10k_v2_train_0829,train,0,5,0.0,0.0,0,1,15,dacl10k_v2_testdev_0631,285,False,False
+s2ds,val/573,val,dacl10k_v2_train_4537,train,0,14,1.525,0.0,0,1,14,dacl10k_v2_testdev_0403,2000,False,False
+s2ds,val/575,val,dacl10k_v2_testchallenge_0541,testchallenge (tidak dipakai),0,5,0.0,0.0,0,1,14,dacl10k_v2_testdev_0495,257,False,False
+s2ds,val/576,val,dacl10k_v2_testdev_0275,testchallenge (tidak dipakai),0,6,0.0,0.0,0,1,10,dacl10k_v2_testdev_0854,415,False,False
+s2ds,val/577,val,dacl10k_v2_train_6735,train,0,8,0.735,0.0,0,1,11,dacl10k_v2_testchallenge_0400,2000,False,False
+s2ds,val/583,val,dacl10k_v2_train_2361,train,0,22,1.863,0.0,0,1,9,dacl10k_v2_train_2121,2000,False,False
+s2ds,val/585,val,dacl10k_v2_train_5566,train,0,6,0.0,0.0,0,1,14,dacl10k_v2_train_5219,285,False,False
+s2ds,train/044,train,dacl10k_v2_testchallenge_0885,testchallenge (tidak dipakai),0,6,0.0,0.0,0,1,16,dacl10k_v2_train_1986,416,False,False
+s2ds,train/045,train,dacl10k_v2_train_2092,train,0,5,0.0,0.0,0,1,11,dacl10k_v2_testdev_0866,345,False,False
+s2ds,train/047,train,dacl10k_v2_train_6137,train,0,6,0.0,0.0,0,1,16,dacl10k_v2_train_6262,2001,False,False
+s2ds,train/049,train,dacl10k_v2_train_1634,train,0,14,0.888,0.0,0,1,17,dacl10k_v2_train_0136,801,False,False
+s2ds,train/051,train,dacl10k_v2_validation_0399,train,0,17,1.226,0.0,0,1,15,dacl10k_v2_train_4660,2000,False,False
+s2ds,train/056,train,dacl10k_v2_validation_0362,val,0,9,0.55,0.0,0,1,9,dacl10k_v2_validation_0523,483,False,False
+s2ds,train/061,train,dacl10k_v2_testdev_0275,testchallenge (tidak dipakai),0,15,2.848,0.0,0,1,15,dacl10k_v2_train_3589,551,False,False
+s2ds,train/069,train,dacl10k_v2_validation_0362,val,0,9,3.63,0.0,0,1,16,dacl10k_v2_train_6260,755,False,False
+s2ds,train/071,train,dacl10k_v2_testchallenge_0442,testchallenge (tidak dipakai),0,5,0.0,0.0,0,1,11,dacl10k_v2_train_6281,426,False,False
+s2ds,train/011,train,dacl10k_v2_testdev_0604,testchallenge (tidak dipakai),0,10,1.855,0.0,0,1,3,dacl10k_v2_testdev_0138,486,False,True
+s2ds,train/015,train,dacl10k_v2_train_6487,train,0,8,0.531,0.0,0,1,9,dacl10k_v2_testdev_0079,2000,False,False
+s2ds,train/018,train,dacl10k_v2_testchallenge_0896,testchallenge (tidak dipakai),0,18,0.107,0.011,0,1,13,dacl10k_v2_validation_0550,249,False,False
+s2ds,train/020,train,dacl10k_v2_testdev_0078,testchallenge (tidak dipakai),0,13,0.465,0.0,0,1,7,dacl10k_v2_train_0301,2000,False,False
+s2ds,train/026,train,dacl10k_v2_train_0173,train,0,21,0.427,0.0,0,1,10,dacl10k_v2_train_5544,1134,False,False
+s2ds,train/030,train,dacl10k_v2_train_1719,train,0,11,2.001,0.0,0,1,17,dacl10k_v2_testdev_0832,1129,False,False
+s2ds,train/031,train,dacl10k_v2_train_2161,train,0,12,0.937,0.0,0,1,15,dacl10k_v2_train_2829,2000,False,False
+s2ds,train/035,train,dacl10k_v2_testchallenge_0960,testchallenge (tidak dipakai),0,23,1.041,0.0,0,1,14,dacl10k_v2_testchallenge_0774,2000,False,False
+s2ds,train/036,train,dacl10k_v2_validation_0593,train,0,10,17.42,0.0,0,1,16,dacl10k_v2_train_3222,2001,False,False
+s2ds,test/722,test,dacl10k_v2_train_2491,train,0,29,0.025,0.0,0,1,6,dacl10k_v2_train_5283,770,False,True
+s2ds,test/723,test,dacl10k_v2_testdev_0275,testchallenge (tidak dipakai),0,15,1.707,0.0,0,1,16,dacl10k_v2_testchallenge_0878,975,False,False
+s2ds,test/724,test,dacl10k_v2_train_6137,train,0,18,1.36,0.0,0,1,15,dacl10k_v2_testchallenge_0909,2001,False,False
+s2ds,test/728,test,dacl10k_v2_testchallenge_0794,testchallenge (tidak dipakai),0,7,0.0,0.0,0,1,15,dacl10k_v2_train_6038,2000,False,False
+s2ds,test/733,test,dacl10k_v2_train_2572,train,0,8,0.973,0.0,0,1,6,dacl10k_v2_train_2235,377,False,True
+s2ds,test/734,test,dacl10k_v2_validation_0605,train,0,7,0.0,0.0,0,1,12,dacl10k_v2_validation_0402,341,False,False
+s2ds,test/738,test,dacl10k_v2_validation_0081,train,0,10,3.046,0.0,0,1,14,dacl10k_v2_testchallenge_0856,584,False,False
+s2ds,test/741,test,dacl10k_v2_train_3718,train,0,9,2.671,0.0,0,1,13,dacl10k_v2_train_6014,587,False,False
+s2ds,test/694,test,dacl10k_v2_train_4621,train,0,2,0.0,0.0,0,1,13,dacl10k_v2_validation_0195,215,False,False
+s2ds,test/696,test,dacl10k_v2_train_6487,train,0,6,0.0,0.0,0,1,12,dacl10k_v2_train_3795,2000,False,False
+s2ds,test/710,test,dacl10k_v2_validation_0377,train,0,22,0.942,0.0,0,1,13,dacl10k_v2_train_4987,1113,False,False
+s2ds,test/716,test,dacl10k_v2_validation_0362,val,0,4,0.0,0.0,0,1,14,dacl10k_v2_testdev_0193,450,False,False
+s2ds,val/586,val,dacl10k_v2_train_2078,train,0,2,0.0,0.0,0,1,4,dacl10k_v2_testchallenge_0537,168,False,True
+s2ds,val/592,val,dacl10k_v2_train_2491,train,0,7,0.0,0.0,0,1,16,dacl10k_v2_train_3510,399,False,False
+s2ds,val/593,val,dacl10k_v2_validation_0362,val,0,7,0.0,0.0,0,1,13,dacl10k_v2_testdev_0787,839,False,False
+s2ds,val/596,val,dacl10k_v2_train_4699,val,0,7,0.0,0.0,0,1,8,dacl10k_v2_train_3158,239,False,False
+s2ds,val/598,val,dacl10k_v2_train_1782,train,0,17,1.353,0.0,0,1,15,dacl10k_v2_train_6121,2000,False,False
+s2ds,val/600,val,dacl10k_v2_train_2870,val,0,21,1.87,0.0,0,1,12,dacl10k_v2_testdev_0416,771,False,False
+s2ds,val/601,val,dacl10k_v2_validation_0657,train,0,6,0.0,0.0,0,1,14,dacl10k_v2_train_2341,378,False,False
+s2ds,val/605,val,dacl10k_v2_train_5966,val,0,12,0.759,0.0,0,1,16,dacl10k_v2_train_4552,2000,False,False
