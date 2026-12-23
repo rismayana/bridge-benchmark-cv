@@ -675,3 +675,21 @@ dengan seed buatan. Lalu dijalankan penuh di GPU Colab (L4 dan T4).
 Perbaikan 22 Desember 2026: `evaluate_internal._history` menjumlahkan waktu training
 YOLO11 per segmen, karena kolom `time` Ultralytics mulai dari nol setiap resume.
 `outputs/yolov11_s456/final_summary.json` sudah dikoreksi (151 menit).
+
+## 14. Uji gangguan gabungan, kurva ambang, dan kerusakan kritis (23 Desember 2026)
+
+- `eval/robustness_compound.py` (GPU, Colab): motion+jpeg, dark+noise, motion+dark+jpeg
+  pada tingkat 1-3. Hasil di `outputs/robustness_compound/`.
+- `eval/threshold_curve.py` (GPU, Colab): IoU pada ambang 0.05-0.90 untuk DACL10k,
+  S2DS, dan korosi. Hasil di `outputs/threshold_curve/`.
+- `eval/critical_damage.py` (CPU, lokal): proporsi pasangan (gambar, kelas kritis) yang
+  sama sekali tidak tersentuh prediksi; kelas crack, alligator crack, exposed rebars,
+  spalling. Membaca hanya bersih, gangguan tunggal tingkat 3, dan gabungan 1-3.
+- Notebook: `notebooks/uji_gabungan_dan_ambang.ipynb`. File hasil kini ditulis atomik,
+  dan file rusak dikerjakan ulang, jadi aman bila runtime putus.
+- Temuan utama: gabungan lebih parah dari komponen terburuk (34 dari 36 kasus); di
+  motion+JPEG tingkat 2 mIoU SegFormer = UNet-EffNet, tetapi UNet-EffNet melewatkan
+  lebih sedikit kerusakan kritis (0.626 vs 0.679, klaim kuat); kurva ambang datar di
+  DACL10k dan korosi, di S2DS terus naik sampai 0.90.
+- Manuskrip: Tabel 7 (kerusakan kritis), Tabel 11 (skenario), Tabel 12 (protokol uji
+  pra-penerapan); Gambar 5 (gabungan) dan 7 (ambang). `paper/manuscript_AiC_rev2.docx`.

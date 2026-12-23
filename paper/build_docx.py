@@ -22,9 +22,11 @@ from docx.shared import Cm, Pt, RGBColor
 ROOT = Path(__file__).resolve().parents[1]
 PAPER = ROOT / "paper"
 MD = PAPER / "manuscript.md"
+REFS = PAPER / "references.json"   # kunci -> teks referensi terverifikasi (Crossref/arXiv/DataCite)
 OUT = PAPER / "manuscript_AiC.docx"
 FONT = "Times New Roman"
-FIG_WIDTH = {"fig1": 16.5, "fig2": 16.5, "fig3": 15.0, "fig4": 16.5, "fig5": 13.0, "fig6": 9.0}
+FIG_WIDTH = {"fig1": 16.5, "fig2": 16.5, "fig3": 15.0, "fig4": 16.5, "fig5": 16.5, "fig6": 13.0,
+             "fig7": 16.5, "fig8": 9.0}
 
 
 # ───────────── gaya dasar ─────────────
@@ -162,8 +164,48 @@ def per_class_rows():
 
 
 # ───────────── pengurai markdown sederhana ─────────────
+CITE = re.compile(r"\[(@[^\]]+)\]")
+
+
+def number_citations(text):
+    """Ganti [@a; @b] dengan [1, 2] menurut urutan rujukan pertama (gaya bernomor AiC),
+    lalu kembalikan teks dan daftar referensi berurutan."""
+    import json
+    refs = json.loads(REFS.read_text(encoding="utf-8"))
+    order = []
+
+    def rep(m):
+        keys = [k.strip().lstrip("@") for k in m.group(1).split(";")]
+        nums = []
+        for k in keys:
+            if k not in refs:
+                raise KeyError(f"referensi tidak ada di references.json: {k}")
+            if k not in order:
+                order.append(k)
+            nums.append(order.index(k) + 1)
+        nums = sorted(set(nums))
+        parts, run = [], [nums[0]]
+        for x in nums[1:]:
+            if x == run[-1] + 1:
+                run.append(x)
+            else:
+                parts.append(run); run = [x]
+        parts.append(run)
+        return "[" + ", ".join(f"{r[0]}–{r[-1]}" if len(r) > 2 else ", ".join(map(str, r))
+                               for r in parts) + "]"
+
+    text = CITE.sub(rep, text)
+    unused = [k for k in refs if k not in order]
+    if unused:
+        print("peringatan: referensi tidak dikutip:", unused)
+    return text, [refs[k] for k in order]
+
+
 def build():
-    lines = MD.read_text(encoding="utf-8").splitlines()
+    text, reflist = number_citations(MD.read_text(encoding="utf-8"))
+    text = text.replace("<!-- generated from references.json by build_docx.py -->",
+                        "\n".join(f"{i}. {r}" for i, r in enumerate(reflist, 1)))
+    lines = text.splitlines()
     doc = Document()
     setup(doc)
 

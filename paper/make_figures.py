@@ -3,7 +3,9 @@ tabel kecil di outputs/ dan gambar prediksi yang sudah ada.
 
     python paper/make_figures.py
 
-Hasil: paper/figures/fig1_workflow.png ... fig5_external.png
+Hasil: paper/figures/fig1_workflow.png ... fig8_accuracy_speed.png
+
+Sebagian saja:  python paper/make_figures.py compound thresholds
 """
 import sys
 from pathlib import Path
@@ -176,7 +178,7 @@ def fig_speed():
     ax.set_xlabel("FPS on NVIDIA L4 (batch 1, 512 px, log scale)")
     ax.set_ylabel("Test mIoU (mean ± SD, 3 seeds)")
     ax.set_ylim(0.33, 0.46); ax.grid(alpha=0.3, lw=0.5)
-    save(fig, "fig6_accuracy_speed.png")
+    save(fig, "fig8_accuracy_speed.png")
 
 
 # ───────────── Fig. 5: kurva ketahanan ─────────────
@@ -232,14 +234,99 @@ def fig_external():
         ax.legend(frameon=False, loc="lower left")
     axes[0].set_ylim(0.28, 0.52); axes[1].set_ylim(0.32, 0.66)
     fig.tight_layout()
-    save(fig, "fig5_external.png")
+    save(fig, "fig6_external.png")
+
+
+# ───────────── Fig. 5: gangguan gabungan + kerusakan kritis terlewat ─────────────
+COMPOUND_NAMES = {"motion+jpeg": "Motion blur + JPEG", "dark+noise": "Low light + noise",
+                  "motion+dark+jpeg": "Motion blur + low light + JPEG"}
+
+
+def fig_compound():
+    t = pd.read_csv(RES / "robustness_compound" / "tables" / "compound_summary.csv")
+    cr = pd.read_csv(RES / "critical_damage" / "critical_summary.csv")
+    fig, axes = plt.subplots(2, 3, figsize=(190 * MM, 112 * MM), sharey="row")
+    for j, (c, title) in enumerate(COMPOUND_NAMES.items()):
+        for n in COLORS:
+            cl = t[(t.gabungan == "clean") & (t.model == n)].iloc[0]
+            d = t[(t.gabungan == c) & (t.model == n)].sort_values("level")
+            x = [0, 1, 2, 3]
+            ax = axes[0, j]
+            ax.plot(x, [cl.miou] + list(d.miou), "-o", ms=3, lw=1.2, color=COLORS[n], label=n)
+            ax.fill_between(x, [cl.ci_lo] + list(d.ci_lo), [cl.ci_hi] + list(d.ci_hi),
+                            color=COLORS[n], alpha=0.15, lw=0)
+            ax.plot(x, [cl.miou] + list(d.miou_komponen_terburuk), ":", lw=1.0,
+                    color=COLORS[n])
+            k0 = cr[(cr.kondisi == "bersih") & (cr.model == n)].iloc[0]
+            k = cr[(cr.kondisi == c) & (cr.model == n)].sort_values("level")
+            ax = axes[1, j]
+            ax.plot(x, [k0.miss_gambar] + list(k.miss_gambar), "-o", ms=3, lw=1.2,
+                    color=COLORS[n])
+            ax.fill_between(x, [k0.ci_lo] + list(k.ci_lo), [k0.ci_hi] + list(k.ci_hi),
+                            color=COLORS[n], alpha=0.15, lw=0)
+        axes[0, j].set_title(title + (" †" if c == "dark+noise" else ""))
+        for ax in axes[:, j]:
+            ax.set_xticks(range(4)); ax.set_xticklabels(["clean", "1", "2", "3"])
+            ax.grid(alpha=0.3, lw=0.5)
+        axes[1, j].set_xlabel("severity level of each component")
+    axes[0, 0].set_ylabel("mIoU"); axes[0, 0].set_ylim(0, 0.48)
+    axes[1, 0].set_ylabel("Critical damage missed\n(share of image–class pairs)")
+    axes[1, 0].set_ylim(0, 1.02)
+    axes[0, 0].plot([], [], ":", color="#555555", lw=1.0, label="worst single component")
+    axes[0, 0].legend(loc="lower left", frameon=False, ncol=1, fontsize=6.6)
+    fig.text(0.01, -0.01, "Solid: compound corruption; dotted: worst of its components applied "
+             "alone at the same level. Bands: 95% bootstrap intervals; lines: mean of three "
+             "seeds. † YOLO11 was trained without noise augmentation.",
+             fontsize=6.4, style="italic")
+    fig.tight_layout()
+    save(fig, "fig5_compound.png")
+
+
+# ───────────── Fig. 7: kurva ambang ─────────────
+def fig_thresholds():
+    from eval.threshold_curve import iou_curve
+    panels = [("dacl10k", None, "DACL10k test, 19 classes"),
+              ("s2ds", None, "S2DS, 4 shared classes"),
+              ("corrosion", ["rust"], "Corrosion dataset, rust")]
+    fig, axes = plt.subplots(1, 3, figsize=(190 * MM, 60 * MM))
+    folder = RES / "threshold_curve"
+    for ax, (ds, cls, title) in zip(axes, panels):
+        for m in MODELS:
+            ys = []
+            for s in ["", "_s123", "_s456"]:
+                z = np.load(folder / f"sums_{m}{s}.npz")
+                th = z["thresholds"]
+                classes = [str(c) for c in z[f"{ds}__classes"]]
+                y, _ = iou_curve(z, ds, cls or classes)
+                ys.append(y)
+            ys = np.array(ys)
+            n = NAMES[m]
+            ax.plot(th, ys.mean(0), lw=1.2, color=COLORS[n], label=n)
+            ax.fill_between(th, ys.min(0), ys.max(0), color=COLORS[n], alpha=0.15, lw=0)
+        for v, ls in ((0.5, "--"), (0.25, ":")):
+            ax.axvline(v, color="#888888", ls=ls, lw=0.8)
+        ax.set_title(title); ax.set_xlabel("threshold"); ax.grid(alpha=0.3, lw=0.5)
+        ax.set_xlim(0.05, 0.90)
+    axes[0].set_ylabel("IoU")
+    axes[0].legend(loc="lower left", frameon=False)
+    fig.text(0.01, -0.03, "Lines: mean of three seeds; bands: range over seeds. Dashed: default "
+             "threshold 0.5 (PyTorch models); dotted: default confidence 0.25 (YOLO11).",
+             fontsize=6.4, style="italic")
+    fig.tight_layout()
+    save(fig, "fig7_thresholds.png")
 
 
 if __name__ == "__main__":
-    fig_workflow()
-    inputs, labels, preds = load_panels()
-    fig_corruptions(inputs)
-    fig_qualitative(inputs, labels, preds)
-    fig_speed()
-    fig_robustness()
-    fig_external()
+    only = set(sys.argv[1:])
+    run = lambda name: not only or name in only  # noqa: E731
+    if run("workflow"):
+        fig_workflow()
+    if run("corruptions") or run("qualitative"):
+        inputs, labels, preds = load_panels()
+        fig_corruptions(inputs)
+        fig_qualitative(inputs, labels, preds)
+    for name, f in [("speed", fig_speed), ("robustness", fig_robustness),
+                    ("compound", fig_compound), ("external", fig_external),
+                    ("thresholds", fig_thresholds)]:
+        if run(name):
+            f()

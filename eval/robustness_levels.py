@@ -46,6 +46,27 @@ import cv2
 import numpy as np
 import torch
 
+
+def save_npz_atomic(path, **arrays):
+    """Tulis ke file sementara lalu ganti nama, supaya runtime yang putus saat
+    menulis tidak meninggalkan file .npz setengah jadi."""
+    path = Path(path)
+    tmp = path.with_name(path.name + ".tmp")
+    with open(tmp, "wb") as fh:
+        np.savez_compressed(fh, **arrays)
+    tmp.replace(path)
+
+
+def load_npz_safe(path):
+    """Baca .npz; file yang rusak (misalnya sisa versi lama) dianggap belum ada."""
+    try:
+        with np.load(path, allow_pickle=False) as z:
+            return {k: z[k] for k in z.files}
+    except Exception as e:  # noqa: BLE001
+        print(f"[PERINGATAN] {Path(path).name} rusak ({e}); dikerjakan ulang")
+        return None
+
+
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 MODELS = ["segformer", "deeplabv3", "unet_effnet", "yolov11"]
@@ -77,13 +98,15 @@ def _rng(img, name):
     return np.random.default_rng([key, zlib.crc32(name.encode())])
 
 
-def corrupt(img, corruption, level):
+def corrupt(img, corruption, level, key_img=None):
+    """key_img: gambar asal untuk kunci acak (dipakai gangguan gabungan supaya
+    pola acaknya sama dengan gangguan tunggal); default = img."""
     if corruption == "clean" or level == 0:
         return img
     p = LEVELS[corruption][level - 1]
     # Pola acak (arah gerak, arah kabut, pola noise) sama untuk semua tingkat:
     # yang berubah hanya kekuatannya, sehingga tingkat naik = lebih berat.
-    rng = _rng(img, corruption)
+    rng = _rng(img if key_img is None else key_img, corruption)
     x = img.astype(np.float32)
     if corruption == "gaussian_blur":
         out = cv2.GaussianBlur(img, (0, 0), p)
@@ -116,15 +139,19 @@ def corrupt(img, corruption, level):
 
 class CorruptTransform:
     """Pengganti transform albumentations di Dacl10kDataset: resize (sudah
-    dilakukan dataset), gangguan, normalisasi, tensor."""
+    dilakukan dataset), gangguan, normalisasi, tensor.
+    steps: daftar (gangguan, tingkat) yang diterapkan berurutan (gangguan gabungan)."""
 
-    def __init__(self, corruption, level, size=512):
-        self.corruption, self.level, self.size = corruption, level, size
+    def __init__(self, corruption=None, level=0, size=512, steps=None):
+        self.steps = steps if steps is not None else [(corruption, level)]
+        self.size = size
 
     def __call__(self, image, mask):
         if image.shape[:2] != (self.size, self.size):
             image = cv2.resize(image, (self.size, self.size), interpolation=cv2.INTER_LINEAR)
-        image = corrupt(image, self.corruption, self.level)
+        key = image
+        for c, s in self.steps:
+            image = corrupt(image, c, s, key_img=key)
         x = (image.astype(np.float32) / 255.0 - IMAGENET_MEAN) / IMAGENET_STD
         return {"image": torch.from_numpy(x.transpose(2, 0, 1).copy()), "mask": mask}
 
@@ -179,6 +206,14 @@ def main():
                        "contoh_gangguan.png")
         return
 
+    conds = [(cond, [(c, s)]) for cond, c, s in conditions()
+             if c == "clean" or c in args.corruptions]
+    run_conditions(args, out, conds, {"levels": LEVELS})
+
+
+def run_conditions(args, out, conds, meta_extra):
+    """conds: [(nama_kondisi, [(gangguan, tingkat), ...])]. Menyimpan TP/FP/FN per
+    gambar per kelas ke out/partial/<nama>.npz; kondisi yang lengkap dilewati."""
     from torch.utils.data import DataLoader, Subset
     from tqdm import tqdm
     from datasets.build_yolo_dataset import ensure_cache
@@ -202,16 +237,13 @@ def main():
 
     # Kondisi yang sudah lengkap untuk semua run ini dilewati
     todo = []
-    for cond, c, s in conditions():
-        if c != "clean" and c not in args.corruptions:
-            continue
+    for cond, steps in conds:
         f = part / f"{cond}.npz"
-        if f.exists():
-            done = set(np.load(f, allow_pickle=False)["runs"].tolist())
-            if set(runs) <= done:
-                continue
-        todo.append((cond, c, s))
-    print(f"Run: {runs}\nKondisi yang dikerjakan: {len(todo)} dari {len(conditions())}")
+        z = load_npz_safe(f) if f.exists() else None
+        if z is not None and set(runs) <= set(z["runs"].tolist()):
+            continue
+        todo.append((cond, steps))
+    print(f"Run: {runs}\nKondisi yang dikerjakan: {len(todo)} dari {len(conds)}")
     if not todo:
         print("Semua kondisi sudah selesai.")
         return
@@ -223,8 +255,8 @@ def main():
         print(f"  dimuat: {name} (ambang {scorers[name].default_threshold})")
 
     ids = None
-    for cond, c, s in todo:
-        ds = Dacl10kDataset(args.data_root, "test", transform=CorruptTransform(c, s))
+    for cond, steps in todo:
+        ds = Dacl10kDataset(args.data_root, "test", transform=CorruptTransform(steps=steps))
         if args.limit:
             ds = Subset(ds, range(min(args.limit, len(ds))))
         loader = DataLoader(ds, batch_size=args.batch_size, num_workers=args.workers)
@@ -248,14 +280,14 @@ def main():
         elif img_ids != ids:
             raise RuntimeError("Urutan gambar berubah antar kondisi")
         stack = lambda k: np.stack([torch.cat(acc[n][k]).numpy() for n in runs]).astype(np.int32)
-        np.savez_compressed(part / f"{cond}.npz", runs=np.array(runs), image_ids=np.array(ids),
+        save_npz_atomic(part / f"{cond}.npz", runs=np.array(runs), image_ids=np.array(ids),
                             classes=np.array(ALL_CLASSES), tp=stack("tp"), fp=stack("fp"),
                             fn=stack("fn"), unlabeled=stack("unl"), flagged=stack("flag"))
         tp, fp, fn = stack("tp").sum(1), stack("fp").sum(1), stack("fn").sum(1)
         miou = (tp / np.maximum(tp + fp + fn, 1)).mean(1)
         print("   " + "  ".join(f"{n}={v:.3f}" for n, v in zip(runs, miou)))
 
-    meta = {"runs": runs, "levels": LEVELS, "n_images": len(ids), "limit": args.limit,
+    meta = {"runs": runs, **meta_extra, "n_images": len(ids), "limit": args.limit,
             "thresholds": {n: sc.default_threshold for n, sc in scorers.items()},
             "gpu": torch.cuda.get_device_name(0) if device == "cuda" else "cpu",
             "time": datetime.now().isoformat(timespec="seconds")}
