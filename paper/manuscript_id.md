@@ -371,7 +371,7 @@ Empat model siap pakai masing-masing dilatih tiga kali pada DACL10k dan diuji pa
 
 ## Kontribusi penulis (CRediT)
 
-*Diisi: satu baris per penulis dengan peran CRediT (Konseptualisasi, Metodologi, Perangkat lunak, Investigasi, Analisis formal, Penulisan – draf awal, Penulisan – tinjauan dan penyuntingan, Supervisi).*
+**Aris Haris Rismayana:** Konseptualisasi, Metodologi, Perangkat lunak, Investigasi, Analisis formal, Penulisan – draf awal. **Ari Sudrajat:** Validasi, Penulisan – tinjauan dan penyuntingan. **Ade Yuliana:** Kurasi data, Visualisasi. **Novita Lestari Anggreini:** Supervisi, Penulisan – tinjauan dan penyuntingan.
 
 ## Pernyataan konflik kepentingan
 

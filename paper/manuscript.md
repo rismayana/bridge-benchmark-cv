@@ -371,7 +371,7 @@ Four off-the-shelf models were trained three times each on DACL10k and tested on
 
 ## CRediT authorship contribution statement
 
-*To fill: one line per author with CRediT roles (Conceptualization, Methodology, Software, Investigation, Formal analysis, Writing – original draft, Writing – review and editing, Supervision).*
+**Aris Haris Rismayana:** Conceptualization, Methodology, Software, Investigation, Formal analysis, Writing – original draft. **Ari Sudrajat:** Validation, Writing – review and editing. **Ade Yuliana:** Data curation, Visualization. **Novita Lestari Anggreini:** Supervision, Writing – review and editing.
 
 ## Declaration of competing interest
 

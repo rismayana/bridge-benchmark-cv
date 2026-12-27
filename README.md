@@ -1,263 +1,95 @@
 # Bridge Benchmark CV
 
-> **Studi Komparatif Model Semantic Segmentation untuk Deteksi Kerusakan Jembatan**
-
----
-
-## Latar Belakang
-
-Jembatan merupakan infrastruktur kritis yang memerlukan inspeksi berkala. Inspeksi manual bersifat mahal, lambat, dan berisiko bagi petugas. Computer vision berbasis deep learning membuka peluang otomatisasi deteksi kerusakan dari foto, namun belum ada studi yang secara sistematis membandingkan performa berbagai arsitektur modern pada domain ini.
-
-Penelitian ini melakukan **benchmark komprehensif** terhadap enam model semantic segmentation—mulai dari transformer-based hingga YOLO-based—pada dataset kerusakan beton jembatan dunia nyata (**DACL10k**). Tujuannya adalah menentukan model mana yang paling efektif untuk keperluan inspeksi jembatan otomatis, dilihat dari akurasi segmentasi, kemampuan mendeteksi kelas minoritas, dan ketahanan terhadap kondisi gambar yang buruk.
-
----
-
-## Task & Pendekatan
-
-**Semantic Segmentation** — setiap piksel pada foto jembatan diklasifikasikan ke salah satu dari 19 kelas (kerusakan atau komponen struktural). Model memproduksi *dense prediction map* berukuran sama dengan gambar input.
-
-Pipeline penelitian:
-
-```
-Foto Jembatan → Pre-processing → Model → Mask Segmentasi (19 kelas) → Evaluasi
-```
-
-Seluruh model dilatih dan dievaluasi dengan **protokol yang identik** (dataset, loss function, optimizer, scheduler, metrik) untuk memastikan perbandingan yang adil (*fair benchmark*).
-
----
-
-## Dataset: DACL10k
-
-[DACL10k v2](https://github.com/phiyodr/dacl10k-toolkit) adalah dataset inspeksi jembatan berskala besar yang terdiri dari foto-foto struktur beton nyata dengan anotasi segmentasi piksel-per-piksel.
-
-| Split | Jumlah Gambar |
-|-------|--------------|
-| Train | 6.935        |
-| Val   | 975          |
-| Test  | 2.010        |
-| **Total** | **9.920** |
-
-### 19 Kelas Anotasi
-
-**15 Kelas Kerusakan (Damage):**
-
-| # | Kelas | Keterangan |
-|---|-------|------------|
-| 0 | crack | Retak halus memanjang |
-| 1 | alligator crack | Retak pola kulit buaya |
-| 2 | efflorescence | Endapan garam pada beton |
-| 3 | exposed rebars | Tulangan besi terekspos |
-| 4 | graffiti | Coretan vandalisme |
-| 5 | hollowareas | Area berongga di dalam beton |
-| 6 | joint tape | Selotip sambungan rusak |
-| 7 | restformwork | Sisa bekisting |
-| 8 | rockpocket | Beton sarang lebah |
-| 9 | rust | Karat pada komponen besi |
-| 10 | spalling | Beton mengelupas |
-| 11 | washouts / concrete corrosion | Korosi beton |
-| 12 | weathering | Pelapukan permukaan |
-| 13 | wetspot | Bercak basah |
-| 14 | cavity | Rongga / lubang |
-
-**4 Kelas Komponen Struktural:**
-
-| # | Kelas | Keterangan |
-|---|-------|------------|
-| 15 | bearing | Bantalan jembatan |
-| 16 | drainage | Sistem drainase |
-| 17 | expansion joint | Sambungan ekspansi |
-| 18 | protective equipment | Peralatan proteksi |
-
-Format anotasi: **Supervisely JSON** (diunduh via Dataset Ninja). Dataset tidak disertakan dalam repo — lihat bagian [Download Dataset](#download-dataset).
-
----
-
-## Model yang Dibandingkan
-
-| Model | Arsitektur | Backbone | Library | Kategori |
-|-------|------------|----------|---------|----------|
-| **SegFormer-B2** | Encoder-Decoder | Mix Transformer | HuggingFace Transformers | Transformer |
-| **DeepLabV3+** | ASPP + Decoder | ResNet-50 | torchvision | CNN |
-| **Swin-UNet** | U-shaped Transformer | Swin Transformer | timm | Transformer |
-| **UNet + EfficientNet-B4** | U-Net | EfficientNet-B4 | segmentation-models-pytorch | CNN |
-| **YOLOv11-seg** | Single-stage | CSPNet | ultralytics | Real-time |
-| **YOLOv8-seg** | Single-stage | CSPNet | ultralytics | Real-time |
-
-Model dipilih untuk merepresentasikan berbagai paradigma arsitektur: **transformer encoder-decoder**, **CNN klasik**, **hybrid U-Net**, dan **single-stage real-time detector**.
-
----
-
-## Protokol Training
-
-Semua model menggunakan konfigurasi yang seragam:
-
-| Parameter | Nilai |
-|-----------|-------|
-| Input size | 512 × 512 px |
-| Optimizer | AdamW |
-| Loss | CrossEntropy + Dice (α = 0.5) |
-| Scheduler | Cosine Annealing |
-| Warmup | 3 epoch |
-| Early stopping | patience = 10 |
-| Mixed precision | AMP (FP16) |
-| Max epochs | 50 |
-
-**Augmentasi training:** horizontal flip, vertical flip, random rotate 90°, brightness/contrast jitter, color jitter, Gaussian noise.
-
----
-
-## Metrik Evaluasi
-
-- **mIoU** (mean Intersection over Union) — metrik utama perbandingan
-- **Per-class IoU** — untuk 19 kelas secara individual (penting untuk kelas minoritas)
-- **Robustness score** — mIoU pada gambar yang dikondisikan dengan:
-  - Gaussian blur (simulasi foto buram)
-  - Gaussian noise (simulasi sensor noise)
-  - Brightness corruption (simulasi pencahayaan buruk)
-
----
-
-## MLOps: Weights & Biases
-
-Seluruh eksperimen di-track otomatis via [Weights & Biases](https://wandb.ai) untuk reprodusibilitas dan kemudahan perbandingan antar model.
-
-**Yang di-log per run:**
-
-| Sinyal | Frekuensi |
-|--------|-----------|
-| Train loss (total, CE, Dice) | Setiap epoch |
-| Val loss + val mIoU | Setiap epoch |
-| Per-class IoU (19 kelas) | Setiap epoch |
-| Learning rate | Setiap epoch |
-| Prediksi segmentasi visual | Setiap 5 epoch |
-| Best model checkpoint | Saat model terbaik baru |
-
-Semua 6 model berada dalam satu WandB **project** sehingga kurva training dan hasil evaluasi bisa dibandingkan langsung di dashboard.
-
----
-
-## Struktur Repositori
-
-```
-bridge-benchmark-cv/
-├── datasets/
-│   └── dacl10k_loader.py      # Dataset class + DataLoader (Supervisely format)
-├── models/
-│   ├── segformer.py           # SegFormer-B2 wrapper
-│   ├── deeplabv3.py           # DeepLabV3+ wrapper
-│   ├── swinunet.py            # Swin-UNet wrapper
-│   ├── unet_effnet.py         # UNet + EfficientNet-B4 wrapper
-│   ├── yolov11.py             # YOLOv11-seg wrapper
-│   └── yolo_seg.py            # YOLOv8-seg wrapper
-├── train/
-│   ├── trainer.py             # Base trainer (identik untuk semua model)
-│   └── losses.py              # CrossEntropy + Dice + Focal Loss
-├── eval/
-│   ├── metrics.py             # mIoU, per-class IoU, confusion matrix
-│   ├── robustness.py          # Evaluasi ketahanan terhadap korups gambar
-│   ├── visualize.py           # Visualisasi prediksi segmentasi
-│   └── compare_models.py      # Tabel perbandingan semua model
-├── configs/
-│   ├── base.yaml              # Config dasar (shared)
-│   ├── segformer.yaml         # Config spesifik SegFormer
-│   ├── deeplabv3.yaml         # Config spesifik DeepLabV3+
-│   └── ...                    # Config model lainnya
-├── notebooks/                 # Eksplorasi data & analisis hasil
-├── outputs/                   # Checkpoint, log, figure (di-gitignore)
-├── data/                      # Dataset DACL10k (di-gitignore)
-├── train_all.py               # Training semua model sekaligus
-├── eval_all.py                # Evaluasi semua model sekaligus
-└── download_dacl10k.py        # Script download dataset
-```
-
----
-
-## Instalasi
-
-```bash
-# Clone repo
-git clone https://github.com/rismayana/bridge-benchmark-cv.git
-cd bridge-benchmark-cv
-
-# Install dependencies (Python 3.10+, CUDA 11.8+)
-pip install -r requirements.txt
-
-# Login WandB
-pip install wandb
-wandb login
-```
-
----
-
-## Download Dataset
-
-```bash
-python download_dacl10k.py
-```
-
-Dataset (~5.5 GB) akan tersimpan di `data/dacl10k/` dengan struktur:
-
-```
-data/dacl10k/
-├── meta.json
-├── train/  ├── img/  └── ann/
-├── val/    ├── img/  └── ann/
-└── test/   ├── img/  └── ann/
-```
-
----
-
-## Training
-
-```bash
-# Training satu model
-python train_all.py --model segformer
-
-# Training semua model secara berurutan
-python train_all.py
-
-# Aktifkan WandB tracking
-python train_all.py --wandb
-```
-
----
-
-## Evaluasi
-
-```bash
-# Evaluasi semua model yang sudah ditraining
-python eval_all.py
-
-# Evaluasi robustness
-python eval_all.py --robustness
-```
-
----
-
-## Hasil (Work in Progress)
-
-Tabel ini akan diisi setelah semua model selesai ditraining.
-
-| Model | mIoU (val) | mIoU (test) | Params (M) |
-|-------|-----------|------------|------------|
-| SegFormer-B2 | - | - | ~25 |
-| DeepLabV3+ | - | - | ~39 |
-| Swin-UNet | - | - | ~27 |
-| UNet + EfficientNet-B4 | - | - | ~19 |
-| YOLOv11-seg | - | - | ~10 |
-| YOLOv8-seg | - | - | ~12 |
-
----
-
-## Dependencies Utama
-
-| Library | Versi | Kegunaan |
-|---------|-------|---------|
-| PyTorch | 2.2.0 | Framework utama |
-| HuggingFace Transformers | 4.40.0 | SegFormer |
-| torchvision | 0.17.0 | DeepLabV3+ |
-| timm | latest | Swin-UNet backbone |
-| segmentation-models-pytorch | latest | UNet + EfficientNet |
-| ultralytics | 8.2.0 | YOLOv8 & YOLOv11 |
-| albumentations | 1.4.3 | Augmentasi |
-| wandb | 0.17.0 | Experiment tracking |
+Kode dan hasil untuk naskah *Does the Benchmark Ranking Transfer? A Multi-Seed Audit of Robustness, Cross-Dataset Generalization and Leakage in DACL10k Bridge Damage Segmentation* (sedang disiapkan untuk *Automation in Construction*).
+
+Empat model segmentasi dilatih dengan protokol yang sama pada DACL10k (19 kelas, multi-label), masing-masing dengan tiga seed (42, 123, 456). Model lalu diuji di luar akurasi benchmark:
+
+- ketahanan terhadap 6 gangguan tunggal × 5 tingkat dan 3 gangguan gabungan × 3 tingkat;
+- laju luput tanpa tumpang tindih (*zero-overlap miss rate*) untuk kerusakan kritis (crack, alligator crack, exposed rebars, spalling);
+- uji tanpa pelatihan ulang pada dua dataset berlabel independen (S2DS dan Corrosion Condition State);
+- sensitivitas ambang dan pengaruh seed;
+- audit kebocoran: tumpang tindih adegan antara data uji dan data latih;
+- kecepatan inferensi pada satu GPU NVIDIA L4.
+
+Perbedaan antar model hanya diklaim bila signifikan setelah bootstrap berpasangan per citra (10.000 sampel ulang) dan koreksi Holm, dan arahnya sama di ketiga seed.
+
+## Hasil utama
+
+Rata-rata tiga seed pada split uji DACL10k (791 citra, ambang bawaan):
+
+| Model | Backbone, bobot awal | mIoU (± SD seed) | FPS (L4, batch 1) |
+|---|---|---|---|
+| SegFormer-B2 | MiT-B2, ADE20K | **0.444 ± 0.003** | 48 |
+| UNet-EfficientNet-B4 | EfficientNet-B4, ImageNet | 0.419 ± 0.004 | 50 |
+| DeepLabV3+ | ResNet-50, ImageNet | 0.402 ± 0.005 | **127** |
+| YOLO11m-seg | COCO | 0.352 ± 0.016 | 64 |
+
+- Peringkat DACL10k stabil di ketiga seed. Pada data korosi SegFormer tetap terbaik, tetapi pada S2DS SegFormer, UNet-EffNet, dan DeepLabV3+ seri secara statistik.
+- Ketahanan tidak mengikuti akurasi. Pada kompresi JPEG UNet-EffNet mengungguli SegFormer, dan pada blur DeepLabV3+ kehilangan sebagian besar prediksinya.
+- Gangguan gabungan lebih merusak daripada komponen terburuknya (34 dari 36 kasus). Dengan motion blur, cahaya rendah, dan kompresi pada tingkat 2–3, tidak ada model yang menemukan sepertiga kerusakan kritis.
+- Ambang yang disetel pada data validasi DACL10k tidak berlaku di S2DS. Satu seed saja membalik dua kesimpulan.
+- Tumpang tindih adegan di dalam split DACL10k menaikkan mIoU kurang dari 0.01 dan tidak mengubah peringkat.
+
+Angka lengkap ada di `outputs/` dan di naskah (`paper/manuscript.md`).
+
+## Data
+
+| Dataset | Peran | Akses |
+|---|---|---|
+| DACL10k | Latih, validasi, uji | Publik dari pembuatnya. Test resmi tidak berlabel, sehingga train + validation resmi dibagi ulang 80:10:10 secara terstratifikasi di tingkat citra (6328 / 791 / 791). Daftar citra per split ada di `data/dacl10k/manifest_*.csv`. |
+| S2DS | Uji eksternal (4 kelas) | Hanya untuk penggunaan akademik dan **tidak didistribusikan ulang** di repo ini. Minta langsung ke pembuatnya. |
+| Corrosion Condition State | Uji eksternal (rust) | Publik, https://doi.org/10.7294/16624663. 432 dari 440 citra dipakai; 8 dikeluarkan karena mask tidak sejajar. |
+
+Sekitar 20% piksel berlabel di DACL10k punya lebih dari satu kelas, jadi target disimpan sebagai 19 kanal biner (satu per kelas), bukan satu label per piksel.
+
+Untuk S2DS, repo ini hanya menyimpan angka TP/FP/FN per citra dan daftar pasangan citra yang cocok, tanpa gambar.
+
+## Protokol pelatihan
+
+| Pengaturan | Nilai |
+|---|---|
+| Ukuran input | 512 × 512 |
+| Batch, epoch | 8; maksimum 50, berhenti dini setelah 10 epoch tanpa perbaikan |
+| Optimizer | AdamW, lr 1e-4, warmup 3 epoch, cosine (PyTorch) / linear (YOLO11) |
+| Loss | 0.5 BCE + 0.5 Dice per kelas (PyTorch); loss bawaan Ultralytics (YOLO11) |
+| Augmentasi | PyTorch: flip, rotasi 90°, kecerahan/kontras, color jitter, noise Gaussian/ISO (p = 0.2), tanpa blur. YOLO11: augmentasi bawaan Ultralytics |
+| Presisi | Mixed precision (AMP) |
+| Seed | 42, 123, 456 |
+
+## Menjalankan ulang
+
+Training dan pengujian dijalankan di Google Colab. Notebook memasang dependensinya sendiri; `requirements.txt` adalah daftar untuk lingkungan lokal.
+
+1. `notebooks/colab_1_siapkan_data.ipynb` (CPU, sekali): cache citra 512 × 512 dan format YOLO.
+2. `notebooks/colab_2_training.ipynb` (GPU): pilih `MODEL`, `SEED`, dan `MODE` (`uji` atau `penuh`). Training bisa dilanjutkan dari checkpoint bila runtime terputus, lalu evaluasi DACL10k dijalankan.
+3. `notebooks/uji_ketahanan_multitingkat.ipynb` (GPU): gangguan tunggal 6 × 5 tingkat.
+4. `notebooks/uji_gabungan_dan_ambang.ipynb` (GPU): gangguan gabungan dan kurva ambang.
+5. `notebooks/external_test.ipynb` (GPU): uji S2DS dan korosi beserta statistiknya.
+6. `notebooks/colab_3_fps.ipynb` (GPU L4): kecepatan keempat model di satu GPU.
+7. `notebooks/cek_tumpang_tindih.ipynb` dan `notebooks/cek_bertetangga_dacl.ipynb`: audit tumpang tindih S2DS–DACL10k dan test–train DACL10k.
+8. Lokal tanpa GPU:
+   - `python eval/merge_results.py` untuk tabel gabungan;
+   - `python eval/critical_damage.py` untuk laju luput kerusakan kritis;
+   - `python eval/leakage_effect.py` untuk dampak kebocoran;
+   - `python eval/lenient_pairwise.py` untuk IoU longgar S2DS.
+9. Naskah: `python paper/make_figures.py` (gambar), `python paper/build_docx.py` (docx Inggris), `python paper/build_docx.py id` (docx Indonesia).
+
+## Struktur repositori
+
+| Lokasi | Isi |
+|---|---|
+| `datasets/` | Loader DACL10k multi-label, pembuatan split, konversi YOLO, loader S2DS dan korosi, gangguan citra |
+| `models/` | Pembungkus SegFormer, DeepLabV3+, UNet-EffNet, YOLO11 (serta model yang ditunda: Swin-UNet, YOLOv8) |
+| `train/` | `run.py` (training + evaluasi satu model), trainer, loss, scheduler, logger WandB |
+| `eval/` | Metrik, evaluasi internal, ketahanan, uji eksternal, statistik, kerusakan kritis, kurva ambang, audit kebocoran, FPS |
+| `notebooks/` | Notebook Colab di atas (notebook lain adalah eksperimen awal) |
+| `outputs/` | Tabel hasil, angka per citra, ringkasan tiap run. Bobot model tidak disimpan di repo |
+| `paper/` | Naskah (Markdown dan docx), skrip gambar dan docx, referensi, file impor Zotero |
+| `CATATAN_PENELITIAN.md` | Catatan lengkap proyek: keputusan, hasil, keterbatasan |
+
+Eksperimen dicatat di Weights & Biases (project `bridge-benchmark-cv`).
+
+## Catatan
+
+- Rencana awal membandingkan enam model (termasuk Swin-UNet dan YOLOv8). Cakupan dipersempit menjadi empat model dengan tiga seed agar setiap perbandingan bisa diuji secara statistik.
+- Hasil lama (label satu kelas per piksel, uji 1 epoch) tidak dipakai di naskah.
