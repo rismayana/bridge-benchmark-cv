@@ -9,7 +9,7 @@ torchvision==0.17.0
 torchaudio==2.2.0
 
 # ── Model Libraries ────────────────────────
-ultralytics==8.2.0
+ultralytics>=8.3  # YOLO11 butuh >= 8.3; run di Colab memakai 8.4.25x
 transformers==4.40.0
 
 # timm & segmentation-models-pytorch dibiarkan
