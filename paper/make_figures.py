@@ -51,10 +51,25 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.titlesi
 MM = 1 / 25.4  # mm -> inch; AiC: 90 mm (1 kolom), 140 mm (1,5), 190 mm (2 kolom)
 
 
+# File unggahan terpisah sesuai guide for authors AiC: grafik dan diagram sebagai PDF vektor
+# (font tertanam), foto sebagai TIFF dengan lebar >= 2244 px (halaman penuh, 300 dpi).
+SUBMIT = ROOT / "paper" / "figures_submit"
+SUBMIT.mkdir(parents=True, exist_ok=True)
+PHOTO = {"fig2", "fig3"}
+plt.rcParams.update({"pdf.fonttype": 42, "ps.fonttype": 42})
+
+
 def save(fig, name):
     fig.savefig(OUT / name, bbox_inches="tight", facecolor="white")
+    key = name.split("_")[0]                      # fig1 ... fig8
+    sub = SUBMIT / f"Figure_{key[3:]}"
+    if key in PHOTO:
+        fig.savefig(sub.with_suffix(".tif"), bbox_inches="tight", facecolor="white", dpi=600,
+                    pil_kwargs={"compression": "tiff_lzw"})
+    else:
+        fig.savefig(sub.with_suffix(".pdf"), bbox_inches="tight", facecolor="white")
     plt.close(fig)
-    print("tersimpan", OUT / name)
+    print("tersimpan", OUT / name, "dan", sub.name)
 
 
 # ───────────── Fig. 1: alur studi ─────────────

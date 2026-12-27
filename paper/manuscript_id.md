@@ -2,14 +2,14 @@
 
 ## Abstrak
 
-Model segmentasi kerusakan jembatan biasanya diperingkat berdasarkan akurasi benchmark, padahal inspeksi membutuhkan keandalan saat kualitas pengambilan gambar menurun dan saat menghadapi data baru. Empat model siap pakai (SegFormer-B2, UNet-EfficientNet-B4, DeepLabV3+, YOLO11-seg) masing-masing dilatih dengan tiga seed pada DACL10k, diuji dengan enam gangguan tunggal dan tiga gangguan gabungan sintetis, dinilai dari kerusakan kritis yang sama sekali terlewat, dan tanpa pelatihan ulang diuji pada dua dataset yang dilabeli secara independen. Perbedaan hanya diklaim bila signifikan setelah koreksi Holm dan konsisten di semua seed. SegFormer unggul pada DACL10k (mean IoU 0,444) dan citra korosi, tetapi tidak pada S2DS. Ketahanan tidak mengikuti akurasi: pada gabungan motion blur dan JPEG, UNet-EfficientNet setara dengan SegFormer dalam mIoU tetapi melewatkan lebih sedikit kerusakan kritis, sedangkan blur menghilangkan sebagian besar prediksi DeepLabV3+. Gangguan gabungan lebih merusak daripada komponen terburuknya; dengan tiga gangguan sekaligus, tidak ada model yang menemukan sepertiga kerusakan kritis. Ambang yang disetel tidak dapat dipindahkan ke data lain, dan satu seed membalik dua kesimpulan. Hasilnya diringkas menjadi usulan protokol penerimaan sebelum penerapan.
+Model segmentasi kerusakan jembatan biasanya diperingkat berdasarkan akurasi benchmark, padahal inspeksi membutuhkan keandalan saat kualitas pengambilan gambar menurun dan saat menghadapi data baru. Empat model siap pakai (SegFormer-B2, UNet-EfficientNet-B4, DeepLabV3+, YOLO11-seg) masing-masing dilatih dengan tiga seed pada DACL10k, diuji dengan enam gangguan tunggal dan tiga gangguan gabungan sintetis, dinilai dari kerusakan kritis yang sama sekali terlewat, dan tanpa pelatihan ulang diuji pada dua dataset yang dilabeli secara independen. Perbedaan hanya diklaim bila signifikan setelah koreksi Holm dan konsisten di semua seed. SegFormer unggul pada DACL10k (mean IoU 0,444) dan citra korosi, tetapi tidak pada S2DS. Ketahanan tidak mengikuti akurasi: pada gabungan motion blur dan JPEG, UNet-EfficientNet setara dengan SegFormer dalam mean IoU tetapi melewatkan lebih sedikit kerusakan kritis, sedangkan blur menghilangkan sebagian besar prediksi DeepLabV3+. Gangguan gabungan lebih merusak daripada komponen terburuknya; dengan ketiga gangguan pada tingkat 2–3, tidak ada model yang menemukan sepertiga kerusakan kritis. Ambang yang disetel tidak dapat dipindahkan ke data lain, dan satu seed membalik dua kesimpulan. Hasilnya membentuk usulan protokol penerimaan sebelum penerapan.
 
 ## Sorotan
 
 - Empat model segmentasi, masing-masing tiga seed, diuji pada DACL10k dan dua dataset berlabel independen
 - Peringkat DACL10k bertahan pada citra korosi, tetapi keunggulan SegFormer hilang pada S2DS
 - Pada motion blur dan JPEG, UNet-EffNet setara SegFormer dalam mIoU tetapi lebih sedikit melewatkan kerusakan kritis
-- Gangguan gabungan lebih merusak daripada komponen terburuknya; dengan tiga gangguan, tak ada model yang menemukan sepertiga kerusakan kritis
+- Gangguan gabungan lebih merusak daripada gangguan tunggal mana pun; dengan ketiganya pada tingkat 2–3, tak ada model yang menemukan sepertiga kerusakan kritis
 - Usulan protokol penerimaan sebelum penerapan mengubah hasil benchmark menjadi pilihan model
 
 ## Kata kunci
@@ -65,6 +65,8 @@ Risiko ketiga terletak pada evaluasi itu sendiri. Peringkat metode analisis citr
 
 ### 2.6 Posisi penelitian ini
 
+Tabel 1 merangkum cara penelitian DACL10k terbaru mengevaluasi modelnya.
+
 Table: Tabel 1. Praktik evaluasi pada penelitian DACL10k terkini.
 
 | Penelitian | Seed dan uji | Gangguan | Dataset eksternal | Pemeriksaan kebocoran | Kecepatan pada satu GPU |
@@ -97,6 +99,8 @@ Sekitar 20% piksel berlabel memiliki dua kelas atau lebih, misalnya karat pada t
 
 ### 3.2 Model
 
+Tabel 2 memuat keempat model yang dibandingkan.
+
 Table: Tabel 2. Model yang dibandingkan.
 
 | Model | Backbone | Prapelatihan pada | Parameter |
@@ -106,9 +110,11 @@ Table: Tabel 2. Model yang dibandingkan.
 | UNet [@ronneberger2015] | EfficientNet-B4 [@tan2019] | ImageNet (klasifikasi) | 20,2 M |
 | YOLO11m-seg [@jocher2024] | YOLO11m | COCO (segmentasi instans) [@lin2014] | 22,4 M |
 
-Keempat model mencakup satu Transformer, dua encoder–decoder CNN, dan satu model segmentasi instans, semuanya cukup kecil untuk satu GPU konsumen. Setiap model memakai bobot prapelatihan standarnya, sebagaimana praktisi akan memakainya; kami memperlakukan sumber prapelatihan sebagai bagian dari setiap paket siap pakai (lihat Keterbatasan).
+Keempat model mencakup satu Transformer, dua encoder–decoder CNN, dan satu model segmentasi instans, semuanya cukup kecil untuk satu GPU konsumen. Setiap model memakai bobot prapelatihan standarnya, sebagaimana praktisi akan memakainya; kami memperlakukan sumber prapelatihan sebagai bagian dari setiap paket siap pakai (lihat Subbab 5.7).
 
 ### 3.3 Pelatihan
+
+Tabel 3 memuat pengaturan pelatihan.
 
 Table: Tabel 3. Pengaturan pelatihan.
 
@@ -123,13 +129,13 @@ Table: Tabel 3. Pengaturan pelatihan.
 | Presisi | campuran (AMP) |
 | Seed | 42, 123, 456 |
 
-Model PyTorch memakai Albumentations [@buslaev2020] dengan pembalikan, rotasi 90°, kecerahan dan kontras (±0,3), color jitter, serta noise Gaussian/ISO (p = 0,2), tanpa blur. YOLO11 memakai augmentasi bawaan Ultralytics (mosaic, HSV, translasi, penskalaan, pembalikan) tanpa noise. Mask YOLO11 dilatih dengan overlap_mask = False agar instans yang tumpang tindih tetap dipertahankan; saat pengujian, instans dari kelas yang sama digabung menjadi satu mask kelas. Model dengan mIoU validasi terbaik yang disimpan. Pelatihan dijalankan pada satu GPU NVIDIA T4 atau L4 di Google Colab.
+Model PyTorch memakai Albumentations [@buslaev2020] dengan pembalikan, rotasi 90°, kecerahan dan kontras (±0,3), color jitter, serta noise Gaussian/ISO (*p* = 0,2), tanpa blur. YOLO11 memakai augmentasi bawaan Ultralytics (mosaic, HSV, translasi, penskalaan, pembalikan) tanpa noise. Mask YOLO11 dilatih dengan overlap_mask = False agar instans yang tumpang tindih tetap dipertahankan; saat pengujian, instans dari kelas yang sama digabung menjadi satu mask kelas. Model dengan mIoU validasi terbaik yang disimpan. Pelatihan dijalankan pada satu GPU NVIDIA T4 atau L4 di Google Colab.
 
 ### 3.4 Evaluasi
 
 **Akurasi.** IoU, F1, presisi, dan recall per kelas, dihitung dari positif benar, positif palsu, dan negatif palsu yang diakumulasikan atas seluruh piksel uji (tingkat dataset) lalu dirata-ratakan atas 19 kelas, serta laju alarm palsu: proporsi piksel tanpa label yang diprediksi sebagai kelas apa pun. Ambang bawaan adalah 0,5 (PyTorch) dan confidence 0,25 (YOLO11).
 
-**Ketahanan.** Mengikuti benchmark gangguan untuk klasifikasi dan segmentasi [@hendrycks2019; @kamann2020], citra uji didegradasi dengan enam gangguan pada lima tingkat keparahan masing-masing, dipilih untuk meniru pengambilan gambar di lapangan (Gambar 2): Gaussian blur (σ = 1, 2, 3, 4, 6 px; tidak fokus), motion blur (kernel garis 5, 9, 15, 21, 31 px pada sudut acak; gerakan kamera atau drone), noise Gaussian (σ = 8, 12, 18, 26, 38 pada skala 0–255; noise sensor), cahaya rendah (intensitas dikalikan 0,65, 0,50, 0,38, 0,28, 0,20; bayangan di bawah lantai jembatan), kompresi JPEG (kualitas 50, 30, 20, 12, 7; pendekatan untuk kompresi video dan transmisi), dan kabut (transmisi 0,8, 0,65, 0,5, 0,4, 0,3 dengan gradien vertikal). Gangguan diterapkan setelah citra diubah ukurannya menjadi 512 px. Bagian acak setiap gangguan (pola noise, sudut gerak, arah kabut) ditetapkan per citra berdasarkan isi citra, sehingga setiap model menerima masukan yang identik dan keparahan meningkat secara monoton. Setiap gangguan diringkas dengan rata-rata mIoU atas lima tingkat keparahannya dan dengan retensi, yaitu rata-rata atas tingkat keparahan dari mIoU dibagi mIoU bersih. Uji satu tingkat yang dilakukan lebih awal (kernel blur 7–11, varians noise 80–150, kecerahan ±0,5 dengan kontras ±0,4) dilaporkan sebagai pemeriksaan konsistensi.
+**Ketahanan.** Mengikuti benchmark gangguan untuk klasifikasi dan segmentasi [@hendrycks2019; @kamann2020], citra uji didegradasi dengan enam gangguan pada lima tingkat keparahan masing-masing, dipilih untuk meniru pengambilan gambar di lapangan (Gambar 2): Gaussian blur (*σ* = 1, 2, 3, 4, 6 px; tidak fokus), motion blur (kernel garis 5, 9, 15, 21, 31 px pada sudut acak; gerakan kamera atau drone), noise Gaussian (*σ* = 8, 12, 18, 26, 38 pada skala 0–255; noise sensor), cahaya rendah (intensitas dikalikan 0,65, 0,50, 0,38, 0,28, 0,20; bayangan di bawah lantai jembatan), kompresi JPEG (kualitas 50, 30, 20, 12, 7; pendekatan untuk kompresi video dan transmisi), dan kabut (transmisi 0,8, 0,65, 0,5, 0,4, 0,3 dengan gradien vertikal). Gangguan diterapkan setelah citra diubah ukurannya menjadi 512 px. Bagian acak setiap gangguan (pola noise, sudut gerak, arah kabut) ditetapkan per citra berdasarkan isi citra, sehingga setiap model menerima masukan yang identik dan keparahan meningkat secara monoton. Setiap gangguan diringkas dengan rata-rata mIoU atas lima tingkat keparahannya dan dengan retensi, yaitu rata-rata atas tingkat keparahan dari mIoU dibagi mIoU bersih. Uji satu tingkat yang dilakukan lebih awal (kernel blur 7–11, varians noise 80–150, kecerahan ±0,5 dengan kontras ±0,4) dilaporkan sebagai pemeriksaan konsistensi.
 
 **Gangguan gabungan.** Citra lapangan sering mengalami beberapa degradasi sekaligus. Tiga kombinasi diuji pada tingkat keparahan 1–3: motion blur + JPEG (kamera bergerak dengan video terkompresi), cahaya rendah + noise Gaussian (bayangan di bawah lantai jembatan, saat sensor menaikkan penguatan), dan motion blur + cahaya rendah + JPEG. Komponen diterapkan dengan urutan tersebut, masing-masing pada tingkat keparahan yang sama dan dengan pola acak yang sama seperti pada uji gangguan tunggal, sehingga hasil gabungan dapat dibandingkan langsung dengan komponen terburuknya yang diterapkan sendiri.
 
@@ -196,11 +202,11 @@ Table: Tabel 6. Retensi per gangguan: rata-rata atas tingkat keparahan 1–5 dar
 
 ![Gambar 4. mIoU terhadap tingkat keparahan gangguan (rata-rata tiga seed; pita menunjukkan interval bootstrap 95% atas citra).](figures/fig4_robustness_curves.png)
 
-Tiga hasil memenuhi aturan klaim dan mengubah cara membaca peringkat pada citra bersih. Pertama, pada kompresi JPEG UNet-EffNet mempertahankan 0,77 dari mIoU bersihnya dibanding 0,68 untuk SegFormer (selisih 0,088, CI 95% 0,069–0,105), dan rata-rata mIoU-nya atas tingkat keparahan lebih tinggi (0,323 vs 0,303); pada kualitas 7 selisihnya 0,193 vs 0,132. Kedua, YOLO11 runtuh pada kompresi, dari 0,277 mIoU pada kualitas 50 menjadi 0,008 pada kualitas 7; hal ini tidak dapat dijelaskan oleh tidak adanya augmentasi noise. Ketiga, DeepLabV3+, yang ketiga dalam akurasi bersih, memiliki retensi terendah pada Gaussian blur (0,26, di bawah YOLO11 dengan 0,36) dan sudah kehilangan 69% mIoU-nya pada σ = 2.
+Tiga hasil memenuhi aturan klaim dan mengubah cara membaca peringkat pada citra bersih. Pertama, pada kompresi JPEG UNet-EffNet mempertahankan 0,77 dari mIoU bersihnya dibanding 0,68 untuk SegFormer (selisih 0,088, CI 95% 0,069–0,105), dan rata-rata mIoU-nya atas tingkat keparahan lebih tinggi (0,323 vs 0,303); pada kualitas 7 selisihnya 0,193 vs 0,132. Kedua, YOLO11 runtuh pada kompresi, dari 0,277 mIoU pada kualitas 50 menjadi 0,008 pada kualitas 7; hal ini tidak dapat dijelaskan oleh tidak adanya augmentasi noise. Ketiga, DeepLabV3+, yang ketiga dalam akurasi bersih, memiliki retensi terendah pada Gaussian blur (0,26, di bawah YOLO11 dengan 0,36) dan sudah kehilangan 69% mIoU-nya pada *σ* = 2.
 
 Perbedaan lain tidak memenuhi aturan. Pada motion blur, SegFormer dan UNet-EffNet seri (selisih rata-rata mIoU −0,007, CI 95% −0,015 sampai 0,001). Retensi keduanya pada kedua jenis blur berbeda pada uji gabungan seed tetapi berganti tanda antar-seed, sehingga tidak ada klaim yang dibuat. Pada cahaya rendah, retensi YOLO11 setara dengan SegFormer dan UNet-EffNet, sedangkan DeepLabV3+ kehilangan paling banyak.
 
-Penurunan pada blur adalah hilangnya keluaran. Dirata-ratakan atas tiga seed, laju alarm palsu DeepLabV3+ turun dari 0,116 pada citra bersih menjadi 0,024 pada σ = 2 dan 0,007 pada σ = 3, sementara SegFormer dan UNet-EffNet tetap di antara 0,07 dan 0,11: DeepLabV3+ hampir berhenti memprediksi kerusakan, bukan memprediksinya secara keliru. Uji satu tingkat sebelumnya sejalan (kernel blur 7–11: DeepLabV3+ dari 0,402 menjadi 0,165). Penurunan besar YOLO11 pada noise dikacaukan oleh augmentasi pelatihan, karena hanya model PyTorch yang melihat noise selama pelatihan, sehingga kami tidak membandingkan ketahanan terhadap noise antara kedua kelompok.
+Penurunan pada blur adalah hilangnya keluaran. Dirata-ratakan atas tiga seed, laju alarm palsu DeepLabV3+ turun dari 0,116 pada citra bersih menjadi 0,024 pada *σ* = 2 dan 0,007 pada *σ* = 3, sementara SegFormer dan UNet-EffNet tetap di antara 0,07 dan 0,11: DeepLabV3+ hampir berhenti memprediksi kerusakan, bukan memprediksinya secara keliru. Uji satu tingkat sebelumnya sejalan (kernel blur 7–11: DeepLabV3+ dari 0,402 menjadi 0,165). Penurunan besar YOLO11 pada noise dikacaukan oleh augmentasi pelatihan, karena hanya model PyTorch yang melihat noise selama pelatihan, sehingga kami tidak membandingkan ketahanan terhadap noise antara kedua kelompok.
 
 **Gangguan gabungan.** Gangguan gabungan lebih buruk daripada komponen terburuknya yang diterapkan sendiri pada 34 dari 36 kasus model–kondisi (Gambar 5). Pada cahaya rendah + noise tingkat 3, SegFormer turun menjadi 0,247 mIoU, sedangkan komponen terburuknya saja menyisakan 0,408; dengan ketiga gangguan pada tingkat 3, tidak ada model yang mempertahankan lebih dari 0,057. Dua pengecualian adalah DeepLabV3+ pada motion blur + JPEG tingkat 1–2, ketika blur saja sudah menghilangkan sebagian besar prediksinya. SegFormer dan UNet-EffNet tetap unggul atas DeepLabV3+ dan YOLO11 pada setiap kondisi gabungan. Di antara keduanya, SegFormer lebih tinggi pada cahaya rendah + noise (0,040 pada tingkat 2, CI 95% 0,028–0,052), sedangkan pada dua kombinasi yang memuat motion blur keduanya seri (selisih paling besar 0,019 dan tidak konsisten antar-seed). YOLO11 sudah kehilangan separuh mIoU-nya pada cahaya rendah + noise tingkat 1 (0,175), yang kembali mencerminkan tidak adanya augmentasi noise.
 
@@ -213,12 +219,12 @@ Table: Tabel 7. Laju luput tanpa tumpang tindih: proporsi pasangan citra–kelas
 | Kondisi | SegFormer | UNet-EffNet | DeepLabV3+ | YOLO11 |
 | --- | --- | --- | --- | --- |
 | Bersih | **0,30** | 0,35 | 0,37 | 0,54 |
-| Gaussian blur (σ = 3 px) | **0,73** | 0,76 | 0,93 | 0,96 |
+| Gaussian blur (*σ* = 3 px) | **0,73** | 0,76 | 0,93 | 0,96 |
 | Motion blur (15 px) | 0,79 | **0,73** | 0,92 | 0,99 |
-| Noise Gaussian (σ = 18) | **0,37** | 0,41 | 0,48 | 0,76† |
+| Noise Gaussian (*σ* = 18) | **0,37** | 0,41 | 0,48 | 0,76† |
 | Cahaya rendah (× 0,38) | **0,31** | 0,36 | 0,42 | 0,57 |
 | JPEG (kualitas 20) | 0,50 | **0,46** | 0,53 | 0,94 |
-| Kabut (t = 0,5) | **0,32** | 0,37 | 0,44 | 0,60 |
+| Kabut (*t* = 0,5) | **0,32** | 0,37 | 0,44 | 0,60 |
 
 † YOLO11 dilatih tanpa augmentasi noise.
 
@@ -317,7 +323,7 @@ Table: Tabel 10. Profil keempat model pada dimensi evaluasi (rata-rata tiga seed
 | Kecepatan, L4 (FPS) | 48 | 50 | 127 | 64 |
 | Risiko utama | Lebih banyak luput daripada UNet-EffNet pada blur dan kompresi | Akurasi bersih lebih rendah | Kerusakan terlewat pada citra blur | Runtuh pada kompresi; pelatihan tidak stabil |
 
-Tabel 11 menerjemahkan profil tersebut ke skenario inspeksi yang umum. Setiap skenario dipasangkan dengan kondisi uji yang paling mewakili degradasi yang diperkirakan, pada tingkat keparahan 2 (motion blur 9 px, kualitas JPEG 30, intensitas × 0,5, noise σ = 12). Pemetaan ini adalah asumsi: tingkat keparahan sebenarnya bergantung pada kamera, wahana, dan rantai transmisi, dan perlu diukur untuk setiap proyek.
+Tabel 11 menerjemahkan profil tersebut ke skenario inspeksi yang umum. Setiap skenario dipasangkan dengan kondisi uji yang paling mewakili degradasi yang diperkirakan, pada tingkat keparahan 2 (motion blur 9 px, kualitas JPEG 30, intensitas × 0,5, noise *σ* = 12). Pemetaan ini adalah asumsi: tingkat keparahan sebenarnya bergantung pada kamera, wahana, dan rantai transmisi, dan perlu diukur untuk setiap proyek.
 
 Table: Tabel 11. Skenario inspeksi, kondisi uji yang mewakilinya, dan hasilnya (rata-rata tiga seed). Model yang diunggulkan: laju luput tanpa tumpang tindih terendah atau mIoU tertinggi menurut aturan klaim.
 
@@ -330,7 +336,7 @@ Table: Tabel 11. Skenario inspeksi, kondisi uji yang mewakilinya, dan hasilnya (
 
 SF = SegFormer, UNet = UNet-EffNet, DLV = DeepLabV3+, YOLO = YOLO11. † YOLO11 dilatih tanpa augmentasi noise.
 
-Baris terakhir paling penting untuk praktik: ketika motion blur, cahaya rendah, dan kompresi bergabung, tidak ada model dalam penelitian ini yang menemukan bahkan sepertiga kerusakan kritis, sehingga solusinya terletak pada pengambilan gambar (penerbangan lebih lambat, pencahayaan, kompresi lebih rendah), bukan pada pilihan model.
+Baris terakhir paling penting untuk praktik: ketika motion blur, cahaya rendah, dan kompresi bergabung pada tingkat 2 atau 3, tidak ada model dalam penelitian ini yang menemukan bahkan sepertiga kerusakan kritis, sehingga solusinya terletak pada pengambilan gambar (penerbangan lebih lambat, pencahayaan, kompresi lebih rendah), bukan pada pilihan model.
 
 Tabel 12 meringkas penelitian ini menjadi usulan protokol yang dapat diterapkan pemilik aset atau kontraktor inspeksi sebelum menerapkan model segmentasi apa pun, termasuk model yang tidak diuji di sini. Protokol ini menetapkan apa yang diukur dan bagaimana memutuskan; batas toleransi, seperti laju luput yang dapat diterima, ditetapkan oleh pemilik aset, karena bergantung pada tujuan inspeksi dan biaya cacat yang terlewat.
 
@@ -361,7 +367,7 @@ Semua langkah dapat dijalankan dengan kode yang dirilis pada citra milik pemilik
 
 ## 6. Kesimpulan
 
-Empat model siap pakai masing-masing dilatih tiga kali pada DACL10k dan diuji pada citra terganggu serta dua dataset berlabel independen. Peringkat DACL10k stabil di dalam benchmark tetapi hanya sebagian bertahan di luar: SegFormer tetap terbaik pada data korosi tetapi seri dengan dua CNN pada S2DS. Ketahanan tidak mengikuti akurasi: pada kompresi JPEG UNet-EffNet mengungguli SegFormer dan YOLO11 gagal, sedangkan pada blur DeepLabV3+ kehilangan sebagian besar keluarannya. Gangguan gabungan lebih buruk daripada gangguan tunggal mana pun, dan ketika motion blur, cahaya rendah, dan kompresi bergabung, tidak ada model yang menemukan bahkan sepertiga kerusakan kritis, sehingga solusinya di situ adalah pengambilan gambar yang lebih baik, bukan model lain. Pada motion blur dengan kompresi, mIoU UNet-EffNet dan SegFormer sama, tetapi UNet-EffNet membiarkan lebih sedikit kerusakan kritis tidak tersentuh. Ambang yang disetel tidak dapat dipindahkan, karena akurasi datar terhadap ambang pada data sumber dan mencapai puncak di tempat lain pada S2DS, dan satu seed sudah cukup untuk menghasilkan dua kesimpulan yang keliru. Tumpang tindih adegan di dalam pembagian DACL10k tingkat citra yang terstratifikasi menggelembungkan skor kurang dari 0,01 mIoU tanpa mengubah peringkat. Untuk inspeksi jembatan, kami mengusulkan protokol penerimaan pada Tabel 12: saring model pada benchmark dengan sedikitnya tiga seed, uji model pada degradasi gabungan dari rantai pengambilan gambar yang direncanakan dengan laju luput kerusakan kritis sebagai ukuran utama, tetapkan ambang pada sampel lokal berlabel, dan audit pembagian data terhadap tumpang tindih adegan.
+Empat model siap pakai masing-masing dilatih tiga kali pada DACL10k dan diuji pada citra terganggu serta dua dataset berlabel independen. Peringkat DACL10k stabil di dalam benchmark tetapi hanya sebagian bertahan di luar: SegFormer tetap terbaik pada data korosi tetapi seri dengan dua CNN pada S2DS. Ketahanan tidak mengikuti akurasi: pada kompresi JPEG UNet-EffNet mengungguli SegFormer dan YOLO11 gagal, sedangkan pada blur DeepLabV3+ kehilangan sebagian besar keluarannya. Gangguan gabungan lebih buruk daripada gangguan tunggal mana pun, dan ketika motion blur, cahaya rendah, dan kompresi bergabung pada tingkat 2 atau 3, tidak ada model yang menemukan bahkan sepertiga kerusakan kritis, sehingga solusinya di situ adalah pengambilan gambar yang lebih baik, bukan model lain. Pada motion blur dengan kompresi, mIoU UNet-EffNet dan SegFormer sama, tetapi UNet-EffNet membiarkan lebih sedikit kerusakan kritis tidak tersentuh. Ambang yang disetel tidak dapat dipindahkan, karena akurasi datar terhadap ambang pada data sumber dan mencapai puncak di tempat lain pada S2DS, dan satu seed sudah cukup untuk menghasilkan dua kesimpulan yang keliru. Tumpang tindih adegan di dalam pembagian DACL10k tingkat citra yang terstratifikasi menggelembungkan skor kurang dari 0,01 mIoU tanpa mengubah peringkat. Untuk inspeksi jembatan, kami mengusulkan protokol penerimaan pada Tabel 12: saring model pada benchmark dengan sedikitnya tiga seed, uji model pada degradasi gabungan dari rantai pengambilan gambar yang direncanakan dengan laju luput kerusakan kritis sebagai ukuran utama, tetapkan ambang pada sampel lokal berlabel, dan audit pembagian data terhadap tumpang tindih adegan.
 
 ## Kontribusi penulis (CRediT)
 
@@ -379,13 +385,13 @@ Penelitian ini tidak menerima hibah khusus dari lembaga pendanaan di sektor publ
 
 Kode (termasuk skrip gangguan gabungan, kerusakan kritis yang terlewat, dan kurva ambang yang diperlukan untuk menjalankan protokol penerimaan), manifest pembagian data, metrik model terlatih, dan keluaran audit kebocoran tersedia di https://github.com/rismayana/bridge-benchmark-cv. DACL10k dan dataset kondisi korosi tersedia untuk umum dari penulisnya. S2DS tersedia dari penulisnya untuk penggunaan akademik dan tidak didistribusikan ulang.
 
-## Ucapan terima kasih
-
-*Diisi: kolaborator yang menjalankan sesi pelatihan, jika tidak tercantum sebagai penulis.*
-
 ## Pernyataan penggunaan AI generatif dan teknologi berbantuan AI dalam penyusunan naskah
 
 Selama penyusunan karya ini, para penulis menggunakan Claude (Anthropic) untuk menyusun draf dan menyunting teks serta kode analisis. Setelah menggunakan alat ini, para penulis meninjau dan menyunting isi sesuai kebutuhan dan bertanggung jawab penuh atas isi artikel yang diterbitkan.
+
+## Ucapan terima kasih
+
+*Diisi: kolaborator yang menjalankan sesi pelatihan, jika tidak tercantum sebagai penulis.*
 
 ## Daftar pustaka
 

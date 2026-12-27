@@ -72,3 +72,6 @@ notebooks/colab_2_training\[*\].ipynb
 # ── Hasil uji cepat dan file kunci Office ───────────────────────────
 outputs/*_quicktest/
 ~$*
+
+# file gambar unggahan AiC (besar, dibuat ulang oleh paper/make_figures.py)
+paper/figures_submit/

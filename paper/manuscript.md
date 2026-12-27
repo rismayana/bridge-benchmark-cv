@@ -2,14 +2,14 @@
 
 ## Abstract
 
-Bridge damage segmentation models are ranked by benchmark accuracy, but inspection needs reliability under degraded capture and on new data. Four off-the-shelf models (SegFormer-B2, UNet-EfficientNet-B4, DeepLabV3+, YOLO11-seg) were trained with three seeds each on DACL10k, tested under six single and three compound synthetic corruptions, scored for critical damage missed entirely and, without retraining, tested on two independently labeled datasets. Differences were claimed only if Holm-significant and consistent across seeds. SegFormer led on DACL10k (mean IoU 0.444) and corrosion images but not on S2DS. Robustness did not follow accuracy: under combined motion blur and JPEG, UNet-EfficientNet matched SegFormer in mIoU yet missed fewer critical defects, and blur removed most DeepLabV3+ predictions. Compound corruptions hurt more than their worst component; with three combined, no model found a third of critical damage. Tuned thresholds did not transfer, and one seed reversed two conclusions. The results are condensed into a proposed pre-deployment acceptance protocol.
+Bridge damage segmentation models are ranked by benchmark accuracy, but inspection needs reliability under degraded capture and on new data. Four off-the-shelf models (SegFormer-B2, UNet-EfficientNet-B4, DeepLabV3+, YOLO11-seg) were trained with three seeds each on DACL10k, tested under six single and three compound synthetic corruptions, scored for critical damage missed entirely and, without retraining, tested on two independently labeled datasets. Differences were claimed only if Holm-significant and consistent across seeds. SegFormer led on DACL10k (mean IoU 0.444) and corrosion images but not S2DS. Robustness did not follow accuracy: under motion blur plus JPEG, UNet-EfficientNet matched SegFormer in mean IoU yet missed fewer critical defects, and blur removed most DeepLabV3+ predictions. Compound corruptions hurt more than their worst component; with all three at severity 2–3, no model found a third of critical damage. Tuned thresholds did not transfer, and one seed reversed two conclusions. The results form a proposed pre-deployment acceptance protocol.
 
 ## Highlights
 
 - Four segmentation models, three seeds each, tested on DACL10k and two independently labeled datasets
 - The DACL10k ranking held on corrosion images, but SegFormer's lead vanished on S2DS
 - Under motion blur plus JPEG, UNet-EffNet matched SegFormer in mIoU but missed fewer critical defects
-- Combined corruptions hurt more than their worst component; with three, no model found a third of critical damage
+- Combined corruptions hurt more than any one alone; with all three at severity 2–3, no model found a third of critical damage
 - A proposed pre-deployment acceptance protocol turns benchmark results into model choices
 
 ## Keywords
@@ -65,6 +65,8 @@ A third risk lies in the evaluation itself. Rankings of image analysis methods c
 
 ### 2.6 Position of this study
 
+Table 1 summarizes how recent DACL10k studies evaluated their models.
+
 Table: Table 1. Evaluation practice in recent DACL10k studies.
 
 | Study | Seeds and tests | Corruptions | External datasets | Leakage check | Speed on one GPU |
@@ -97,6 +99,8 @@ About 20% of labeled pixels carry two or more classes, for example rust on expos
 
 ### 3.2 Models
 
+Table 2 lists the four models compared.
+
 Table: Table 2. Models compared.
 
 | Model | Backbone | Pretrained on | Parameters |
@@ -106,9 +110,11 @@ Table: Table 2. Models compared.
 | UNet [@ronneberger2015] | EfficientNet-B4 [@tan2019] | ImageNet (classification) | 20.2 M |
 | YOLO11m-seg [@jocher2024] | YOLO11m | COCO (instance segmentation) [@lin2014] | 22.4 M |
 
-The four models cover one Transformer, two CNN encoder–decoders and one instance segmentation model, all small enough for one consumer GPU. Each keeps its standard pretrained weights, as a practitioner would use it; we treat the pretraining source as part of each off-the-shelf package (see Limitations).
+The four models cover one Transformer, two CNN encoder–decoders and one instance segmentation model, all small enough for one consumer GPU. Each keeps its standard pretrained weights, as a practitioner would use it; we treat the pretraining source as part of each off-the-shelf package (see Section 5.7).
 
 ### 3.3 Training
+
+Table 3 lists the training settings.
 
 Table: Table 3. Training settings.
 
@@ -123,13 +129,13 @@ Table: Table 3. Training settings.
 | Precision | mixed (AMP) |
 | Seeds | 42, 123, 456 |
 
-The PyTorch models used Albumentations [@buslaev2020] with flips, 90° rotation, brightness and contrast (±0.3), color jitter and Gaussian/ISO noise (p = 0.2), without blur. YOLO11 used the Ultralytics defaults (mosaic, HSV, translation, scaling, flips) without noise. YOLO11 masks were trained with overlap_mask = False so that overlapping instances are kept; at test time instances of the same class are merged into one class mask. The model with the best validation mIoU was kept. Training ran on single NVIDIA T4 or L4 GPUs in Google Colab.
+The PyTorch models used Albumentations [@buslaev2020] with flips, 90° rotation, brightness and contrast (±0.3), color jitter and Gaussian/ISO noise (*p* = 0.2), without blur. YOLO11 used the Ultralytics defaults (mosaic, HSV, translation, scaling, flips) without noise. YOLO11 masks were trained with overlap_mask = False so that overlapping instances are kept; at test time instances of the same class are merged into one class mask. The model with the best validation mIoU was kept. Training ran on single NVIDIA T4 or L4 GPUs in Google Colab.
 
 ### 3.4 Evaluation
 
 **Accuracy.** Per-class IoU, F1, precision and recall, computed from true positives, false positives and false negatives accumulated over all test pixels (dataset level) and then averaged over the 19 classes, and a false-alarm rate: the share of unlabeled pixels predicted as any class. Default thresholds are 0.5 (PyTorch) and 0.25 confidence (YOLO11).
 
-**Robustness.** Following corruption benchmarks for classification and segmentation [@hendrycks2019; @kamann2020], test images were degraded by six corruptions at five severities each, chosen to mimic field capture (Fig. 2): Gaussian blur (σ = 1, 2, 3, 4, 6 px; defocus), motion blur (line kernel of 5, 9, 15, 21, 31 px at a random angle; camera or drone motion), Gaussian noise (σ = 8, 12, 18, 26, 38 on the 0–255 scale; sensor noise), low light (intensity scaled by 0.65, 0.50, 0.38, 0.28, 0.20; shade under the deck), JPEG compression (quality 50, 30, 20, 12, 7; a proxy for video and transmission compression) and haze (transmission 0.8, 0.65, 0.5, 0.4, 0.3 with a vertical gradient). Corruptions were applied after resizing to 512 px. The random part of each corruption (noise pattern, motion angle, haze direction) was fixed per image, keyed on the image content, so every model saw identical inputs and severity increased monotonically. Each corruption is summarized by the mean mIoU over its five severities and by retention, the mean over severities of mIoU divided by clean mIoU. An earlier single-severity test (blur kernel 7–11, noise variance 80–150, brightness ±0.5 with contrast ±0.4) is reported as a consistency check.
+**Robustness.** Following corruption benchmarks for classification and segmentation [@hendrycks2019; @kamann2020], test images were degraded by six corruptions at five severities each, chosen to mimic field capture (Fig. 2): Gaussian blur (*σ* = 1, 2, 3, 4, 6 px; defocus), motion blur (line kernel of 5, 9, 15, 21, 31 px at a random angle; camera or drone motion), Gaussian noise (*σ* = 8, 12, 18, 26, 38 on the 0–255 scale; sensor noise), low light (intensity scaled by 0.65, 0.50, 0.38, 0.28, 0.20; shade under the deck), JPEG compression (quality 50, 30, 20, 12, 7; a proxy for video and transmission compression) and haze (transmission 0.8, 0.65, 0.5, 0.4, 0.3 with a vertical gradient). Corruptions were applied after resizing to 512 px. The random part of each corruption (noise pattern, motion angle, haze direction) was fixed per image, keyed on the image content, so every model saw identical inputs and severity increased monotonically. Each corruption is summarized by the mean mIoU over its five severities and by retention, the mean over severities of mIoU divided by clean mIoU. An earlier single-severity test (blur kernel 7–11, noise variance 80–150, brightness ±0.5 with contrast ±0.4) is reported as a consistency check.
 
 **Compound corruptions.** Field images often suffer several degradations at once. Three combinations were tested at severities 1–3: motion blur + JPEG (a moving camera with compressed video), low light + Gaussian noise (shade under the deck, where the sensor raises gain) and motion blur + low light + JPEG. The components were applied in that order, each at the same severity and with the same random pattern as in the single-corruption test, so that a compound result can be compared directly with its worst component applied alone.
 
@@ -196,11 +202,11 @@ Table: Table 6. Retention per corruption: mean over severities 1–5 of mIoU div
 
 ![Fig. 4. mIoU against corruption severity (mean of three seeds; bands are 95% bootstrap intervals over images).](figures/fig4_robustness_curves.png)
 
-Three results meet the claim rule and change how the clean ranking should be read. First, under JPEG compression UNet-EffNet retained 0.77 of its clean mIoU against 0.68 for SegFormer (difference 0.088, 95% CI 0.069–0.105), and its mean mIoU over severities was higher (0.323 vs 0.303); at quality 7 the gap was 0.193 vs 0.132. Second, YOLO11 collapsed under compression, from 0.277 mIoU at quality 50 to 0.008 at quality 7; this cannot be explained by its missing noise augmentation. Third, DeepLabV3+, third in clean accuracy, had the lowest retention under Gaussian blur (0.26, below YOLO11 at 0.36) and lost 69% of its mIoU already at σ = 2.
+Three results meet the claim rule and change how the clean ranking should be read. First, under JPEG compression UNet-EffNet retained 0.77 of its clean mIoU against 0.68 for SegFormer (difference 0.088, 95% CI 0.069–0.105), and its mean mIoU over severities was higher (0.323 vs 0.303); at quality 7 the gap was 0.193 vs 0.132. Second, YOLO11 collapsed under compression, from 0.277 mIoU at quality 50 to 0.008 at quality 7; this cannot be explained by its missing noise augmentation. Third, DeepLabV3+, third in clean accuracy, had the lowest retention under Gaussian blur (0.26, below YOLO11 at 0.36) and lost 69% of its mIoU already at *σ* = 2.
 
 Other differences did not meet the rule. Under motion blur SegFormer and UNet-EffNet were tied (mean mIoU difference −0.007, 95% CI −0.015 to 0.001). Their retention under both blurs differed in the pooled test but changed sign between seeds, so no claim is made. Under low light, YOLO11 retained as much as SegFormer and UNet-EffNet, while DeepLabV3+ lost the most.
 
-The loss under blur was a loss of output. Averaged over three seeds, the false-alarm rate of DeepLabV3+ fell from 0.116 on clean images to 0.024 at σ = 2 and 0.007 at σ = 3, while SegFormer and UNet-EffNet stayed between 0.07 and 0.11: DeepLabV3+ almost stopped predicting damage rather than predicting it wrongly. The earlier single-severity test agreed (blur kernel 7–11: DeepLabV3+ 0.402 to 0.165). The large YOLO11 drop under noise is confounded by training augmentation, since only the PyTorch models saw noise during training, so we do not compare noise robustness across the two groups.
+The loss under blur was a loss of output. Averaged over three seeds, the false-alarm rate of DeepLabV3+ fell from 0.116 on clean images to 0.024 at *σ* = 2 and 0.007 at *σ* = 3, while SegFormer and UNet-EffNet stayed between 0.07 and 0.11: DeepLabV3+ almost stopped predicting damage rather than predicting it wrongly. The earlier single-severity test agreed (blur kernel 7–11: DeepLabV3+ 0.402 to 0.165). The large YOLO11 drop under noise is confounded by training augmentation, since only the PyTorch models saw noise during training, so we do not compare noise robustness across the two groups.
 
 **Compound corruptions.** Combined corruptions were worse than their worst component alone in 34 of 36 model–condition cases (Fig. 5). Under low light + noise at severity 3, SegFormer fell to 0.247 mIoU, while its worse component alone left 0.408; with all three corruptions at severity 3 no model kept more than 0.057. The two exceptions were DeepLabV3+ under motion blur + JPEG at severities 1–2, where blur alone had already removed most of its predictions. SegFormer and UNet-EffNet stayed ahead of DeepLabV3+ and YOLO11 in every compound condition. Between the two, SegFormer was higher under low light + noise (0.040 at severity 2, 95% CI 0.028–0.052), while under the two combinations with motion blur they were tied (difference at most 0.019 and not consistent across seeds). YOLO11 lost half its mIoU already at low light + noise severity 1 (0.175), which again reflects its missing noise augmentation.
 
@@ -213,12 +219,12 @@ Table: Table 7. Zero-overlap miss rate: share of critical-damage image–class p
 | Condition | SegFormer | UNet-EffNet | DeepLabV3+ | YOLO11 |
 | --- | --- | --- | --- | --- |
 | Clean | **0.30** | 0.35 | 0.37 | 0.54 |
-| Gaussian blur (σ = 3 px) | **0.73** | 0.76 | 0.93 | 0.96 |
+| Gaussian blur (*σ* = 3 px) | **0.73** | 0.76 | 0.93 | 0.96 |
 | Motion blur (15 px) | 0.79 | **0.73** | 0.92 | 0.99 |
-| Gaussian noise (σ = 18) | **0.37** | 0.41 | 0.48 | 0.76† |
+| Gaussian noise (*σ* = 18) | **0.37** | 0.41 | 0.48 | 0.76† |
 | Low light (× 0.38) | **0.31** | 0.36 | 0.42 | 0.57 |
 | JPEG (quality 20) | 0.50 | **0.46** | 0.53 | 0.94 |
-| Haze (t = 0.5) | **0.32** | 0.37 | 0.44 | 0.60 |
+| Haze (*t* = 0.5) | **0.32** | 0.37 | 0.44 | 0.60 |
 
 † YOLO11 was trained without noise augmentation.
 
@@ -317,7 +323,7 @@ Table: Table 10. Profile of the four models across the evaluation dimensions (me
 | Speed, L4 (FPS) | 48 | 50 | 127 | 64 |
 | Main risk | More zero-overlap misses than UNet-EffNet under blur plus compression | Lower clean accuracy | Missed damage on blurred images | Collapse under compression; variable training |
 
-Table 11 translates the profile into typical inspection scenarios. Each scenario is matched to the test condition that best represents its expected degradations, at severity 2 (motion blur 9 px, JPEG quality 30, intensity × 0.5, noise σ = 12). The mapping is an assumption: the actual severities depend on the camera, platform and transmission chain, and should be measured for a given project.
+Table 11 translates the profile into typical inspection scenarios. Each scenario is matched to the test condition that best represents its expected degradations, at severity 2 (motion blur 9 px, JPEG quality 30, intensity × 0.5, noise *σ* = 12). The mapping is an assumption: the actual severities depend on the camera, platform and transmission chain, and should be measured for a given project.
 
 Table: Table 11. Inspection scenarios, the test condition used to represent them, and the results (mean of three seeds). Model favored: lowest zero-overlap miss rate or highest mIoU under the claim rule.
 
@@ -330,7 +336,7 @@ Table: Table 11. Inspection scenarios, the test condition used to represent them
 
 SF = SegFormer, UNet = UNet-EffNet, DLV = DeepLabV3+, YOLO = YOLO11. † YOLO11 was trained without noise augmentation.
 
-The last row is the most important for practice: when motion blur, low light and compression combine, no model in this study found even a third of the critical damage, so the remedy lies in the capture (slower flight, lighting, lower compression), not in the choice of model.
+The last row is the most important for practice: when motion blur, low light and compression combine at severity 2 or 3, no model in this study found even a third of the critical damage, so the remedy lies in the capture (slower flight, lighting, lower compression), not in the choice of model.
 
 Table 12 condenses the study into a proposed protocol that an asset owner or inspection contractor can apply before deploying any segmentation model, including models not tested here. The protocol fixes what to measure and how to decide; the tolerances, such as the acceptable miss rate, are for the owner to set, because they depend on the inspection purpose and the cost of a missed defect.
 
@@ -361,7 +367,7 @@ All steps can be run with the released code on the owner's images, given a small
 
 ## 6. Conclusion
 
-Four off-the-shelf models were trained three times each on DACL10k and tested on corrupted images and two independently labeled datasets. The DACL10k ranking was stable within the benchmark but only partly transferable: SegFormer stayed best on corrosion but was tied with two CNNs on S2DS. Robustness did not follow accuracy: under JPEG compression UNet-EffNet outranked SegFormer and YOLO11 failed, and under blur DeepLabV3+ lost most of its output. Compound corruptions were worse than any single one, and with motion blur, low light and compression combined no model found even a third of the critical damage, so better capture, not another model, is the remedy there. Under motion blur with compression, UNet-EffNet and SegFormer had the same mIoU, but UNet-EffNet left less critical damage untouched. Tuned thresholds did not transfer, because accuracy was flat over thresholds on the source data and peaked elsewhere on S2DS, and one seed was enough to produce two wrong conclusions. Scene overlap inside the stratified image-level DACL10k split inflated scores by under 0.01 mIoU without changing the ranking. For bridge inspection, we propose the acceptance protocol of Table 12: shortlist models on the benchmark with at least three seeds, test them under the combined degradations of the planned capture chain with the critical-damage miss rate as the main measure, set the threshold on a labeled local sample, and audit the split for scene overlap.
+Four off-the-shelf models were trained three times each on DACL10k and tested on corrupted images and two independently labeled datasets. The DACL10k ranking was stable within the benchmark but only partly transferable: SegFormer stayed best on corrosion but was tied with two CNNs on S2DS. Robustness did not follow accuracy: under JPEG compression UNet-EffNet outranked SegFormer and YOLO11 failed, and under blur DeepLabV3+ lost most of its output. Compound corruptions were worse than any single one, and with motion blur, low light and compression combined at severity 2 or 3 no model found even a third of the critical damage, so better capture, not another model, is the remedy there. Under motion blur with compression, UNet-EffNet and SegFormer had the same mIoU, but UNet-EffNet left less critical damage untouched. Tuned thresholds did not transfer, because accuracy was flat over thresholds on the source data and peaked elsewhere on S2DS, and one seed was enough to produce two wrong conclusions. Scene overlap inside the stratified image-level DACL10k split inflated scores by under 0.01 mIoU without changing the ranking. For bridge inspection, we propose the acceptance protocol of Table 12: shortlist models on the benchmark with at least three seeds, test them under the combined degradations of the planned capture chain with the critical-damage miss rate as the main measure, set the threshold on a labeled local sample, and audit the split for scene overlap.
 
 ## CRediT authorship contribution statement
 
@@ -379,13 +385,13 @@ This research did not receive any specific grant from funding agencies in the pu
 
 Code (including the scripts for compound corruptions, missed critical damage and threshold curves needed to run the acceptance protocol), data split manifests, trained-model metrics and leakage-audit outputs are available at https://github.com/rismayana/bridge-benchmark-cv. DACL10k and the corrosion condition-state dataset are publicly available from their authors. S2DS is available from its authors for academic use and is not redistributed.
 
-## Acknowledgements
-
-*To fill: collaborators who ran training sessions, if not listed as authors.*
-
 ## Declaration of generative AI and AI-assisted technologies in the manuscript preparation process
 
 During the preparation of this work the authors used Claude (Anthropic) to draft and edit text and analysis code. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
+
+## Acknowledgments
+
+*To fill: collaborators who ran training sessions, if not listed as authors.*
 
 ## References
 
