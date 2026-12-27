@@ -4,6 +4,8 @@
     python paper/build_docx.py
 
 Hasil: paper/manuscript_AiC.docx dan paper/highlights_AiC.docx
+Versi bahasa Indonesia (dari paper/manuscript_id.md):
+    python paper/build_docx.py id      -> paper/manuscript_id.docx
 Format: Times New Roman 12 pt, spasi ganda, nomor baris berlanjut, nomor halaman,
 gambar dan tabel di dalam teks dekat rujukan pertamanya.
 """
@@ -25,6 +27,19 @@ MD = PAPER / "manuscript.md"
 REFS = PAPER / "references.json"   # kunci -> teks referensi terverifikasi (Crossref/arXiv/DataCite)
 OUT = PAPER / "manuscript_AiC.docx"
 FONT = "Times New Roman"
+LANG = "en"
+TXT = {
+    "en": {"authors": ("Aris Haris Rismayanaᵃ,*, Ari Sudrajatᵃ, Ade Yulianaᵃ, Novita Lestari Anggreiniᵃ", "ᵃ Politeknik TEDC Bandung, Jl. Politeknik–Pesantren Km 2, Cibabat, Cimahi Utara, Cimahi 40513, Indonesia",
+                       "* Corresponding author. E-mail: rismayana@poltektedc.ac.id"),
+           "break": ("1. Introduction", "References"),
+           "t5": "Table 5. Per-class IoU on the DACL10k test split (mean of three seeds, default thresholds). Best per row in bold.",
+           "class": "Class", "object": " (object)", "mean": "mIoU (mean)", "dec": "."},
+    "id": {"authors": ("Aris Haris Rismayanaᵃ,*, Ari Sudrajatᵃ, Ade Yulianaᵃ, Novita Lestari Anggreiniᵃ", "ᵃ Politeknik TEDC Bandung, Jl. Politeknik–Pesantren Km 2, Cibabat, Cimahi Utara, Cimahi 40513, Indonesia",
+                       "* Penulis korespondensi. Surel: rismayana@poltektedc.ac.id"),
+           "break": ("1. Pendahuluan", "Daftar pustaka"),
+           "t5": "Tabel 5. IoU per kelas pada pembagian uji DACL10k (rata-rata tiga seed, ambang bawaan). Nilai terbaik per baris dicetak tebal.",
+           "class": "Kelas", "object": " (objek)", "mean": "mIoU (rata-rata)", "dec": ","},
+}
 FIG_WIDTH = {"fig1": 16.5, "fig2": 16.5, "fig3": 15.0, "fig4": 16.5, "fig5": 16.5, "fig6": 13.0,
              "fig7": 16.5, "fig8": 9.0}
 
@@ -105,7 +120,7 @@ def caption(doc, text, before=False):
     p.paragraph_format.space_before = Pt(4 if before else 6)
     p.paragraph_format.space_after = Pt(6 if before else 12)
     p.paragraph_format.keep_with_next = before
-    m = re.match(r"((?:Table|Fig\.) \d+\.)(.*)", text)
+    m = re.match(r"((?:Table|Fig\.|Tabel|Gambar) \d+\.)(.*)", text)
     if m:
         r = p.add_run(m.group(1)); r.bold = True; r.font.size = Pt(10)
         add_inline(p, m.group(2), size=10)
@@ -152,14 +167,16 @@ def add_table(doc, rows):
 def per_class_rows():
     d = pd.read_csv(ROOT / "outputs" / "results" / "benchmark_per_class_iou.csv", index_col=0)
     cols = ["segformer", "unet_effnet", "deeplabv3", "yolov11"]
-    rows = [["Class", "SegFormer", "UNet-EffNet", "DeepLabV3+", "YOLO11"]]
+    T = TXT[LANG]
+    rows = [[T["class"], "SegFormer", "UNet-EffNet", "DeepLabV3+", "YOLO11"]]
     objects = {"bearing", "drainage", "expansion joint", "protective equipment", "joint tape", "restformwork"}
     order = [c for c in d.index if c != "MEAN" and c not in objects] + sorted(objects)
     for c in order + ["MEAN"]:
         vals = d.loc[c, cols].astype(float)
         best = vals.max()
-        name = "mIoU (mean)" if c == "MEAN" else (c + (" (object)" if c in objects else ""))
-        rows.append([name] + [f"**{v:.3f}**" if v == best else f"{v:.3f}" for v in vals])
+        name = T["mean"] if c == "MEAN" else (c + (T["object"] if c in objects else ""))
+        fmt = [f"{v:.3f}".replace(".", T["dec"]) for v in vals]
+        rows.append([name] + [f"**{x}**" if v == best else x for x, v in zip(fmt, vals)])
     return rows
 
 
@@ -213,10 +230,7 @@ def build():
     title = lines[0].lstrip("# ").strip()
     p = doc.add_paragraph(style="Title"); add_inline(p, title)
     p.alignment = WD_ALIGN_PARAGRAPH.LEFT
-    for txt in ("[Author 1]ᵃ, [Author 2]ᵇ, [Author 3]ᵃ,*",
-                "ᵃ [Affiliation, address, country]",
-                "ᵇ [Affiliation, address, country]",
-                "* Corresponding author. E-mail: [address]"):
+    for txt in TXT[LANG]["authors"]:
         p = doc.add_paragraph(); add_inline(p, txt)
         p.paragraph_format.line_spacing = 1.5
     i = 1
@@ -246,13 +260,13 @@ def build():
             doc.add_heading(s[4:], level=3)
         elif s.startswith("## "):
             head = s[3:]
-            if head == "1. Introduction" or head == "References":
+            if head in TXT[LANG]["break"]:
                 doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
             doc.add_heading(head, level=2 if head[0].isdigit() else 2)
         elif s.startswith("Table: "):
             pending_caption = s[7:]
         elif s == "[[TABLE_PER_CLASS]]":
-            caption(doc, "Table 5. Per-class IoU on the DACL10k test split (mean of three seeds, default thresholds). Best per row in bold.", before=True)
+            caption(doc, TXT[LANG]["t5"], before=True)
             add_table(doc, per_class_rows())
         elif s.startswith("!["):
             m = re.match(r"!\[(.*)\]\((.*)\)", s)
@@ -302,5 +316,10 @@ def build_highlights():
 
 
 if __name__ == "__main__":
-    build()
-    build_highlights()
+    import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "id":
+        LANG, MD, OUT = "id", PAPER / "manuscript_id.md", PAPER / "manuscript_id.docx"
+        build()
+    else:
+        build()
+        build_highlights()

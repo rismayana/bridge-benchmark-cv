@@ -32,7 +32,7 @@ This study audits four off-the-shelf model families that a practitioner could tr
 Our contributions are:
 
 1. A controlled multi-label benchmark of four model families with three seeds, tested under six corruptions at five severities and three compound corruptions, with a paired image-level bootstrap with Holm correction, and a claim rule that also requires the same direction in every seed.
-2. A test without retraining on two independently labeled datasets, S2DS and a corrosion condition-state dataset, showing that the DACL10k ranking transfers only partly and that tuned thresholds do not transfer.
+2. A test without retraining on two independently labeled datasets, S2DS and a corrosion condition-state dataset: the DACL10k ranking transferred only partly, and tuned thresholds did not transfer.
 3. A leakage audit by local-feature retrieval and geometric verification with positive controls, applied both between datasets and within the DACL10k split, with the effect of overlap on mIoU quantified.
 4. Model throughput measured for all models on one GPU, from input tensor to the class masks.
 5. A zero-overlap miss rate for critical damage (cracks, exposed rebars, spalling) next to mIoU, and a proposed pre-deployment acceptance protocol that turns the results into model choices for inspection scenarios, with the evaluation code released for reuse.
@@ -288,7 +288,7 @@ Two further results show that single-corruption mIoU understates the field risk.
 
 Threshold tuning on the source validation split is common practice, but here the optimum moved by up to 0.15 between seeds of the same model while validation mIoU stayed flat, and the tuned values hurt S2DS. The threshold curves explain this: on the source data IoU is flat over a wide range, so the tuned optimum is poorly determined, while on S2DS the best threshold lay at the end of the grid, far from every tuned value. A threshold is a property of the data as much as of the model. We therefore recommend reporting results at a default threshold alongside tuned ones, and setting the threshold on a labeled sample of the target images rather than carrying it over from the source.
 
-Three seeds were enough to reverse two conclusions and to confirm one small difference. Ma et al. [@ma2026] found the same pattern for a proposed module, and Bouthillier et al. [@bouthillier2021] show that such seed variance is common across machine learning benchmarks. Single-run differences of one or two mIoU points on DACL10k should be treated as unconfirmed.
+Three seeds were enough to reverse two conclusions and to confirm one small difference. Ma et al. [@ma2026] found the same pattern for a proposed module, and Bouthillier et al. [@bouthillier2021] show that such seed variance is common across machine learning benchmarks. On DACL10k, a single-run difference of one or two mIoU points is not enough to rank two models.
 
 ### 5.4 Leakage
 
@@ -361,7 +361,7 @@ All steps can be run with the released code on the owner's images, given a small
 
 ## 6. Conclusion
 
-Four off-the-shelf models were trained three times each on DACL10k and tested on corrupted images and two independently labeled datasets. The DACL10k ranking was stable within the benchmark but only partly transferable: SegFormer stayed best on corrosion but was tied with two CNNs on S2DS. Robustness did not follow accuracy: under JPEG compression UNet-EffNet outranked SegFormer and YOLO11 failed, and under blur DeepLabV3+ lost most of its output. Compound corruptions were worse than any single one, and with motion blur, low light and compression combined no model found even a third of the critical damage, so better capture, not another model, is the remedy there. Under motion blur with compression UNet-EffNet left less critical damage untouched than SegFormer at the same mIoU, showing that the most accurate model is not necessarily the most reliable one for inspection. Tuned thresholds did not transfer, because accuracy was flat over thresholds on the source data and peaked elsewhere on S2DS, and one seed was enough to produce two wrong conclusions. Scene overlap inside the stratified image-level DACL10k split inflated scores by under 0.01 mIoU without changing the ranking. For bridge inspection, we propose the acceptance protocol of Table 12: shortlist models on the benchmark with at least three seeds, test them under the combined degradations of the planned capture chain with the critical-damage miss rate as the main measure, set the threshold on a labeled local sample, and audit the split for scene overlap.
+Four off-the-shelf models were trained three times each on DACL10k and tested on corrupted images and two independently labeled datasets. The DACL10k ranking was stable within the benchmark but only partly transferable: SegFormer stayed best on corrosion but was tied with two CNNs on S2DS. Robustness did not follow accuracy: under JPEG compression UNet-EffNet outranked SegFormer and YOLO11 failed, and under blur DeepLabV3+ lost most of its output. Compound corruptions were worse than any single one, and with motion blur, low light and compression combined no model found even a third of the critical damage, so better capture, not another model, is the remedy there. Under motion blur with compression, UNet-EffNet and SegFormer had the same mIoU, but UNet-EffNet left less critical damage untouched. Tuned thresholds did not transfer, because accuracy was flat over thresholds on the source data and peaked elsewhere on S2DS, and one seed was enough to produce two wrong conclusions. Scene overlap inside the stratified image-level DACL10k split inflated scores by under 0.01 mIoU without changing the ranking. For bridge inspection, we propose the acceptance protocol of Table 12: shortlist models on the benchmark with at least three seeds, test them under the combined degradations of the planned capture chain with the critical-damage miss rate as the main measure, set the threshold on a labeled local sample, and audit the split for scene overlap.
 
 ## CRediT authorship contribution statement
 
@@ -373,11 +373,11 @@ The authors declare that they have no known competing financial interests or per
 
 ## Funding
 
-This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors. *Replace if a grant applies.*
+This research did not receive any specific grant from funding agencies in the public, commercial, or not-for-profit sectors.
 
 ## Data availability
 
-Code (including the scripts for compound corruptions, missed critical damage and threshold curves needed to run the acceptance protocol), data split manifests, trained-model metrics and leakage-audit outputs are available at *[repository link, to add]*. DACL10k and the corrosion condition-state dataset are publicly available from their authors. S2DS is available from its authors for academic use and is not redistributed.
+Code (including the scripts for compound corruptions, missed critical damage and threshold curves needed to run the acceptance protocol), data split manifests, trained-model metrics and leakage-audit outputs are available at https://github.com/rismayana/bridge-benchmark-cv. DACL10k and the corrosion condition-state dataset are publicly available from their authors. S2DS is available from its authors for academic use and is not redistributed.
 
 ## Acknowledgements
 
