@@ -75,3 +75,4 @@ outputs/*_quicktest/
 
 # file gambar unggahan AiC (besar, dibuat ulang oleh paper/make_figures.py)
 paper/figures_submit/
+paper/submission_AiC/

@@ -389,10 +389,6 @@ Code (including the scripts for compound corruptions, missed critical damage and
 
 During the preparation of this work the authors used Claude (Anthropic) to draft and edit text and analysis code. After using this tool, the authors reviewed and edited the content as needed and take full responsibility for the content of the published article.
 
-## Acknowledgments
-
-*To fill: collaborators who ran training sessions, if not listed as authors.*
-
 ## References
 
 <!-- generated from references.json by build_docx.py -->

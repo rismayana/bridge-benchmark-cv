@@ -389,10 +389,6 @@ Kode (termasuk skrip gangguan gabungan, kerusakan kritis yang terlewat, dan kurv
 
 Selama penyusunan karya ini, para penulis menggunakan Claude (Anthropic) untuk menyusun draf dan menyunting teks serta kode analisis. Setelah menggunakan alat ini, para penulis meninjau dan menyunting isi sesuai kebutuhan dan bertanggung jawab penuh atas isi artikel yang diterbitkan.
 
-## Ucapan terima kasih
-
-*Diisi: kolaborator yang menjalankan sesi pelatihan, jika tidak tercantum sebagai penulis.*
-
 ## Daftar pustaka
 
 <!-- generated from references.json by build_docx.py -->

@@ -1,6 +1,6 @@
 # Bridge Benchmark CV
 
-Kode dan hasil untuk naskah *Does the Benchmark Ranking Transfer? A Multi-Seed Audit of Robustness, Cross-Dataset Generalization and Leakage in DACL10k Bridge Damage Segmentation* (sedang disiapkan untuk *Automation in Construction*).
+Kode dan hasil untuk naskah *Does the Benchmark Ranking Transfer? A Multi-Seed Audit of Robustness, Cross-Dataset Generalization and Leakage for Bridge Damage Segmentation on DACL10k* (sedang disiapkan untuk *Automation in Construction*).
 
 Empat model segmentasi dilatih dengan protokol yang sama pada DACL10k (19 kelas, multi-label), masing-masing dengan tiga seed (42, 123, 456). Model lalu diuji di luar akurasi benchmark:
 
