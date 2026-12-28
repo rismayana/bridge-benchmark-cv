@@ -50,7 +50,6 @@ inspeksi jembatan?
 | **RQ2** Ketahanan | Apakah peringkat akurasi bertahan saat gambar mengalami gangguan khas lapangan (blur, noise, pencahayaan)? | Model teratas tetap teratas, tetapi model tengah bisa jatuh drastis: DeepLabV3+ (paling cepat) turun ke 0,165 saat blur, di bawah YOLO11. Perbandingan noise dibatasi ke tiga model PyTorch karena augmentasi YOLO11 berbeda. Uji multi-tingkat (7.3b): pada JPEG peringkat terbalik (UNet > SegFormer) dan YOLO11 runtuh. |
 | **RQ3** Generalisasi lintas dataset | Apakah keunggulan di DACL10k bertahan pada dataset yang dilabeli secara independen, tanpa pelatihan ulang? | Tergantung dataset: keunggulan SegFormer hilang di S2DS tetapi bertahan di data korosi. Ambang yang disetel di DACL10k tidak berpindah ke dataset lain dan tidak stabil antar seed. Tidak ada tumpang tindih S2DS–DACL10k (bagian 7.4b). |
 | **RQ4** Relevansi praktis | Bagaimana keseimbangan akurasi, ketahanan, kecepatan, dan kemampuan menangkap kerusakan berat untuk inspeksi nyata? | Semua model di atas 30 FPS (L4); DeepLabV3+ tercepat tetapi rapuh blur; kerusakan korosi berat lebih jarang terlewat di semua model. |
-| RQ5 (opsional) | Bagaimana model bekerja pada video drone Jembatan Fisabilillah? | Hanya jika video didapat; kualitatif. |
 
 **Kontribusi metodologis (bukan RQ):** benchmark satu seed bisa menyesatkan. Dua
 klaim dari seed 42 gugur ("UNet-EffNet paling tahan blur", "SegFormer unggul di 17
@@ -533,7 +532,6 @@ training) diukur di GPU berbeda dan tidak dipakai.
 | 9 | ~~Commit dan push~~ (`059d3bd`) | – |
 
 Ide yang belum diputuskan:
-- Studi kasus video drone Jembatan Fisabilillah, Batam (tautan video masih diusahakan).
 - UNet dengan encoder MiT-B2 untuk perbandingan CNN vs Transformer yang terkontrol.
 
 ---

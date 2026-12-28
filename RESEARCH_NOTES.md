@@ -51,7 +51,6 @@ bridge inspection?
 | **RQ2** Robustness | Does the accuracy ranking hold when images suffer typical field corruptions (blur, noise, lighting)? | The top model stays on top, but a middle model can fall sharply: DeepLabV3+ (the fastest) drops to 0.165 under blur, below YOLO11. The noise comparison is limited to the three PyTorch models because YOLO11's augmentation differs. Multi-level test (7.3b): under JPEG the ranking reverses (UNet > SegFormer) and YOLO11 collapses. |
 | **RQ3** Cross-dataset generalization | Does the DACL10k advantage hold on independently labelled datasets, without retraining? | It depends on the dataset: SegFormer's lead disappears on S2DS but holds on the corrosion data. Thresholds tuned on DACL10k do not transfer to other datasets and are not stable across seeds. No S2DS–DACL10k overlap (section 7.4b). |
 | **RQ4** Practical relevance | How do accuracy, robustness, speed and the ability to catch severe damage trade off for real inspection? | All models exceed 30 FPS (L4); DeepLabV3+ is fastest but fragile under blur; severe corrosion is missed less often in every model. |
-| RQ5 (optional) | How do the models behave on the Fisabilillah Bridge drone video? | Only if the video is obtained; qualitative. |
 
 **Methodological contribution (not an RQ):** a single-seed benchmark can mislead. Two
 claims from seed 42 fell ("UNet-EffNet is the most blur-robust", "SegFormer leads in 17
@@ -533,7 +532,6 @@ sessions) was measured on different GPUs and is not used.
 | 9 | ~~Commit and push~~ (`059d3bd`) | – |
 
 Undecided ideas:
-- Case study on drone video of the Fisabilillah Bridge, Batam (video link still being sought).
 - UNet with an MiT-B2 encoder for a controlled CNN vs Transformer comparison.
 
 ---
