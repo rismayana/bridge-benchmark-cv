@@ -1,11 +1,13 @@
 # Catatan Penelitian: Benchmark Segmentasi Kerusakan Jembatan
 
-Diperbarui: 22 Desember 2026 (hasil 3 seed: 42, 123, 456)
+[English](RESEARCH_NOTES.md) | **Bahasa Indonesia**
+
+Diperbarui: 28 Desember 2026 (hasil 3 seed: 42, 123, 456)
 Repo: `bridge-benchmark-cv`, branch `feat/multilabel-benchmark`
 
 Catatan ini merangkum seluruh project sampai hari ini: tujuan, data, model, cara
-pengujian, hasil, temuan, keterbatasan, dan pekerjaan yang tersisa. `README.md`
-masih menggambarkan rencana lama (6 model, split resmi DACL10k) dan belum diperbarui.
+pengujian, hasil, temuan, keterbatasan, dan pekerjaan yang tersisa. Naskah disubmit
+ke *Automation in Construction* pada 28 Desember 2026 (tag `v1.0-submission`).
 
 ---
 
@@ -78,9 +80,9 @@ kelas"), sementara selisih kecil UNet-EffNet vs DeepLabV3+ ternyata konsisten.
 | Pertanyaan penelitian (RQ) final | Disepakati 22 Desember 2026 (bagian 1) |
 | Cek tumpang tindih S2DS–DACL10k | Selesai 22 Desember 2026: tidak ditemukan (bagian 7.4b) |
 | Cek foto bertetangga test–train DACL10k | Selesai 23 Desember 2026: 47/791 foto test, dampak kecil (bagian 7.4c) |
-| Tinjauan pustaka | Belum |
-| Naskah paper | Belum |
-| Commit kode terbaru ke GitHub | `059d3bd` (22 Desember 2026) |
+| Tinjauan pustaka | Selesai |
+| Naskah paper | Disubmit ke *Automation in Construction*, 28 Desember 2026 |
+| Versi yang disubmit | Tag `v1.0-submission` (commit `622cbfd`) |
 
 ---
 
@@ -521,19 +523,18 @@ training) diukur di GPU berbeda dan tidak dipakai.
 | Prioritas | Pekerjaan | Butuh GPU? |
 |---|---|---|
 | 1 | ~~Tetapkan RQ~~ (selesai, bagian 1) | – |
-| 2 | Kerangka paper dan draf bagian Metode | Tidak |
+| 2 | ~~Kerangka paper dan draf bagian Metode~~ (selesai) | – |
 | 3 | ~~Ketahanan multi-tingkat~~ (selesai 23 Desember 2026, bagian 7.3b) | – |
 | 4 | ~~Tumpang tindih S2DS–DACL10k dan foto bertetangga test–train~~ (selesai, bagian 7.4b–7.4c) | – |
 | 5 | ~~Seed tambahan~~ (selesai 22 Desember 2026) | – |
-| 6 | Tinjauan pustaka | Tidak |
-| 7 | Grafik akurasi vs kecepatan, grafik ketahanan, contoh prediksi berdampingan | Tidak |
-| 8 | Perbarui `README.md` | Tidak |
+| 6 | ~~Tinjauan pustaka~~ (selesai) | – |
+| 7 | ~~Grafik akurasi vs kecepatan, grafik ketahanan, contoh prediksi berdampingan~~ (selesai) | – |
+| 8 | ~~Perbarui `README.md`~~ (selesai) | – |
 | 9 | ~~Commit dan push~~ (`059d3bd`) | – |
 
 Ide yang belum diputuskan:
 - Studi kasus video drone Jembatan Fisabilillah, Batam (tautan video masih diusahakan).
 - UNet dengan encoder MiT-B2 untuk perbandingan CNN vs Transformer yang terkontrol.
-- Kerangka "Beyond Accuracy" di `saran arah penelitian.md` sebagai arah paper.
 
 ---
 
